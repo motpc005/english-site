@@ -13,72 +13,67 @@ import com.english.site.service.VocabularySituationService;
 @Controller
 public class VocabularySituationController {
 
-    // ---------- Fields (Dependencies) ----------
-    private final VocabularySituationService vocabularySituationService;
+	// ---------- Fields (Dependencies) ----------
+	private final VocabularySituationService vocabularySituationService;
 
-    // ---------- Constructor ----------
-    public VocabularySituationController(VocabularySituationService vocabularySituationService) {
-        this.vocabularySituationService = vocabularySituationService;
-    }
+	// ---------- Constructor ----------
+	public VocabularySituationController(VocabularySituationService vocabularySituationService) {
+		this.vocabularySituationService = vocabularySituationService;
+	}
 
-    // ---------- Request Handlers (Method Declarations) ----------
+	// ---------- Request Handlers (Method Declarations) ----------
 
-    // ---------- Public User Page ----------
-    @GetMapping("/vocabulary")
-    public String showVocabularyPage() {
-        return "vocabulary/index";
-    }
+	// ---------- Public Vocabulary Browsing ----------
 
-    // ---------- Admin Situation Management ----------
+	// ---------- Admin Situation Management ----------
 
-    @GetMapping("/admin/vocabulary")
-    public String showVocabularySituations(Model model) {
-        model.addAttribute("categories", vocabularySituationService.getAllSituations());
-        return "admin/vocabulary/list";
-    }
+	@GetMapping("/admin/vocabulary")
+	public String showVocabularySituations(Model model) {
+		model.addAttribute("categories", vocabularySituationService.getAllSituations());
+		return "admin/vocabulary/list";
+	}
 
-    @PostMapping("/admin/vocabulary/categories")
-    public String createVocabularySituation(
-            @RequestParam String code,
-            @RequestParam String name,
-            @RequestParam String description,
-            @RequestParam Integer sortOrder,
-            @RequestParam Boolean isPublished) {
+	@PostMapping("/admin/vocabulary/categories")
+	public String createVocabularySituation(
+			@RequestParam String code,
+			@RequestParam String name,
+			@RequestParam String description,
+			@RequestParam Integer sortOrder,
+			@RequestParam Boolean isPublished) {
 
-        vocabularySituationService.createVocabularySituation(
-                code, name, description, sortOrder, isPublished);
+		vocabularySituationService.createVocabularySituation(
+				code, name, description, sortOrder, isPublished);
 
-        return "redirect:/admin/vocabulary";
-    }
+		return "redirect:/admin/vocabulary";
+	}
 
-    @PostMapping("/admin/vocabulary/categories/{id}/delete")
-    public String deleteVocabularySituation(@PathVariable Long id) {
-        vocabularySituationService.deleteVocabularySituation(id);
-        return "redirect:/admin/vocabulary";
-    }
+	@PostMapping("/admin/vocabulary/categories/{id}/delete")
+	public String deleteVocabularySituation(@PathVariable Long id) {
+		vocabularySituationService.deleteVocabularySituation(id);
+		return "redirect:/admin/vocabulary";
+	}
 
-    @PostMapping("/admin/vocabulary/categories/{id}/edit")
-    public String editVocabularySituation(
-            @PathVariable Long id,
-            @RequestParam String code,
-            @RequestParam String name,
-            @RequestParam String description,
-            @RequestParam Integer sortOrder,
-            @RequestParam Boolean isPublished) {
+	@PostMapping("/admin/vocabulary/categories/{id}/edit")
+	public String editVocabularySituation(
+			@PathVariable Long id,
+			@RequestParam String code,
+			@RequestParam String name,
+			@RequestParam String description,
+			@RequestParam Integer sortOrder,
+			@RequestParam Boolean isPublished) {
 
-        vocabularySituationService.editVocabularySituation(
-                id, code, name, description, sortOrder, isPublished);
+		vocabularySituationService.editVocabularySituation(
+				id, code, name, description, sortOrder, isPublished);
 
-        return "redirect:/admin/vocabulary";
-    }
+		return "redirect:/admin/vocabulary";
+	}
 
-    @GetMapping("/admin/vocabulary/categories/{id}/edit")
-    public String showEditSituationForm(@PathVariable Long id, Model model) {
-        VocabularySituationEntity situation =
-                vocabularySituationService.getSituationById(id);
+	@GetMapping("/admin/vocabulary/categories/{id}/edit")
+	public String showEditSituationForm(@PathVariable Long id, Model model) {
+		VocabularySituationEntity situation = vocabularySituationService.getSituationById(id);
 
-        model.addAttribute("category", situation);
-        return "admin/vocabulary/edit-category";
-    }
+		model.addAttribute("category", situation);
+		return "admin/vocabulary/edit-category";
+	}
 
 }

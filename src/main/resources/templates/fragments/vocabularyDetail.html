@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- Right Panel: Word Details -->
+<section class="vocabulary-detail-panel" th:fragment="vocabularyDetail">
+
+	<div th:if="${details == null}">
+		<p>Select a word to see its details</p>
+	</div>
+
+	<div th:if="${details != null}">
+
+		<h2 th:text="${details.headword}"></h2>
+
+		<span class="vocabulary-frequency" th:text="${details.senses[0].toeicFrequency}">
+		</span>
+
+		<p class="vocabulary-part-of-speech" th:text="${details.senses[0].partOfSpeech}">
+		</p>
+
+		<p class="vocabulary-meaning" th:text="${details.senses[0].meaningJa}">
+		</p>
+
+		<div class="vocabulary-detail-section">
+
+			<h3>Definition</h3>
+
+			<p th:text="${details.senses[0].definition}"></p>
+
+		</div>
+
+		<div class="vocabulary-detail-section">
+
+			<h3>Example</h3>
+
+			<p th:text="${details.senses[0].example}"></p>
+
+			<p th:text="${details.senses[0].exampleJa}"></p>
+
+		</div>
+
+		<div class="vocabulary-detail-section">
+
+			<h3>Synonyms</h3>
+
+			<p th:each="synonym : ${details.senses[0].synonyms}" th:text="${synonym.synonym}">
+			</p>
+
+		</div>
+
+		<div class="vocabulary-detail-section">
+
+			<h3>Collocations</h3>
+
+			<p th:each="collocation : ${details.senses[0].collocations}" th:text="${collocation.collocation}">
+			</p>
+
+		</div>
+
+		<div class="vocabulary-detail-section">
+
+			<h3>Usage Notes</h3>
+
+			<p th:text="${details.senses[0].usageNote}"></p>
+
+		</div>
+	</div>
+
+</section>
