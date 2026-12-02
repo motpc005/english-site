@@ -20,7 +20,7 @@ public class VocabularyWordService {
 	
 	// ---------- Methods ----------
 	public List<VocabularyWordEntity> getAllVocabulary() {
-		return vocabularyWordRepository.findAll();
+		return vocabularyWordRepository.findByIsPublishedTrueOrderByHeadwordAsc();
 	}
 
 	public VocabularyWordEntity createVocabularyWord(

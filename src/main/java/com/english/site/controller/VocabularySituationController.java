@@ -23,14 +23,12 @@ public class VocabularySituationController {
 
 	// ---------- Request Handlers (Method Declarations) ----------
 
-	// ---------- Public Vocabulary Browsing ----------
-
 	// ---------- Admin Situation Management ----------
 
 	@GetMapping("/admin/vocabulary")
 	public String showVocabularySituations(Model model) {
 		model.addAttribute("categories", vocabularySituationService.getAllSituations());
-		return "admin/vocabulary/list";
+		return "admin/vocabulary/categories/list";
 	}
 
 	@PostMapping("/admin/vocabulary/categories")
@@ -39,7 +37,7 @@ public class VocabularySituationController {
 			@RequestParam String name,
 			@RequestParam String description,
 			@RequestParam Integer sortOrder,
-			@RequestParam Boolean isPublished) {
+			@RequestParam(defaultValue = "false") Boolean isPublished) {
 
 		vocabularySituationService.createVocabularySituation(
 				code, name, description, sortOrder, isPublished);
@@ -60,7 +58,7 @@ public class VocabularySituationController {
 			@RequestParam String name,
 			@RequestParam String description,
 			@RequestParam Integer sortOrder,
-			@RequestParam Boolean isPublished) {
+			@RequestParam(defaultValue = "false") Boolean isPublished) {
 
 		vocabularySituationService.editVocabularySituation(
 				id, code, name, description, sortOrder, isPublished);
@@ -73,7 +71,7 @@ public class VocabularySituationController {
 		VocabularySituationEntity situation = vocabularySituationService.getSituationById(id);
 
 		model.addAttribute("category", situation);
-		return "admin/vocabulary/edit-category";
+		return "admin/vocabulary/categories/edit";
 	}
 
 }

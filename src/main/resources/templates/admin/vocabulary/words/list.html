@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Vocabulary Words</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+	<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
+
+	<header>
+		<h1>Vocabulary Words</h1>
+	</header>
+
+	<main>
+		<section>
+			<h2>Available Words</h2>
+
+			<p th:if="${#lists.isEmpty(words)}">Coming soon!</p>
+
+			<div th:each="word : ${words}">
