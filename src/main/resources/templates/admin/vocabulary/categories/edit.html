@@ -26,7 +26,8 @@
 				</div>
 				<div>
 					<label for="description">Description: </label>
-					<input type="text" id="description" name="description" th:value="${category.description}" required>
+					<textarea id="description" name="description" 
+					th:text="${category.description}" required></textarea>
 				</div>
 				<div>
 					<label for="sortOrder">Display Order: </label>
@@ -43,6 +44,7 @@
 
 			<br>
 			<a class="button" th:href="@{/admin/vocabulary}">Cancel</a>
+			
 		</section>
 	</main>
 </body>

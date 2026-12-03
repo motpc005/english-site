@@ -38,15 +38,9 @@ public class VocabularyController {
 		this.vocabularySituationService = vocabularySituationService;
 	}
 
-	// ---------- Request Handlers (Method Declarations) ----------
+	// ---------- Request Handlers ----------
 
-	// ---------- Public Vocabulary Word Pages ----------
-	@GetMapping("/vocabulary/words/{id}/details")
-	public String showVocabularyDetails(Model model, @PathVariable Long id) {
-		model.addAttribute("details", vocabularyWordService.getWordById(id));
-
-		return "fragments/vocabularyDetail :: vocabularyDetail";
-	}
+	// ---------- Public Vocabulary Pages ----------
 
 	@GetMapping("/vocabulary")
 	public String showVocabularyPage(Model model) {
@@ -57,13 +51,32 @@ public class VocabularyController {
 		return "vocabulary/index";
 	}
 
-	// ---------- Admin Word Management ----------
+	@GetMapping("/vocabulary/words/{id}/details")
+	public String showVocabularyDetails(Model model, @PathVariable Long id) {
+		model.addAttribute("details", vocabularyWordService.getWordById(id));
+
+		return "fragments/vocabularyDetail :: vocabularyDetail";
+	}
+
+	// ---------- Admin Vocabulary Word Management ----------
+
+	// ----- List Words -----
+
+	@GetMapping("/admin/vocabulary/words")
+	public String showVocabularyWordPage(Model model) {
+		model.addAttribute("words", vocabularyWordService.getAllVocabularyForAdmin());
+
+		return "admin/vocabulary/words/list";
+	}
+
+	// ----- Create Word -----
+
 	@PostMapping("/admin/vocabulary/words")
 	public String createVocabularyWord(
 			@RequestParam String headword,
 			@RequestParam String ipa,
 			@RequestParam String katakana,
-			@RequestParam Boolean isPublished) {
+			@RequestParam(defaultValue = "false") Boolean isPublished) {
 
 		vocabularyWordService.createVocabularyWord(
 				headword, ipa, katakana, isPublished);
@@ -71,11 +84,14 @@ public class VocabularyController {
 		return "redirect:/admin/vocabulary/words";
 	}
 
-	@PostMapping("/admin/vocabulary/words/{id}/delete")
-	public String deleteVocabularyWord(@PathVariable Long id) {
-		vocabularyWordService.deleteVocabularyWord(id);
+	// ----- Edit Word -----
 
-		return "redirect:/admin/vocabulary/words";
+	@GetMapping("/admin/vocabulary/words/{id}/edit")
+	public String showVocabularyWordEdit(@PathVariable Long id, Model model) {
+		model.addAttribute("word", vocabularyWordService.getWordById(id));
+		model.addAttribute("senses", vocabularySenseService.getSensesByWordId(id));
+
+		return "admin/vocabulary/words/edit";
 	}
 
 	@PostMapping("/admin/vocabulary/words/{id}/edit")
@@ -84,7 +100,7 @@ public class VocabularyController {
 			@RequestParam String headword,
 			@RequestParam String ipa,
 			@RequestParam String katakana,
-			@RequestParam Boolean isPublished) {
+			@RequestParam(defaultValue = "false") Boolean isPublished) {
 
 		vocabularyWordService.editVocabularyWord(
 				id, headword, ipa, katakana, isPublished);
@@ -92,4 +108,12 @@ public class VocabularyController {
 		return "redirect:/admin/vocabulary/words";
 	}
 
+	// ----- Delete Word -----
+
+	@PostMapping("/admin/vocabulary/words/{id}/delete")
+	public String deleteVocabularyWord(@PathVariable Long id) {
+		vocabularyWordService.deleteVocabularyWord(id);
+
+		return "redirect:/admin/vocabulary/words";
+	}
 }

@@ -670,3 +670,30 @@ section div {
 		grid-column: 1;
 	}
 }
+
+/* ---------- Admin Navigation Dropdown ---------- */
+.admin-nav .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.admin-nav .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 150px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+.admin-nav .dropdown-content a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+}
+
+.admin-nav .dropdown:hover .dropdown-content {
+    display: block;
+}

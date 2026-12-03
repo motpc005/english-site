@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Edit Vocabulary Word</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+	<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
+
+	<header>
+		<h1>Edit Vocabulary Word</h1>
+	</header>
+
+	<main>
+		<section>
+
+			<h2>Word Information</h2>
+			<form th:action="@{/admin/vocabulary/words/{id}/edit(id=${word.id})}" method="post">
+
+				<div>
+					<label for="headword">Word: </label>
+					<input type="text" id="headword" name="headword" th:value="${word.headword}" required>
+				</div>
+				<div>
+					<label for="ipa">International Phonetic Alphabet: </label>
+					<input type="text" id="ipa" name="ipa" th:value="${word.ipa}" required>
+				</div>
+				<div>
+					<label for="katakana">Katakana Pronunciation: </label>
+					<input type="text" id="katakana" name="katakana" th:value="${word.katakana}" required>
+				</div>
+				<div>
+					<input type="checkbox" id="isPublished" name="isPublished" value="true"
+						th:checked="${word.isPublished}">
+					<label for="isPublished">Published: </label>
+				</div>
+
+				<br>
+				<h2>Word Senses</h2>
+
+				<div th:each="sense, iterStat : ${senses}">
+
+					<div>
+						<label th:for="|senseOrder${iterStat.index}|">Sense Order: </label>
+						<input type="number" 
+						th:id="|senseOrder${iterStat.index}|" 
+						th:name="|senses[${iterStat.index}].senseOrder|" 
+						th:value="${sense.senseOrder}" required>
+					</div>
+					<div>
+						<label th:for="|partOfSpeech${iterStat.index}|">Part Of Speech: </label>
+						<select 
+						th:id="|partOfSpeech${iterStat.index}|" 
+						th:name="|senses[${iterStat.index}].partOfSpeech|" 
+						required>
+							<option value="NOUN" th:selected="${sense.partOfSpeech?.name() == 'NOUN'}">Noun</option>
+							<option value="VERB" th:selected="${sense.partOfSpeech?.name() == 'VERB'}">Verb</option>
+							<option value="ADJECTIVE" th:selected="${sense.partOfSpeech?.name() == 'ADJECTIVE'}">Adjective</option>
+							<option value="ADVERB" th:selected="${sense.partOfSpeech?.name() == 'ADVERB'}">Adverb</option>
+							<option value="PREPOSITION" th:selected="${sense.partOfSpeech?.name() == 'PREPOSITION'}">Preposition</option>
+							<option value="CONJUNCTION" th:selected="${sense.partOfSpeech?.name() == 'CONJUNCTION'}">Conjunction</option>
+							<option value="PRONOUN" th:selected="${sense.partOfSpeech?.name() == 'PRONOUN'}">Pronoun</option>
+							<option value="DETERMINER" th:selected="${sense.partOfSpeech?.name() == 'DETERMINER'}">Determiner</option>
+							<option value="INTERJECTION" th:selected="${sense.partOfSpeech?.name() == 'INTERJECTION'}">Interjection</option>
+						</select>
+					</div>
+
+					<div>
+						<label th:for="|toeicFrequency${iterStat.index}|">Toeic Frequency: </label>
+						<select 
+						th:id="|toeicFrequency${iterStat.index}|" 
+						th:name="|senses[${iterStat.index}].toeicFrequency|" 
+						required>
+							<option value="VERY_FREQUENT" th:selected="${sense.toeicFrequency?.name() == 'VERY_FREQUENT'}">Very Frequent</option>
+							<option value="COMMON" th:selected="${sense.toeicFrequency?.name() == 'COMMON'}">Common</option>
+							<option value="LESS_COMMON" th:selected="${sense.toeicFrequency?.name() == 'LESS_COMMON'}">Less Common</option>
+						</select>
+					</div>
+					<div>
+						<label th:for="|meaningJa${iterStat.index}|">Japanese Meaning: </label>
+						<input type="text" 
+						th:id="|meaningJa${iterStat.index}|" 
+						th:name="|senses[${iterStat.index}].meaningJa|" 
+						th:value="${sense.meaningJa}" required>
+					</div>
+					<div>
+						<label th:for="|definition${iterStat.index}|">Definition: </label>
+						<textarea 
+						id="definition" 
+						name="definition" 
+						th:text="${sense.definition}" required></textarea>
+					</div>
+					<div>
+						<label th:for="|example${iterStat.index}|">Example: </label>
+						<textarea 
+						id="example" 
+						name="example" 
+						th:text="${sense.example}" required></textarea>
+					</div>
+					<div>
+						<label th:for="|exampleJa${iterStat.index}|">Japanese Example: </label>
+						<textarea 
+						id="exampleJa" 
+						name="exampleJa" 
+						th:text="${sense.exampleJa}" required></textarea>
+					</div>
+					<div>
+						<label th:for="|ipaOverride${iterStat.index}|">IPA Override: </label>
+						<input type="text" 
+						id="ipaOverride" 
+						name="ipaOverride" 
+						th:value="${sense.ipaOverride}">
+					</div>
+					<div>
+						<label th:for="|katakanaOverride${iterStat.index}|">Katakana Override: </label>
+						<input type="text" 
+						id="katakanaOverride" 
+						name="katakanaOverride"
+						th:value="${sense.katakanaOverride}">
+					</div>
+					<div>
+						<label th:for="|usageNote${iterStat.index}|">Usage Note: </label>
+						<textarea 
+						id="usageNote" 
+						name="usageNote" 
+						th:text="${sense.usageNote}"></textarea>
+					</div>
+				</div>
+
+				<button type="submit">Save Changes</button>
+			</form>
+
+			<br>
+			<a class="button" th:href="@{/admin/vocabulary/words}">Cancel</a>
+
+		</section>
+	</main>
+</body>
+
+</html>

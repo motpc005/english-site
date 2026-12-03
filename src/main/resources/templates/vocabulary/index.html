@@ -67,7 +67,8 @@
 					class="vocabulary-word-item">
 
 					<strong th:text="${word.headword}"></strong>
-					<span th:text="${word.senses[0].meaningJa}"></span>
+					<span th:if="${not #lists.isEmpty(word.senses)}"
+					th:text="${word.senses[0].meaningJa}"></span>
 
 				</a>
 

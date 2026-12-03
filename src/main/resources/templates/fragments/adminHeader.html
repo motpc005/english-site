@@ -11,7 +11,14 @@
 		<h1>Admin Navigation</h1>
 
 		<nav class="admin-nav">
-			<a href="/admin/vocabulary">Vocabulary</a>
+			<div class="dropdown">
+				<a href="#" class="dropdown-toggle">Vocabulary</a>
+				<div class="dropdown-content">
+					<a href="/admin/vocabulary">Categories</a>
+					<a href="/admin/vocabulary/words">Words</a>
+				</div>
+			</div>
+
 			<a href="/admin/grammar">Grammar</a>
 			<a href="/admin/linking">Pronunciation</a>
 		</nav>

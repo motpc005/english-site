@@ -25,6 +25,10 @@ public class VocabularySenseService {
 	public List<VocabularySenseEntity> getAllSenses() {
 		return vocabularySenseRepository.findAll();
 	}
+	
+	public List<VocabularySenseEntity> getSensesByWordId(Long wordId) {
+		return vocabularySenseRepository.findByWordIdOrderBySenseOrderAsc(wordId);
+	}
 
 	public List<VocabularySenseEntity> getFirstSenses() {
 		return vocabularySenseRepository.findBySenseOrderOrderByWordHeadwordAsc(1);

@@ -19,6 +19,50 @@
 		<section>
 			<h2>Available Words</h2>
 
-			<p th:if="${#lists.isEmpty(words)}">Coming soon!</p>
+			<p th:if="${#lists.isEmpty(words)}">No vocabulary words have been added yet.</p>
 
 			<div th:each="word : ${words}">
+				<h3>Word: <span th:text="${word.headword}">Word</span></h3>
+				<p>International Phonetic Alphabet: <span th:text="${word.ipa}">IPA</span></p>
+				<p>Katakana Pronunciation: <span th:text="${word.katakana}">Katakana</span></p>
+				<p>Published: <span th:text="${word.isPublished}">False</span></p>
+
+				<form th:action="@{/admin/vocabulary/words/{id}/delete(id=${word.id})}" method="post"
+					onsubmit="return confirm('Are you sure you want to delete this word?');">
+					<button type="submit">Delete</button>
+				</form>
+
+				<br>
+				<a class="button" th:href="@{/admin/vocabulary/words/{id}/edit(id=${word.id})}">Edit</a>
+			</div>
+		</section>
+
+		<section>
+			<h2>Create New Word</h2>
+
+			<form th:action="@{/admin/vocabulary/words}" method="post">
+				<div>
+					<label for="headword">Word: </label>
+					<input type="text" id="headword" name="headword" required>
+				</div>
+				<div>
+					<label for="ipa">International Phonetic Alphabet</label>
+					<input type="text" id="ipa" name="ipa" required>
+				</div>
+				<div>
+					<label for="katakana">Katakana Pronunciation</label>
+					<input type="text" id="katakana" name="katakana" required>
+				</div>
+				<div>
+					<input type="checkbox" id="isPublished" name="isPublished" value="true">
+					<label for="isPublished">Published</label>
+				</div>
+
+				<button type="submit">Create Word</button>
+
+			</form>
+		</section>
+	</main>
+</body>
+
+</html>

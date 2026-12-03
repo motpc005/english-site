@@ -22,6 +22,10 @@ public class VocabularyWordService {
 	public List<VocabularyWordEntity> getAllVocabulary() {
 		return vocabularyWordRepository.findByIsPublishedTrueOrderByHeadwordAsc();
 	}
+	
+	public List<VocabularyWordEntity> getAllVocabularyForAdmin() {
+		return vocabularyWordRepository.findAllByOrderByHeadwordAsc();
+	}
 
 	public VocabularyWordEntity createVocabularyWord(
 			String headword, String ipa,
@@ -53,7 +57,7 @@ public class VocabularyWordService {
 	}
 
 	public VocabularyWordEntity getWordById(Long id) {
-		return vocabularyWordRepository.findById(id)
+		return vocabularyWordRepository.findWithSensesById(id)
 				.orElseThrow();
 	}
 

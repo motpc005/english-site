@@ -9,5 +9,7 @@ import com.english.site.entity.VocabularySenseEntity;
 public interface VocabularySenseRepository extends JpaRepository<VocabularySenseEntity, Long> {
 	
 	List<VocabularySenseEntity> findBySenseOrderOrderByWordHeadwordAsc(Integer senseOrder);
+	
+	List<VocabularySenseEntity> findByWordIdOrderBySenseOrderAsc(Long wordId);
 
 }
