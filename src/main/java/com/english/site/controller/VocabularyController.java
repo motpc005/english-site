@@ -1,12 +1,22 @@
 package com.english.site.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.english.site.dto.VocabularySenseForm;
+import com.english.site.dto.VocabularyWordForm;
+import com.english.site.entity.VocabularySenseEntity;
+import com.english.site.entity.VocabularyWordEntity;
+import com.english.site.exception.VocabularyFormValidationException;
 import com.english.site.service.VocabularyCollocationService;
 import com.english.site.service.VocabularySenseService;
 import com.english.site.service.VocabularySituationService;
@@ -63,10 +73,24 @@ public class VocabularyController {
 	// ----- List Words -----
 
 	@GetMapping("/admin/vocabulary/words")
-	public String showVocabularyWordPage(Model model) {
-		model.addAttribute("words", vocabularyWordService.getAllVocabularyForAdmin());
+	public String adminVocabularyWords(
+	        @RequestParam(defaultValue = "") String keyword,
+	        @RequestParam(defaultValue = "0") int page,
+	        Model model) {
 
-		return "admin/vocabulary/words/list";
+	    int pageSize = 10;
+
+	    Page<VocabularyWordEntity> wordPage =
+	            vocabularyWordService.getVocabularyForAdmin(
+	                    keyword, page, pageSize);
+
+	    model.addAttribute("words", wordPage.getContent());
+	    model.addAttribute("keyword", keyword);
+	    model.addAttribute("currentPage", page);
+	    model.addAttribute("totalPages", wordPage.getTotalPages());
+	    model.addAttribute("totalCount", wordPage.getTotalElements());
+
+	    return "admin/vocabulary/words/list";
 	}
 
 	// ----- Create Word -----
@@ -88,8 +112,55 @@ public class VocabularyController {
 
 	@GetMapping("/admin/vocabulary/words/{id}/edit")
 	public String showVocabularyWordEdit(@PathVariable Long id, Model model) {
-		model.addAttribute("word", vocabularyWordService.getWordById(id));
-		model.addAttribute("senses", vocabularySenseService.getSensesByWordId(id));
+
+		VocabularyWordEntity word = vocabularyWordService.getWordById(id);
+
+		VocabularyWordForm form = new VocabularyWordForm();
+
+		form.setHeadword(word.getHeadword());
+		form.setIpa(word.getIpa());
+		form.setKatakana(word.getKatakana());
+		form.setIsPublished(word.getIsPublished());
+
+		List<VocabularySenseForm> senses = new ArrayList<>();
+
+		// : in a for-each loop means "in".
+		// for (VocabularySenseEntity sense : word.getSenses())
+		//
+		// Equivalent traditional for loop:
+		// for (int i = 0; i < word.getSenses().size(); i++) {
+		//	      VocabularySenseEntity sense = word.getSenses().get(i);
+		// }
+
+		for (VocabularySenseEntity sense : word.getSenses()) {
+
+			VocabularySenseForm senseForm = new VocabularySenseForm();
+
+			senseForm.setId(sense.getId());
+			senseForm.setSenseOrder(sense.getSenseOrder());
+			senseForm.setPartOfSpeech(sense.getPartOfSpeech());
+			senseForm.setToeicFrequency(sense.getToeicFrequency());
+			senseForm.setMeaningJa(sense.getMeaningJa());
+			senseForm.setDefinition(sense.getDefinition());
+			senseForm.setExample(sense.getExample());
+			senseForm.setExampleJa(sense.getExampleJa());
+			senseForm.setIpaOverride(sense.getIpaOverride());
+			senseForm.setKatakanaOverride(sense.getKatakanaOverride());
+			senseForm.setUsageNote(sense.getUsageNote());
+
+			senses.add(senseForm);
+		}
+
+		if (senses.isEmpty()) {
+			VocabularySenseForm newSense = new VocabularySenseForm();
+			newSense.setSenseOrder(1);
+			senses.add(newSense);
+		}
+
+		form.setSenses(senses);
+
+		model.addAttribute("wordForm", form);
+		model.addAttribute("wordId", id);
 
 		return "admin/vocabulary/words/edit";
 	}
@@ -97,15 +168,32 @@ public class VocabularyController {
 	@PostMapping("/admin/vocabulary/words/{id}/edit")
 	public String editVocabularyWord(
 			@PathVariable Long id,
-			@RequestParam String headword,
-			@RequestParam String ipa,
-			@RequestParam String katakana,
-			@RequestParam(defaultValue = "false") Boolean isPublished) {
+			@ModelAttribute VocabularyWordForm form,
+			Model model) {
 
-		vocabularyWordService.editVocabularyWord(
-				id, headword, ipa, katakana, isPublished);
+		try {
+			vocabularyWordService.editVocabularyWord(id, form);
+			return "redirect:/admin/vocabulary/words";
 
-		return "redirect:/admin/vocabulary/words";
+		} catch (VocabularyFormValidationException e) {
+
+			model.addAttribute("wordForm", form);
+			model.addAttribute("wordId", id);
+			model.addAttribute("errorMessage", e.getMessage());
+
+			return "admin/vocabulary/words/edit";
+		}
+	}
+	
+	// ---------- Delete Sense ----------
+	@PostMapping("/admin/vocabulary/words/{wordId}/senses/{senseId}/delete")
+	public String deleteVocabularySense(
+	        @PathVariable Long wordId,
+	        @PathVariable Long senseId) {
+
+	    vocabularySenseService.deleteVocabularySense(wordId, senseId);
+
+	    return "redirect:/admin/vocabulary/words/" + wordId + "/edit";
 	}
 
 	// ----- Delete Word -----

@@ -2,30 +2,46 @@ package com.english.site.service;
 
 import java.util.List;
 
+import jakarta.transaction.Transactional;
+
 import org.springframework.stereotype.Service;
 
 import com.english.site.entity.PartOfSpeech;
 import com.english.site.entity.ToeicFrequency;
 import com.english.site.entity.VocabularySenseEntity;
 import com.english.site.entity.VocabularyWordEntity;
+import com.english.site.repository.VocabularyCollocationRepository;
 import com.english.site.repository.VocabularySenseRepository;
+import com.english.site.repository.VocabularySenseSituationRepository;
+import com.english.site.repository.VocabularySynonymRepository;
 
 @Service
 public class VocabularySenseService {
 
 	// ---------- Fields (Dependencies) ----------
 	private final VocabularySenseRepository vocabularySenseRepository;
+	private final VocabularySenseSituationRepository vocabularySenseSituationRepository;
+	private final VocabularyCollocationRepository vocabularyCollocationRepository;
+	private final VocabularySynonymRepository vocabularySynonymRepository;
 
 	// ---------- Constructor ----------
-	public VocabularySenseService(VocabularySenseRepository vocabularySenseRepository) {
+	public VocabularySenseService(
+			VocabularySenseRepository vocabularySenseRepository,
+			VocabularySenseSituationRepository vocabularySenseSituationRepository,
+			VocabularyCollocationRepository vocabularyCollocationRepository,
+			VocabularySynonymRepository vocabularySynonymRepository) {
+
 		this.vocabularySenseRepository = vocabularySenseRepository;
+		this.vocabularySenseSituationRepository = vocabularySenseSituationRepository;
+		this.vocabularyCollocationRepository = vocabularyCollocationRepository;
+		this.vocabularySynonymRepository = vocabularySynonymRepository;
 	}
 
 	// ---------- Methods ----------
 	public List<VocabularySenseEntity> getAllSenses() {
 		return vocabularySenseRepository.findAll();
 	}
-	
+
 	public List<VocabularySenseEntity> getSensesByWordId(Long wordId) {
 		return vocabularySenseRepository.findByWordIdOrderBySenseOrderAsc(wordId);
 	}
@@ -49,8 +65,34 @@ public class VocabularySenseService {
 		return vocabularySenseRepository.save(sense);
 	}
 
-	public void deleteVocabularySense(Long id) {
-		vocabularySenseRepository.deleteById(id);
+	@Transactional
+	public void deleteVocabularySense(Long wordId, Long senseId) {
+
+		VocabularySenseEntity sense = vocabularySenseRepository.findById(senseId)
+				.orElseThrow();
+
+		if (!sense.getWord().getId().equals(wordId)) {
+			throw new IllegalArgumentException(
+					"Sense does not belong to this word.");
+		}
+
+		// Delete records associated with this sense.
+		vocabularySenseSituationRepository.deleteBySenseId(senseId);
+		vocabularyCollocationRepository.deleteBySenseId(senseId);
+		vocabularySynonymRepository.deleteBySenseId(senseId);
+
+		// Delete the sense itself.
+		vocabularySenseRepository.delete(sense);
+
+		// Reorder the remaining senses.
+		List<VocabularySenseEntity> remainingSenses = vocabularySenseRepository
+				.findByWordIdOrderBySenseOrderAsc(wordId);
+
+		for (int i = 0; i < remainingSenses.size(); i++) {
+			remainingSenses.get(i).setSenseOrder(i + 1);
+		}
+
+		vocabularySenseRepository.saveAll(remainingSenses);
 	}
 
 	public VocabularySenseEntity editVocabularySense(
