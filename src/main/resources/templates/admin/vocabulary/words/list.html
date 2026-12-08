@@ -63,7 +63,7 @@
 
                 <form th:action="@{/admin/vocabulary/words/{id}/delete(id=${word.id})}"
                       method="post"
-                      onsubmit="return confirm('Are you sure you want to delete this word?');">
+                      onsubmit="return confirm('Delete this word and all its associated data?');">
                     <button type="submit">Delete</button>
                 </form>
 

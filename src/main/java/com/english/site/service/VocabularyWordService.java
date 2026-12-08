@@ -19,6 +19,7 @@ import com.english.site.entity.VocabularyWordEntity;
 import com.english.site.exception.VocabularyFormValidationException;
 import com.english.site.repository.VocabularySenseRepository;
 import com.english.site.repository.VocabularyWordRepository;
+import com.english.site.repository.WordFamilyMemberRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -28,6 +29,7 @@ public class VocabularyWordService {
 
 	private final VocabularyWordRepository vocabularyWordRepository;
 	private final VocabularySenseRepository vocabularySenseRepository;
+	private final WordFamilyMemberRepository wordFamilyMemberRepository;
 
 	public List<VocabularyWordEntity> getAllVocabulary() {
 		return vocabularyWordRepository.findByIsPublishedTrueOrderByHeadwordAsc();
@@ -58,8 +60,10 @@ public class VocabularyWordService {
 
 		return vocabularyWordRepository.save(word);
 	}
-
+	
+	@Transactional
 	public void deleteVocabularyWord(Long id) {
+		wordFamilyMemberRepository.clearWordReference(id);
 		vocabularyWordRepository.deleteById(id);
 	}
 

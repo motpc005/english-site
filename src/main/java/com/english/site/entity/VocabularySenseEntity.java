@@ -2,6 +2,7 @@ package com.english.site.entity;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -42,12 +43,16 @@ public class VocabularySenseEntity {
 	private VocabularyWordEntity word;
 
 	// ---------- Synonym Relationship ----------
-	@OneToMany(mappedBy = "sense")
+	@OneToMany(mappedBy = "sense", cascade = CascadeType.REMOVE)
 	private List<VocabularySynonymEntity> synonyms;
 
 	// ---------- Collocation Relationship ----------
-	@OneToMany(mappedBy = "sense")
+	@OneToMany(mappedBy = "sense", cascade = CascadeType.REMOVE)
 	private List<VocabularyCollocationEntity> collocations;
+
+	// ---------- Situation Assignment Relationship ----------
+	@OneToMany(mappedBy = "sense", cascade = CascadeType.REMOVE)
+	private List<VocabularySenseSituationEntity> situationAssignments;
 
 	// ---------- Meaning Fields ----------
 	// Determines the display order of meanings belonging to the same word.

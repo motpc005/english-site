@@ -2,6 +2,7 @@ package com.english.site.entity;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -46,7 +47,7 @@ public class VocabularyWordEntity {
     private Boolean isPublished = false;
     
     // ---------- Relationships ----------
-    @OneToMany(mappedBy = "word")
+    @OneToMany(mappedBy = "word", cascade = CascadeType.REMOVE)
     @OrderBy("senseOrder ASC")
     private List<VocabularySenseEntity> senses;
 
