@@ -1,6 +1,6 @@
-
 package com.english.site.service;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -12,12 +12,23 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import com.english.site.dto.VocabularyCollocationForm;
 import com.english.site.dto.VocabularySenseForm;
+import com.english.site.dto.VocabularySenseSituationForm;
+import com.english.site.dto.VocabularySynonymForm;
 import com.english.site.dto.VocabularyWordForm;
+import com.english.site.entity.VocabularyCollocationEntity;
 import com.english.site.entity.VocabularySenseEntity;
+import com.english.site.entity.VocabularySenseSituationEntity;
+import com.english.site.entity.VocabularySituationEntity;
+import com.english.site.entity.VocabularySynonymEntity;
 import com.english.site.entity.VocabularyWordEntity;
 import com.english.site.exception.VocabularyFormValidationException;
+import com.english.site.repository.VocabularyCollocationRepository;
 import com.english.site.repository.VocabularySenseRepository;
+import com.english.site.repository.VocabularySenseSituationRepository;
+import com.english.site.repository.VocabularySituationRepository;
+import com.english.site.repository.VocabularySynonymRepository;
 import com.english.site.repository.VocabularyWordRepository;
 import com.english.site.repository.WordFamilyMemberRepository;
 
@@ -27,180 +38,512 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class VocabularyWordService {
 
-	private final VocabularyWordRepository vocabularyWordRepository;
-	private final VocabularySenseRepository vocabularySenseRepository;
-	private final WordFamilyMemberRepository wordFamilyMemberRepository;
+    // ---------- Fields (Dependencies) ----------
 
-	public List<VocabularyWordEntity> getAllVocabulary() {
-		return vocabularyWordRepository.findByIsPublishedTrueOrderByHeadwordAsc();
-	}
+    private final VocabularyWordRepository vocabularyWordRepository;
+    private final VocabularySenseRepository vocabularySenseRepository;
+    private final VocabularySynonymRepository vocabularySynonymRepository;
+    private final VocabularyCollocationRepository vocabularyCollocationRepository;
+    private final VocabularySituationRepository vocabularySituationRepository;
+    private final VocabularySenseSituationRepository vocabularySenseSituationRepository;
+    private final WordFamilyMemberRepository wordFamilyMemberRepository;
 
-	public List<VocabularyWordEntity> getAllVocabularyForAdmin() {
-		return vocabularyWordRepository.findAllByOrderByHeadwordAsc();
-	}
+    // ---------- Public Vocabulary ----------
 
-	public Page<VocabularyWordEntity> getVocabularyForAdmin(
-			String keyword, int page, int size) {
+    public List<VocabularyWordEntity> getAllVocabulary() {
+        return vocabularyWordRepository.findByIsPublishedTrueOrderByHeadwordAsc();
+    }
 
-		Pageable pageable = PageRequest.of(page, size);
+    // ---------- Admin Vocabulary ----------
 
-		if (keyword == null || keyword.isBlank()) {
-			return vocabularyWordRepository.findAllByOrderByHeadwordAsc(pageable);
-		}
+    public List<VocabularyWordEntity> getAllVocabularyForAdmin() {
+        return vocabularyWordRepository.findAllByOrderByHeadwordAsc();
+    }
 
-		return vocabularyWordRepository.findByHeadwordContainingIgnoreCaseOrderByHeadwordAsc(keyword.trim(), pageable);
-	}
+    public Page<VocabularyWordEntity> getVocabularyForAdmin(
+            String keyword, int page, int size) {
 
-	public VocabularyWordEntity createVocabularyWord(
-			String headword, String ipa,
-			String katakana, Boolean isPublished) {
+        Pageable pageable = PageRequest.of(page, size);
 
-		VocabularyWordEntity word = new VocabularyWordEntity(
-				headword, ipa, katakana, isPublished);
+        if (keyword == null || keyword.isBlank()) {
+            return vocabularyWordRepository.findAllByOrderByHeadwordAsc(pageable);
+        }
 
-		return vocabularyWordRepository.save(word);
-	}
-	
-	@Transactional
-	public void deleteVocabularyWord(Long id) {
-		wordFamilyMemberRepository.clearWordReference(id);
-		vocabularyWordRepository.deleteById(id);
-	}
+        return vocabularyWordRepository
+                .findByHeadwordContainingIgnoreCaseOrderByHeadwordAsc(
+                        keyword.trim(), pageable);
+    }
 
-	@Transactional
-	public VocabularyWordEntity editVocabularyWord(
-			Long id, VocabularyWordForm form) {
+    // ---------- Create Vocabulary Word ----------
 
-		validateSenses(form);
+    @Transactional
+    public VocabularyWordEntity createVocabularyWord(VocabularyWordForm form) {
 
-		VocabularyWordEntity word = vocabularyWordRepository.findById(id)
-				.orElseThrow();
+        validateSenses(form);
 
-		word.setHeadword(form.getHeadword());
-		word.setIpa(form.getIpa());
-		word.setKatakana(form.getKatakana());
-		word.setIsPublished(form.getIsPublished());
+        VocabularyWordEntity word = new VocabularyWordEntity(
+                form.getHeadword(),
+                form.getIpa(),
+                form.getKatakana(),
+                form.getIsPublished());
 
-		if (form.getSenses() != null) {
+        word = vocabularyWordRepository.save(word);
 
-			for (VocabularySenseForm senseForm : form.getSenses()) {
+        for (VocabularySenseForm senseForm : form.getSenses()) {
 
-				VocabularySenseEntity sense;
+            VocabularySenseEntity sense = new VocabularySenseEntity(
+                    word,
+                    senseForm.getSenseOrder(),
+                    senseForm.getPartOfSpeech(),
+                    senseForm.getToeicFrequency(),
+                    senseForm.getMeaningJa(),
+                    senseForm.getDefinition(),
+                    senseForm.getExample(),
+                    senseForm.getExampleJa(),
+                    emptyToNull(senseForm.getIpaOverride()),
+                    emptyToNull(senseForm.getKatakanaOverride()),
+                    emptyToNull(senseForm.getUsageNote()));
 
-				if (senseForm.getId() == null) {
+            sense = vocabularySenseRepository.save(sense);
 
-					// Create a new sense.
-					sense = new VocabularySenseEntity(
-							word,
-							senseForm.getSenseOrder(),
-							senseForm.getPartOfSpeech(),
-							senseForm.getToeicFrequency(),
-							senseForm.getMeaningJa(),
-							senseForm.getDefinition(),
-							senseForm.getExample(),
-							senseForm.getExampleJa(),
-							emptyToNull(senseForm.getIpaOverride()),
-							emptyToNull(senseForm.getKatakanaOverride()),
-							emptyToNull(senseForm.getUsageNote()));
+            saveSynonyms(sense, senseForm.getSynonyms());
+            saveCollocations(sense, senseForm.getCollocations());
+            saveSituationAssignments(sense, senseForm.getSituations());
+        }
 
-				} else {
+        return word;
+    }
 
-					// Retrieve and update an existing sense.
-					sense = vocabularySenseRepository
-							.findById(senseForm.getId())
-							.orElseThrow();
+    // Retained for compatibility with any existing callers.
 
-					if (!sense.getWord().getId().equals(id)) {
-						throw new IllegalArgumentException(
-								"Sense does not belong to this word.");
-					}
+    public VocabularyWordEntity createVocabularyWord(
+            String headword, String ipa,
+            String katakana, Boolean isPublished) {
 
-					sense.setSenseOrder(senseForm.getSenseOrder());
-					sense.setPartOfSpeech(senseForm.getPartOfSpeech());
-					sense.setToeicFrequency(senseForm.getToeicFrequency());
-					sense.setMeaningJa(senseForm.getMeaningJa());
-					sense.setDefinition(senseForm.getDefinition());
-					sense.setExample(senseForm.getExample());
-					sense.setExampleJa(senseForm.getExampleJa());
-					sense.setIpaOverride(emptyToNull(senseForm.getIpaOverride()));
-					sense.setKatakanaOverride(emptyToNull(senseForm.getKatakanaOverride()));
-					sense.setUsageNote(emptyToNull(senseForm.getUsageNote()));
-				}
+        VocabularyWordEntity word = new VocabularyWordEntity(
+                headword, ipa, katakana, isPublished);
 
-				vocabularySenseRepository.save(sense);
-			}
-		}
+        return vocabularyWordRepository.save(word);
+    }
 
-		return vocabularyWordRepository.save(word);
-	}
+    // ---------- Delete Vocabulary Word ----------
 
-	private void validateSenses(VocabularyWordForm form) {
+    @Transactional
+    public void deleteVocabularyWord(Long id) {
+        wordFamilyMemberRepository.clearWordReference(id);
+        vocabularyWordRepository.deleteById(id);
+    }
 
-		if (form.getSenses() == null || form.getSenses().isEmpty()) {
-			throw new VocabularyFormValidationException(
-					"At least one sense is required.");
-		}
+    // ---------- Edit Vocabulary Word ----------
 
-		Set<Integer> senseOrders = new HashSet<>();
+    @Transactional
+    public VocabularyWordEntity editVocabularyWord(
+            Long id, VocabularyWordForm form) {
 
-		for (VocabularySenseForm sense : form.getSenses()) {
+        validateSenses(form);
 
-			if (sense.getSenseOrder() == null || sense.getSenseOrder() <= 0) {
-				throw new VocabularyFormValidationException(
-						"Sense Order must be greater than zero.");
-			}
+        VocabularyWordEntity word = vocabularyWordRepository.findById(id)
+                .orElseThrow();
 
-			if (!senseOrders.add(sense.getSenseOrder())) {
-				throw new VocabularyFormValidationException(
-						"Sense Order cannot be duplicated.");
-			}
+        word.setHeadword(form.getHeadword());
+        word.setIpa(form.getIpa());
+        word.setKatakana(form.getKatakana());
+        word.setIsPublished(form.getIsPublished());
 
-			if (sense.getPartOfSpeech() == null) {
-				throw new VocabularyFormValidationException(
-						"Part of Speech is required.");
-			}
+        for (VocabularySenseForm senseForm : form.getSenses()) {
 
-			if (sense.getToeicFrequency() == null) {
-				throw new VocabularyFormValidationException(
-						"TOEIC Frequency is required.");
-			}
+            VocabularySenseEntity sense;
 
-			if (!hasText(sense.getMeaningJa())) {
-				throw new VocabularyFormValidationException(
-						"Japanese Meaning is required.");
-			}
+            if (senseForm.getId() == null) {
 
-			if (!hasText(sense.getDefinition())) {
-				throw new VocabularyFormValidationException(
-						"Definition is required.");
-			}
+                // Create a new sense.
 
-			if (!hasText(sense.getExample())) {
-				throw new VocabularyFormValidationException(
-						"Example is required.");
-			}
+                sense = new VocabularySenseEntity(
+                        word,
+                        senseForm.getSenseOrder(),
+                        senseForm.getPartOfSpeech(),
+                        senseForm.getToeicFrequency(),
+                        senseForm.getMeaningJa(),
+                        senseForm.getDefinition(),
+                        senseForm.getExample(),
+                        senseForm.getExampleJa(),
+                        emptyToNull(senseForm.getIpaOverride()),
+                        emptyToNull(senseForm.getKatakanaOverride()),
+                        emptyToNull(senseForm.getUsageNote()));
 
-			if (!hasText(sense.getExampleJa())) {
-				throw new VocabularyFormValidationException(
-						"Japanese Example is required.");
-			}
-		}
-	}
+            } else {
 
-	private boolean hasText(String value) {
-		return value != null && !value.trim().isEmpty();
-	}
+                // Retrieve and update an existing sense.
 
-	private String emptyToNull(String value) {
-		if (value == null || value.isBlank()) {
-			return null;
-		}
+                sense = vocabularySenseRepository
+                        .findById(senseForm.getId())
+                        .orElseThrow();
 
-		return value;
-	}
+                if (!sense.getWord().getId().equals(id)) {
+                    throw new IllegalArgumentException(
+                            "Sense does not belong to this word.");
+                }
 
-	public VocabularyWordEntity getWordById(Long id) {
-		return vocabularyWordRepository.findWithSensesById(id)
-				.orElseThrow();
-	}
+                sense.setSenseOrder(senseForm.getSenseOrder());
+                sense.setPartOfSpeech(senseForm.getPartOfSpeech());
+                sense.setToeicFrequency(senseForm.getToeicFrequency());
+                sense.setMeaningJa(senseForm.getMeaningJa());
+                sense.setDefinition(senseForm.getDefinition());
+                sense.setExample(senseForm.getExample());
+                sense.setExampleJa(senseForm.getExampleJa());
+                sense.setIpaOverride(emptyToNull(senseForm.getIpaOverride()));
+                sense.setKatakanaOverride(emptyToNull(senseForm.getKatakanaOverride()));
+                sense.setUsageNote(emptyToNull(senseForm.getUsageNote()));
+            }
+
+            sense = vocabularySenseRepository.save(sense);
+
+            // Delete child records removed from the submitted form.
+
+            deleteRemovedSynonyms(sense, senseForm.getSynonyms());
+            deleteRemovedCollocations(sense, senseForm.getCollocations());
+            deleteRemovedSituationAssignments(sense, senseForm.getSituations());
+
+            // Create new child records and update existing ones.
+
+            saveSynonyms(sense, senseForm.getSynonyms());
+            saveCollocations(sense, senseForm.getCollocations());
+            saveSituationAssignments(sense, senseForm.getSituations());
+        }
+
+        return vocabularyWordRepository.save(word);
+    }
+
+    // ---------- Delete Removed Synonyms ----------
+
+    private void deleteRemovedSynonyms(
+            VocabularySenseEntity sense,
+            List<VocabularySynonymForm> synonymForms) {
+
+        Set<Long> submittedIds = new HashSet<>();
+
+        if (synonymForms != null) {
+            for (VocabularySynonymForm synonymForm : synonymForms) {
+
+                if (synonymForm != null
+                        && synonymForm.getId() != null
+                        && hasText(synonymForm.getSynonym())) {
+
+                    submittedIds.add(synonymForm.getId());
+                }
+            }
+        }
+
+        List<VocabularySynonymEntity> existingSynonyms =
+                new ArrayList<>(sense.getSynonyms());
+
+        for (VocabularySynonymEntity existing : existingSynonyms) {
+
+            if (!submittedIds.contains(existing.getId())) {
+                vocabularySynonymRepository.delete(existing);
+            }
+        }
+    }
+
+    // ---------- Delete Removed Collocations ----------
+
+    private void deleteRemovedCollocations(
+            VocabularySenseEntity sense,
+            List<VocabularyCollocationForm> collocationForms) {
+
+        Set<Long> submittedIds = new HashSet<>();
+
+        if (collocationForms != null) {
+            for (VocabularyCollocationForm collocationForm : collocationForms) {
+
+                if (collocationForm != null
+                        && collocationForm.getId() != null
+                        && hasText(collocationForm.getCollocation())) {
+
+                    submittedIds.add(collocationForm.getId());
+                }
+            }
+        }
+
+        List<VocabularyCollocationEntity> existingCollocations =
+                new ArrayList<>(sense.getCollocations());
+
+        for (VocabularyCollocationEntity existing : existingCollocations) {
+
+            if (!submittedIds.contains(existing.getId())) {
+                vocabularyCollocationRepository.delete(existing);
+            }
+        }
+    }
+
+    // ---------- Delete Removed Situation Assignments ----------
+
+    private void deleteRemovedSituationAssignments(
+            VocabularySenseEntity sense,
+            List<VocabularySenseSituationForm> situationForms) {
+
+        Set<Long> submittedIds = new HashSet<>();
+
+        if (situationForms != null) {
+            for (VocabularySenseSituationForm situationForm : situationForms) {
+
+                if (situationForm != null
+                        && situationForm.getId() != null
+                        && situationForm.getSituationId() != null) {
+
+                    submittedIds.add(situationForm.getId());
+                }
+            }
+        }
+
+        List<VocabularySenseSituationEntity> existingAssignments =
+                new ArrayList<>(sense.getSituationAssignments());
+
+        for (VocabularySenseSituationEntity existing : existingAssignments) {
+
+            if (!submittedIds.contains(existing.getId())) {
+                vocabularySenseSituationRepository.delete(existing);
+            }
+        }
+    }
+
+    // ---------- Save Synonyms ----------
+
+    private void saveSynonyms(
+            VocabularySenseEntity sense,
+            List<VocabularySynonymForm> synonymForms) {
+
+        if (synonymForms == null) {
+            return;
+        }
+
+        for (VocabularySynonymForm synonymForm : synonymForms) {
+
+            if (synonymForm == null || !hasText(synonymForm.getSynonym())) {
+                continue;
+            }
+
+            VocabularySynonymEntity synonym;
+
+            if (synonymForm.getId() == null) {
+
+                // Create a new synonym.
+
+                synonym = new VocabularySynonymEntity(
+                        sense,
+                        synonymForm.getSynonym().trim());
+
+            } else {
+
+                // Retrieve and update an existing synonym.
+
+                synonym = vocabularySynonymRepository
+                        .findById(synonymForm.getId())
+                        .orElseThrow();
+
+                if (!synonym.getSense().getId().equals(sense.getId())) {
+                    throw new IllegalArgumentException(
+                            "Synonym does not belong to this sense.");
+                }
+
+                synonym.setSynonym(synonymForm.getSynonym().trim());
+            }
+
+            vocabularySynonymRepository.save(synonym);
+        }
+    }
+
+    // ---------- Save Collocations ----------
+
+    private void saveCollocations(
+            VocabularySenseEntity sense,
+            List<VocabularyCollocationForm> collocationForms) {
+
+        if (collocationForms == null) {
+            return;
+        }
+
+        for (VocabularyCollocationForm collocationForm : collocationForms) {
+
+            if (collocationForm == null
+                    || !hasText(collocationForm.getCollocation())) {
+                continue;
+            }
+
+            VocabularyCollocationEntity collocation;
+
+            if (collocationForm.getId() == null) {
+
+                // Create a new collocation.
+
+                collocation = new VocabularyCollocationEntity(
+                        sense,
+                        collocationForm.getCollocation().trim(),
+                        emptyToNull(collocationForm.getKatakanaPronunciation()));
+
+            } else {
+
+                // Retrieve and update an existing collocation.
+
+                collocation = vocabularyCollocationRepository
+                        .findById(collocationForm.getId())
+                        .orElseThrow();
+
+                if (!collocation.getSense().getId().equals(sense.getId())) {
+                    throw new IllegalArgumentException(
+                            "Collocation does not belong to this sense.");
+                }
+
+                collocation.setCollocation(
+                        collocationForm.getCollocation().trim());
+
+                collocation.setKatakanaPronunciation(
+                        emptyToNull(collocationForm.getKatakanaPronunciation()));
+            }
+
+            vocabularyCollocationRepository.save(collocation);
+        }
+    }
+
+    // ---------- Save Situation Assignments ----------
+
+    private void saveSituationAssignments(
+            VocabularySenseEntity sense,
+            List<VocabularySenseSituationForm> situationForms) {
+
+        if (situationForms == null) {
+            return;
+        }
+
+        Set<Long> selectedSituationIds = new HashSet<>();
+        Set<Long> submittedAssignmentIds = new HashSet<>();
+
+        for (VocabularySenseSituationForm situationForm : situationForms) {
+
+            if (situationForm == null || situationForm.getSituationId() == null) {
+                continue;
+            }
+
+            Long situationId = situationForm.getSituationId();
+
+            if (!selectedSituationIds.add(situationId)) {
+                throw new VocabularyFormValidationException(
+                        "A situation cannot be assigned to the same sense more than once.");
+            }
+
+            if (situationForm.getId() != null
+                    && !submittedAssignmentIds.add(situationForm.getId())) {
+
+                throw new VocabularyFormValidationException(
+                        "A situation assignment cannot be submitted more than once.");
+            }
+
+            VocabularySituationEntity situation = vocabularySituationRepository
+                    .findById(situationId)
+                    .orElseThrow(() -> new VocabularyFormValidationException(
+                            "The selected situation does not exist."));
+
+            VocabularySenseSituationEntity assignment;
+
+            if (situationForm.getId() == null) {
+
+                // Create a new situation assignment.
+
+                assignment = new VocabularySenseSituationEntity(
+                        sense, situation);
+
+            } else {
+
+                // Retrieve and update an existing assignment.
+
+                assignment = vocabularySenseSituationRepository
+                        .findById(situationForm.getId())
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "Situation assignment not found."));
+
+                if (!assignment.getSense().getId().equals(sense.getId())) {
+                    throw new IllegalArgumentException(
+                            "Situation assignment does not belong to this sense.");
+                }
+
+                assignment.setSituation(situation);
+            }
+
+            vocabularySenseSituationRepository.save(assignment);
+        }
+    }
+
+    // ---------- Validation ----------
+
+    private void validateSenses(VocabularyWordForm form) {
+
+        if (form.getSenses() == null || form.getSenses().isEmpty()) {
+            throw new VocabularyFormValidationException(
+                    "At least one sense is required.");
+        }
+
+        Set<Integer> senseOrders = new HashSet<>();
+
+        for (VocabularySenseForm sense : form.getSenses()) {
+
+            if (sense.getSenseOrder() == null || sense.getSenseOrder() <= 0) {
+                throw new VocabularyFormValidationException(
+                        "Sense Order must be greater than zero.");
+            }
+
+            if (!senseOrders.add(sense.getSenseOrder())) {
+                throw new VocabularyFormValidationException(
+                        "Sense Order cannot be duplicated.");
+            }
+
+            if (sense.getPartOfSpeech() == null) {
+                throw new VocabularyFormValidationException(
+                        "Part of Speech is required.");
+            }
+
+            if (sense.getToeicFrequency() == null) {
+                throw new VocabularyFormValidationException(
+                        "TOEIC Frequency is required.");
+            }
+
+            if (!hasText(sense.getMeaningJa())) {
+                throw new VocabularyFormValidationException(
+                        "Japanese Meaning is required.");
+            }
+
+            if (!hasText(sense.getDefinition())) {
+                throw new VocabularyFormValidationException(
+                        "Definition is required.");
+            }
+
+            if (!hasText(sense.getExample())) {
+                throw new VocabularyFormValidationException(
+                        "Example is required.");
+            }
+
+            if (!hasText(sense.getExampleJa())) {
+                throw new VocabularyFormValidationException(
+                        "Japanese Example is required.");
+            }
+        }
+    }
+
+    private boolean hasText(String value) {
+        return value != null && !value.trim().isEmpty();
+    }
+
+    private String emptyToNull(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+
+        return value;
+    }
+
+    // ---------- Retrieve Vocabulary Word ----------
+
+    public VocabularyWordEntity getWordById(Long id) {
+        return vocabularyWordRepository.findWithSensesById(id)
+                .orElseThrow();
+    }
 }

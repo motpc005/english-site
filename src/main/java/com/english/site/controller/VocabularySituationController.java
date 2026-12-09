@@ -1,3 +1,4 @@
+
 package com.english.site.controller;
 
 import org.springframework.stereotype.Controller;
@@ -8,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.english.site.entity.VocabularySituationEntity;
+import com.english.site.exception.DuplicateResourceException;
 import com.english.site.service.VocabularySituationService;
 
 @Controller
@@ -21,36 +23,60 @@ public class VocabularySituationController {
 		this.vocabularySituationService = vocabularySituationService;
 	}
 
-	// ---------- Request Handlers (Method Declarations) ----------
+	// ---------- Admin Category Management ----------
 
-	// ---------- Admin Situation Management ----------
-
+	// Displays all vocabulary categories and the next available display position.
 	@GetMapping("/admin/vocabulary")
 	public String showVocabularySituations(Model model) {
 		model.addAttribute("categories", vocabularySituationService.getAllSituations());
+		model.addAttribute("nextSortOrder", vocabularySituationService.getNextSortOrder());
+
 		return "admin/vocabulary/categories/list";
 	}
 
+	// Displays the edit form for the selected category.
+	@GetMapping("/admin/vocabulary/categories/{id}/edit")
+	public String showEditSituationForm(@PathVariable Long id, Model model) {
+		VocabularySituationEntity situation = vocabularySituationService.getSituationById(id);
+
+		model.addAttribute("category", situation);
+		model.addAttribute("categories", vocabularySituationService.getAllSituations());
+
+		return "admin/vocabulary/categories/edit";
+	}
+
+	// ---------- Form Submissions ----------
+
+	// Creates a new vocabulary category.
 	@PostMapping("/admin/vocabulary/categories")
 	public String createVocabularySituation(
 			@RequestParam String code,
 			@RequestParam String name,
 			@RequestParam String description,
 			@RequestParam Integer sortOrder,
-			@RequestParam(defaultValue = "false") Boolean isPublished) {
+			@RequestParam(defaultValue = "false") Boolean isPublished,
+			Model model) {
 
-		vocabularySituationService.createVocabularySituation(
-				code, name, description, sortOrder, isPublished);
+		try {
+			vocabularySituationService.createVocabularySituation(
+					code, name, description, sortOrder, isPublished);
 
-		return "redirect:/admin/vocabulary";
+			return "redirect:/admin/vocabulary";
+
+		} catch (DuplicateResourceException e) {
+			model.addAttribute("errorMessage", e.getMessage());
+			model.addAttribute("code", code);
+			model.addAttribute("name", name);
+			model.addAttribute("description", description);
+			model.addAttribute("sortOrder", sortOrder);
+			model.addAttribute("isPublished", isPublished);
+			model.addAttribute("nextSortOrder", vocabularySituationService.getNextSortOrder());
+
+			return "admin/vocabulary/categories/new";
+		}
 	}
 
-	@PostMapping("/admin/vocabulary/categories/{id}/delete")
-	public String deleteVocabularySituation(@PathVariable Long id) {
-		vocabularySituationService.deleteVocabularySituation(id);
-		return "redirect:/admin/vocabulary";
-	}
-
+	// Updates an existing vocabulary category.
 	@PostMapping("/admin/vocabulary/categories/{id}/edit")
 	public String editVocabularySituation(
 			@PathVariable Long id,
@@ -66,12 +92,12 @@ public class VocabularySituationController {
 		return "redirect:/admin/vocabulary";
 	}
 
-	@GetMapping("/admin/vocabulary/categories/{id}/edit")
-	public String showEditSituationForm(@PathVariable Long id, Model model) {
-		VocabularySituationEntity situation = vocabularySituationService.getSituationById(id);
+	// Deletes the selected vocabulary category.
+	@PostMapping("/admin/vocabulary/categories/{id}/delete")
+	public String deleteVocabularySituation(@PathVariable Long id) {
+		vocabularySituationService.deleteVocabularySituation(id);
 
-		model.addAttribute("category", situation);
-		return "admin/vocabulary/categories/edit";
+		return "redirect:/admin/vocabulary";
 	}
 
 }

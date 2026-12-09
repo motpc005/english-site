@@ -3,26 +3,50 @@
 
 <head>
 	<meta charset="UTF-8">
-	<title>Admin Header</title>
+	<title>Admin Navigation</title>
 </head>
 
 <body>
-	<header th:fragment="adminHeader">
-		<h1>Admin Navigation</h1>
+	<aside th:fragment="adminHeader" class="admin-sidebar">
 
-		<nav class="admin-nav">
-			<div class="dropdown">
-				<a href="#" class="dropdown-toggle">Vocabulary</a>
-				<div class="dropdown-content">
-					<a href="/admin/vocabulary">Categories</a>
-					<a href="/admin/vocabulary/words">Words</a>
-				</div>
+		<div class="admin-sidebar-brand">
+			<h1>Admin Panel</h1>
+		</div>
+
+		<nav class="admin-sidebar-nav">
+
+			<div class="admin-nav-group">
+				<h2>Vocabulary</h2>
+				<a th:href="@{/admin/vocabulary/words}">
+					All Words
+				</a>
+				<a th:href="@{/admin/vocabulary/words/new}">
+					Add Word
+				</a>
+				<a th:href="@{/admin/vocabulary}">
+					Categories
+				</a>
 			</div>
 
-			<a href="/admin/grammar">Grammar</a>
-			<a href="/admin/linking">Pronunciation</a>
+			<div class="admin-nav-group">
+				<h2>Grammar</h2>
+				<a th:href="@{/admin/grammar}">
+					All Topics
+				</a>
+				<a th:href="@{/admin/grammar/categories}">
+					Categories
+				</a>
+			</div>
+
+			<div class="admin-nav-group">
+				<h2>Pronunciation</h2>
+				<a th:href="@{/admin/linking}">
+					All Topics
+				</a>
+			</div>
+
 		</nav>
-	</header>
+	</aside>
 </body>
 
 </html>

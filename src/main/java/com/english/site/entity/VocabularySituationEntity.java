@@ -1,4 +1,4 @@
-package com.english.site.entity; 
+package com.english.site.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -27,7 +27,7 @@ public class VocabularySituationEntity {
 	// ---------- Category Fields ----------
 	@Column(nullable = false, unique = true, length = 50)
 	private String code;
-	
+
 	@Column(nullable = false, length = 100)
 	private String name;
 
@@ -35,14 +35,14 @@ public class VocabularySituationEntity {
 	private String description;
 
 	@Column(name = "sort_order", nullable = false)
-	private Integer sortOrder = 0;
-	
+	private Integer sortOrder = 1;
+
 	@Column(name = "is_published", nullable = false)
 	private Boolean isPublished = false;
 
 	// ---------- Constructor ----------
 	public VocabularySituationEntity(
-			String code, String name, String description, 
+			String code, String name, String description,
 			Integer sortOrder, Boolean isPublished) {
 
 		this.code = code;

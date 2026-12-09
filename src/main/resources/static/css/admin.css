@@ -1,0 +1,732 @@
+/* ---------- Admin Base Styles ---------- */
+
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	background-color: #f1f5f9;
+	color: #1e293b;
+	font-family: Arial, sans-serif;
+}
+
+.admin-layout {
+	display: flex;
+	min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+
+.admin-sidebar {
+	box-sizing: border-box;
+	width: 250px;
+	min-width: 250px;
+	min-height: 100vh;
+	padding: 28px 18px;
+	background-color: #172554;
+	color: #ffffff;
+}
+
+.admin-sidebar-brand {
+	padding: 0 12px 28px;
+	border-bottom: 1px solid #334675;
+}
+
+.admin-sidebar-brand h1 {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 600;
+}
+
+.admin-sidebar-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	margin-top: 28px;
+}
+
+.admin-nav-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.admin-nav-group h2 {
+	margin: 0 12px 8px;
+	color: #94a3b8;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.admin-nav-group a {
+	display: block;
+	padding: 11px 12px;
+	border-radius: 6px;
+	color: #e2e8f0;
+	font-size: 14px;
+	text-decoration: none;
+	transition: background-color 0.2s ease;
+}
+
+.admin-nav-group a:hover {
+	background-color: #263b70;
+	color: #ffffff;
+}
+
+/* ---------- Main Content ---------- */
+
+.admin-main {
+	box-sizing: border-box;
+	flex: 1;
+	min-width: 0;
+	padding: 36px 40px;
+}
+
+.admin-page-header {
+	margin-bottom: 28px;
+}
+
+.admin-page-header h1 {
+	margin: 0;
+	color: #0f172a;
+	font-size: 28px;
+	font-weight: 600;
+}
+
+/* ---------- Content Sections ---------- */
+
+.admin-content-section {
+	max-width: none;
+	margin: 0;
+	padding: 28px;
+	background-color: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+}
+
+.admin-section-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.admin-section-header h2 {
+	margin: 0;
+	color: #0f172a;
+	font-size: 20px;
+}
+
+.admin-section-description {
+	margin: 0;
+	color: #64748b;
+	font-size: 14px;
+}
+
+/* ---------- Buttons ---------- */
+
+.admin-button {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	padding: 9px 15px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+.admin-button-primary {
+	background-color: #2563eb;
+	color: #ffffff;
+}
+
+.admin-button-primary:hover {
+	background-color: #1d4ed8;
+}
+
+.admin-button-secondary {
+	background-color: #ffffff;
+	border-color: #cbd5e1;
+	color: #334155;
+}
+
+.admin-button-secondary:hover {
+	background-color: #f1f5f9;
+}
+
+.admin-button-danger {
+	background-color: #ffffff;
+	border-color: #fecaca;
+	color: #dc2626;
+}
+
+.admin-button-danger:hover {
+	background-color: #fef2f2;
+}
+
+/* ---------- Admin Forms ---------- */
+
+.admin-form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.admin-form-section {
+	max-width: none;
+	margin: 0;
+	padding: 28px;
+	background-color: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+}
+
+.admin-form-section-header {
+	margin-bottom: 20px;
+}
+
+.admin-form-section-header h2,
+.admin-delete-section h2 {
+	margin: 0 0 6px;
+	color: #0f172a;
+	font-size: 20px;
+}
+
+.admin-form-section-header p {
+	margin: 0;
+	color: #64748b;
+	font-size: 14px;
+}
+
+/* ---------- Form Fields ---------- */
+
+.admin-form-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.admin-form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	margin-bottom: 8px;
+}
+
+.admin-form-group label {
+	color: #334155;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.admin-form-group input,
+.admin-form-group select,
+.admin-form-group textarea {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	background-color: #ffffff;
+	color: #1e293b;
+	font-family: inherit;
+	font-size: 14px;
+}
+
+.admin-form-group textarea {
+	resize: vertical;
+	line-height: 1.5;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus,
+.admin-form-group textarea:focus {
+	outline: none;
+	border-color: #2563eb;
+	box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.admin-field-hint {
+	margin: 0;
+	color: #64748b;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* ---------- Category Form ---------- */
+
+.admin-category-form {
+	gap: 6px;
+}
+
+.admin-category-form .admin-form-group {
+	margin-bottom: 0;
+}
+
+/* ---------- Publication Checkbox ---------- */
+
+.admin-checkbox-group {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 4px;
+}
+
+.admin-checkbox-group input {
+	width: 16px;
+	height: 16px;
+	accent-color: #2563eb;
+}
+
+.admin-checkbox-group label {
+	color: #334155;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+/* ---------- Search ---------- */
+
+.admin-search-form {
+	margin-bottom: 20px;
+}
+
+.admin-search-group {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.admin-search-group label {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.admin-search-group input {
+	box-sizing: border-box;
+	width: 260px;
+	max-width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	font-size: 14px;
+}
+
+.admin-search-group input:focus {
+	outline: none;
+	border-color: #2563eb;
+	box-shadow: 0 0 0 2px #dbeafe;
+}
+
+/* ---------- Result Count and Empty State ---------- */
+
+.admin-result-count {
+	margin: 20px 0 14px;
+	color: #64748b;
+	font-size: 14px;
+}
+
+.admin-result-count strong {
+	color: #1e293b;
+}
+
+.admin-empty-state {
+	padding: 36px 20px;
+	border-radius: 6px;
+	background-color: #f8fafc;
+	color: #64748b;
+	text-align: center;
+}
+
+/* ---------- Tables ---------- */
+
+.admin-table-wrapper {
+	width: 100%;
+	overflow-x: auto;
+}
+
+.admin-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+.admin-table th {
+	padding: 10px 8px;
+	border-bottom: 1px solid #e2e8f0;
+	background-color: #f8fafc;
+	color: #64748b;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.admin-table td {
+	padding: 6px 10px;
+	border-bottom: 1px solid #e2e8f0;
+	color: #334155;
+	font-size: 14px;
+	vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+	background-color: #f8fafc;
+}
+
+.admin-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.admin-word-name {
+	color: #1e293b;
+	font-weight: 600;
+}
+
+/* ---------- Publication Status ---------- */
+
+.admin-status {
+	display: inline-block;
+	padding: 5px 9px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.admin-status-published {
+	background-color: #dcfce7;
+	color: #166534;
+}
+
+.admin-status-unpublished {
+	background-color: #f1f5f9;
+	color: #475569;
+}
+
+/* ---------- Table Actions ---------- */
+
+.admin-table-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
+}
+
+.admin-table-actions form {
+	margin: 0;
+}
+
+/* ---------- Pagination ---------- */
+
+.admin-pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 24px;
+}
+
+.admin-pagination a {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	min-width: 34px;
+	padding: 8px 11px;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	color: #334155;
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.admin-pagination a:hover {
+	border-color: #93c5fd;
+	background-color: #eff6ff;
+}
+
+.admin-pagination a.admin-page-current {
+	border-color: #2563eb;
+	background-color: #2563eb;
+	color: #ffffff;
+}
+
+/* ---------- Vocabulary Sense Cards (Word Meanings) ---------- */
+
+.admin-sense-card {
+	margin-bottom: 28px;
+	padding: 26px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	background-color: #ffffff;
+}
+
+.admin-sense-header {
+	margin-bottom: 26px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-sense-header h3 {
+	margin: 0;
+	color: #1e40af;
+	font-size: 19px;
+}
+
+.admin-sense-section {
+	margin-bottom: 28px;
+	padding-bottom: 22px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-sense-section:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: none;
+}
+
+.admin-sense-section h4 {
+	margin: 0 0 20px;
+	color: #1e293b;
+	font-size: 16px;
+}
+
+/* ---------- Optional Fields ---------- */
+
+.admin-optional-section {
+	padding: 20px;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	background-color: #f8fafc;
+}
+
+.admin-optional-section h4 {
+	margin-bottom: 8px;
+}
+
+.admin-optional-section .admin-section-description {
+	margin-bottom: 20px;
+}
+
+/* ---------- Related Information (Synonyms & Collocations) ---------- */
+
+.admin-related-group {
+	margin-top: 24px;
+	padding: 20px;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	background-color: #f8fafc;
+}
+
+.admin-related-group h5 {
+	margin: 0 0 18px;
+	color: #334155;
+	font-size: 15px;
+}
+
+.admin-related-row {
+	display: flex;
+	align-items: flex-end;
+	gap: 14px;
+	margin-bottom: 14px;
+}
+
+.admin-related-row .admin-form-group {
+	flex: 1;
+	margin-bottom: 0;
+}
+
+.admin-related-row>button {
+	flex-shrink: 0;
+	margin-bottom: 0;
+}
+
+/* ---------- Form Actions ---------- */
+
+.admin-add-sense-button {
+	margin-top: 4px;
+}
+
+.admin-form-actions {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 12px;
+}
+
+.admin-error-message {
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid #fecaca;
+	border-radius: 6px;
+	background-color: #fef2f2;
+	color: #b91c1c;
+	font-size: 14px;
+}
+
+/* ---------- Delete Senses (Word Meaning) ---------- */
+
+.admin-delete-section {
+	border-color: #fecaca;
+}
+
+.admin-delete-section h2 {
+	color: #991b1b;
+}
+
+.admin-delete-section .admin-section-description {
+	margin-bottom: 20px;
+}
+
+.admin-delete-sense-form {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 14px 0;
+	border-top: 1px solid #e2e8f0;
+}
+
+.admin-delete-sense-form span {
+	color: #334155;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+/* ---------- Responsive Layout ---------- */
+
+@media (max-width: 768px) {
+
+	.admin-layout {
+		flex-direction: column;
+	}
+
+	.admin-sidebar {
+		width: 100%;
+		min-width: 0;
+		min-height: auto;
+		padding: 18px;
+	}
+
+	.admin-sidebar-brand {
+		padding: 0 8px 16px;
+	}
+
+	.admin-sidebar-nav {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+		margin-top: 18px;
+	}
+
+	.admin-main {
+		padding: 24px 18px;
+	}
+
+	.admin-page-header h1 {
+		font-size: 24px;
+	}
+
+	.admin-content-section {
+		padding: 20px;
+	}
+
+	.admin-section-header {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.admin-search-group {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.admin-search-group input {
+		width: 100%;
+	}
+
+	.admin-search-group .admin-button {
+		box-sizing: border-box;
+		width: 100%;
+	}
+
+	.admin-table {
+		min-width: 850px;
+	}
+
+	.admin-table-actions {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.admin-form-section {
+		padding: 20px;
+	}
+
+	.admin-sense-card {
+		padding: 18px;
+	}
+
+	.admin-form-grid {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+
+	.admin-related-row {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.admin-related-row>button {
+		align-self: flex-start;
+	}
+
+	.admin-form-actions {
+		justify-content: stretch;
+	}
+
+	.admin-form-actions>* {
+		flex: 1;
+		text-align: center;
+	}
+}
+
+@media (max-width: 480px) {
+
+	.admin-sidebar-nav {
+		grid-template-columns: 1fr;
+	}
+
+	.admin-content-section {
+		padding: 16px;
+	}
+
+	.admin-form-section {
+		padding: 16px;
+	}
+
+	.admin-sense-card {
+		padding: 14px;
+	}
+
+	.admin-related-group {
+		padding: 14px;
+	}
+
+	.admin-form-actions {
+		flex-direction: column-reverse;
+	}
+
+	.admin-form-actions>* {
+		box-sizing: border-box;
+		width: 100%;
+	}
+}

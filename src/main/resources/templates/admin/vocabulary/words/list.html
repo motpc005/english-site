@@ -2,132 +2,165 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Vocabulary Words</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+	<meta charset="UTF-8">
+	<title>Vocabulary Words</title>
+
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 
 <body>
 
-    <div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
+	<div class="admin-layout">
 
-    <header>
-        <h1>Vocabulary Words</h1>
-    </header>
+		<!-- Sidebar -->
+		<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
 
-    <main>
-        <section>
-            <h2>Available Words</h2>
+		<!-- Main Content -->
+		<main class="admin-main">
 
-            <!-- Search -->
-            <form th:action="@{/admin/vocabulary/words}" method="get">
-                <div>
-                    <label for="keyword">Search Word: </label>
-                    <input type="text" id="keyword" name="keyword"
-                           th:value="${keyword}">
-                    <button type="submit">Search</button>
-                    <a th:href="@{/admin/vocabulary/words}">Clear</a>
-                </div>
-            </form>
+			<header class="admin-page-header">
+				<h1>Vocabulary Words</h1>
+			</header>
 
-            <!-- Total Count -->
-            <p>
-                Total matching words:
-                <span th:text="${totalCount}">0</span>
-            </p>
+			<!-- Word List -->
+			<section class="admin-content-section">
 
-            <!-- Empty State -->
-            <p th:if="${#lists.isEmpty(words)}">
-                No matching vocabulary words found.
-            </p>
+				<div class="admin-section-header">
+					<h2>All Words</h2>
 
-            <!-- Word List -->
-            <div th:each="word : ${words}">
-                <h3>Word: <span th:text="${word.headword}">Word</span></h3>
+					<a class="admin-button admin-button-primary" th:href="@{/admin/vocabulary/words/new}">
+						Add Vocabulary Word
+					</a>
+				</div>
 
-                <p>International Phonetic Alphabet:
-                    <span th:text="${word.ipa}">IPA</span>
-                </p>
+				<!-- Search -->
+				<form class="admin-search-form" th:action="@{/admin/vocabulary/words}" method="get">
 
-                <p>Katakana Pronunciation:
-                    <span th:text="${word.katakana}">Katakana</span>
-                </p>
+					<div class="admin-search-group">
+						<label for="keyword">Search Word</label>
 
-                <p>Published:
-                    <span th:text="${word.isPublished}">False</span>
-                </p>
+						<input type="text" id="keyword" name="keyword" th:value="${keyword}"
+							placeholder="Enter a word...">
 
-                <p>Senses:
-                    <span th:text="${#lists.size(word.senses)}">0</span>
-                </p>
+						<button type="submit" class="admin-button admin-button-primary">
+							Search
+						</button>
 
-                <form th:action="@{/admin/vocabulary/words/{id}/delete(id=${word.id})}"
-                      method="post"
-                      onsubmit="return confirm('Delete this word and all its associated data?');">
-                    <button type="submit">Delete</button>
-                </form>
+						<a class="admin-button admin-button-secondary" th:href="@{/admin/vocabulary/words}">
+							Clear
+						</a>
+					</div>
+				</form>
 
-                <br>
+				<!-- Total Count -->
+				<p class="admin-result-count">
+					Total matching words:
+					<strong th:text="${totalCount}">0</strong>
+				</p>
 
-                <a class="button"
-                   th:href="@{/admin/vocabulary/words/{id}/edit(id=${word.id})}">
-                    Edit
-                </a>
-            </div>
+				<!-- Empty State -->
+				<p class="admin-empty-state" th:if="${#lists.isEmpty(words)}">
+					No matching vocabulary words found.
+				</p>
 
-            <!-- Pagination -->
-            <div th:if="${totalPages > 1}">
+				<!-- Word Table -->
+				<div class="admin-table-wrapper" th:unless="${#lists.isEmpty(words)}">
 
-                <a th:if="${currentPage > 0}"
-                   th:href="@{/admin/vocabulary/words(page=${currentPage - 1}, keyword=${keyword})}">
-                    Previous
-                </a>
+					<table class="admin-table">
+						<thead>
+							<tr>
+								<th>Headword</th>
+								<th>IPA</th>
+								<th>Katakana Pronunciation</th>
+								<th>Senses</th>
+								<th>Published</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
 
-                <span th:each="pageNumber : ${#numbers.sequence(0, totalPages - 1)}">
-                    <a th:href="@{/admin/vocabulary/words(page=${pageNumber}, keyword=${keyword})}"
-                       th:text="${pageNumber + 1}"
-                       th:style="${pageNumber == currentPage} ? 'font-weight: bold;' : ''">
-                    </a>
-                </span>
+						<tbody>
+							<tr th:each="word : ${words}">
 
-                <a th:if="${currentPage + 1 < totalPages}"
-                   th:href="@{/admin/vocabulary/words(page=${currentPage + 1}, keyword=${keyword})}">
-                    Next
-                </a>
+								<td class="admin-word-name" th:text="${word.headword}">
+									Word
+								</td>
 
-            </div>
+								<td th:text="${word.ipa}">
+									IPA
+								</td>
 
-        </section>
+								<td th:text="${word.katakana}">
+									Katakana
+								</td>
 
-        <section>
-            <h2>Create New Word</h2>
+								<td th:text="${#lists.size(word.senses)}">
+									0
+								</td>
 
-            <form th:action="@{/admin/vocabulary/words}" method="post">
-                <div>
-                    <label for="headword">Word: </label>
-                    <input type="text" id="headword" name="headword" required>
-                </div>
+								<td>
+									<span class="admin-status"
+										th:classappend="${word.isPublished} ? ' admin-status-published' : ' admin-status-unpublished'"
+										th:text="${word.isPublished} ? 'Published' : 'Draft'">
+										Draft
+									</span>
+								</td>
 
-                <div>
-                    <label for="ipa">International Phonetic Alphabet</label>
-                    <input type="text" id="ipa" name="ipa" required>
-                </div>
+								<td>
+									<div class="admin-table-actions">
 
-                <div>
-                    <label for="katakana">Katakana Pronunciation</label>
-                    <input type="text" id="katakana" name="katakana" required>
-                </div>
+										<a class="admin-button admin-button-secondary"
+											th:href="@{/admin/vocabulary/words/{id}/edit(id=${word.id})}">
+											Edit
+										</a>
 
-                <div>
-                    <input type="checkbox" id="isPublished" name="isPublished" value="true">
-                    <label for="isPublished">Published</label>
-                </div>
+										<form th:action="@{/admin/vocabulary/words/{id}/delete(id=${word.id})}"
+											method="post"
+											onsubmit="return confirm('Delete this word, all its meanings (senses), and all associated synonyms, collocations, and situation assignments? This action cannot be undone.');">
 
-                <button type="submit">Create Word</button>
-            </form>
-        </section>
+											<button type="submit" class="admin-button admin-button-danger">
+												Delete
+											</button>
+										</form>
 
-    </main>
+									</div>
+								</td>
+
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Pagination -->
+				<div class="admin-pagination" th:if="${totalPages > 1}">
+
+					<a th:if="${currentPage > 0}"
+						th:href="@{/admin/vocabulary/words(page=${currentPage - 1}, keyword=${keyword})}">
+						Previous
+					</a>
+
+					<span th:each="pageNumber : ${#numbers.sequence(0, totalPages - 1)}">
+
+						<a th:href="@{/admin/vocabulary/words(page=${pageNumber}, keyword=${keyword})}"
+							th:text="${pageNumber + 1}"
+							th:classappend="${pageNumber == currentPage} ? ' admin-page-current' : ''">
+						</a>
+
+					</span>
+
+					<a th:if="${currentPage + 1 < totalPages}"
+						th:href="@{/admin/vocabulary/words(page=${currentPage + 1}, keyword=${keyword})}">
+						Next
+					</a>
+
+				</div>
+
+			</section>
+
+		</main>
+
+	</div>
 
 </body>
+
 </html>

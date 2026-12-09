@@ -3,196 +3,527 @@
 
 <head>
 	<meta charset="UTF-8">
-	<title>Edit Vocabulary Word</title>
+	<title>Vocabulary Word Editor</title>
+
 	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
+
 	<script th:src="@{/js/vocabularyWordForm.js}" defer></script>
 </head>
 
 <body>
 
-	<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
+	<div class="admin-layout">
 
-	<header>
-		<h1>Edit Vocabulary Word</h1>
-	</header>
+		<!-- Sidebar -->
+		<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
 
-	<main>
-		<section>
+		<!-- Main Content -->
+		<main class="admin-main">
 
-			<form th:action="@{/admin/vocabulary/words/{id}/edit(id=${wordId})}" th:object="${wordForm}" method="post">
+			<header class="admin-page-header">
+				<h1 th:text="${wordId == null} ? 'Add Vocabulary Word' : 'Edit Vocabulary Word'">
+					Vocabulary Word Editor
+				</h1>
+			</header>
 
-				<p th:if="${errorMessage}" th:text="${errorMessage}" style="color: red;">
+			<!-- Vocabulary Word Form -->
+			<form class="admin-form"
+				th:action="${wordId == null} ? @{/admin/vocabulary/words} : @{/admin/vocabulary/words/{id}/edit(id=${wordId})}"
+				th:object="${wordForm}" method="post">
+
+				<p class="admin-error-message" th:if="${errorMessage}" th:text="${errorMessage}">
 				</p>
 
-				<h2>Word Information</h2>
+				<!-- Word Information -->
+				<section class="admin-form-section">
 
-				<div>
-					<label for="headword">Word: </label>
-					<input type="text" id="headword" th:field="*{headword}" required>
-				</div>
+					<div class="admin-form-section-header">
+						<h2>Word Information</h2>
+					</div>
 
-				<div>
-					<label for="ipa">International Phonetic Alphabet: </label>
-					<input type="text" id="ipa" th:field="*{ipa}" required>
-				</div>
+					<div class="admin-form-grid">
 
-				<div>
-					<label for="katakana">Katakana Pronunciation: </label>
-					<input type="text" id="katakana" th:field="*{katakana}" required>
-				</div>
-
-				<div>
-					<input type="checkbox" id="isPublished" th:field="*{isPublished}">
-					<label for="isPublished">Published: </label>
-				</div>
-
-				<br>
-
-				<h2>Word Senses</h2>
-
-				<div id="senseContainer">
-
-					<div class="sense-form" th:each="sense, iterStat : *{senses}">
-
-						<input type="hidden" th:field="*{senses[__${iterStat.index}__].id}">
-
-						<div>
-							<label th:for="|senseOrder${iterStat.index}|">
-								Sense Order:
-							</label>
-							<input type="number" th:id="|senseOrder${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].senseOrder}" required>
+						<div class="admin-form-group">
+							<label for="headword">Word</label>
+							<input type="text" id="headword" th:field="*{headword}" required>
 						</div>
 
-						<div>
-							<label th:for="|partOfSpeech${iterStat.index}|">
-								Part Of Speech:
-							</label>
-							<select th:id="|partOfSpeech${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].partOfSpeech}" required>
-								<option value="NOUN">Noun</option>
-								<option value="VERB">Verb</option>
-								<option value="ADJECTIVE">Adjective</option>
-								<option value="ADVERB">Adverb</option>
-								<option value="PREPOSITION">Preposition</option>
-								<option value="CONJUNCTION">Conjunction</option>
-								<option value="PRONOUN">Pronoun</option>
-								<option value="DETERMINER">Determiner</option>
-								<option value="INTERJECTION">Interjection</option>
-							</select>
+						<div class="admin-form-group">
+							<label for="ipa">International Phonetic Alphabet (IPA)</label>
+							<input type="text" id="ipa" th:field="*{ipa}" required>
 						</div>
 
-						<div>
-							<label th:for="|toeicFrequency${iterStat.index}|">
-								TOEIC Frequency:
-							</label>
-							<select th:id="|toeicFrequency${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].toeicFrequency}" required>
-								<option value="VERY_FREQUENT">Very Frequent</option>
-								<option value="COMMON">Common</option>
-								<option value="LESS_COMMON">Less Common</option>
-							</select>
+						<div class="admin-form-group">
+							<label for="katakana">Katakana Pronunciation</label>
+							<input type="text" id="katakana" th:field="*{katakana}" required>
 						</div>
-
-						<div>
-							<label th:for="|meaningJa${iterStat.index}|">
-								Japanese Meaning:
-							</label>
-							<input type="text" th:id="|meaningJa${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].meaningJa}" required>
-						</div>
-
-						<div>
-							<label th:for="|definition${iterStat.index}|">
-								Definition:
-							</label>
-							<textarea th:id="|definition${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].definition}" required></textarea>
-						</div>
-
-						<div>
-							<label th:for="|example${iterStat.index}|">
-								Example:
-							</label>
-							<textarea th:id="|example${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].example}" required></textarea>
-						</div>
-
-						<div>
-							<label th:for="|exampleJa${iterStat.index}|">
-								Japanese Example:
-							</label>
-							<textarea th:id="|exampleJa${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].exampleJa}" required></textarea>
-						</div>
-
-						<div>
-							<label th:for="|ipaOverride${iterStat.index}|">
-								IPA Override:
-							</label>
-							<input type="text" th:id="|ipaOverride${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].ipaOverride}">
-						</div>
-
-						<div>
-							<label th:for="|katakanaOverride${iterStat.index}|">
-								Katakana Override:
-							</label>
-							<input type="text" th:id="|katakanaOverride${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].katakanaOverride}">
-						</div>
-
-						<div>
-							<label th:for="|usageNote${iterStat.index}|">
-								Usage Note:
-							</label>
-							<textarea th:id="|usageNote${iterStat.index}|"
-								th:field="*{senses[__${iterStat.index}__].usageNote}"></textarea>
-						</div>
-
-						<hr>
 
 					</div>
 
+					<div class="admin-checkbox-group">
+						<input type="checkbox" id="isPublished" th:field="*{isPublished}">
+						<label for="isPublished">Published</label>
+					</div>
+
+				</section>
+
+				<!-- Word Senses -->
+				<section class="admin-form-section">
+
+					<div class="admin-form-section-header">
+						<h2>Word Senses</h2>
+						<p>Each sense represents a separate meaning of the word.</p>
+					</div>
+
+					<div id="senseContainer">
+
+						<div class="sense-form admin-sense-card" th:each="sense, iterStat : *{senses}"
+							th:attr="data-sense-index=${iterStat.index}">
+
+							<input type="hidden" th:field="*{senses[__${iterStat.index}__].id}">
+
+							<div class="admin-sense-header">
+								<h3>
+									Sense
+									<span th:text="${iterStat.index + 1}">1</span>
+								</h3>
+							</div>
+
+							<!-- Basic Information -->
+							<div class="admin-sense-section">
+								<h4>Basic Information</h4>
+
+								<div class="admin-form-grid">
+
+									<div class="admin-form-group">
+										<label th:for="|senseOrder${iterStat.index}|">
+											Sense Order
+										</label>
+										<input type="number" th:id="|senseOrder${iterStat.index}|"
+											th:field="*{senses[__${iterStat.index}__].senseOrder}" required>
+									</div>
+
+									<div class="admin-form-group">
+										<label th:for="|partOfSpeech${iterStat.index}|">
+											Part of Speech
+										</label>
+										<select th:id="|partOfSpeech${iterStat.index}|"
+											th:field="*{senses[__${iterStat.index}__].partOfSpeech}" required>
+											<option value="NOUN">Noun</option>
+											<option value="VERB">Verb</option>
+											<option value="ADJECTIVE">Adjective</option>
+											<option value="ADVERB">Adverb</option>
+											<option value="PREPOSITION">Preposition</option>
+											<option value="CONJUNCTION">Conjunction</option>
+											<option value="PRONOUN">Pronoun</option>
+											<option value="DETERMINER">Determiner</option>
+											<option value="INTERJECTION">Interjection</option>
+										</select>
+									</div>
+
+									<div class="admin-form-group">
+										<label th:for="|toeicFrequency${iterStat.index}|">
+											TOEIC Frequency
+										</label>
+										<select th:id="|toeicFrequency${iterStat.index}|"
+											th:field="*{senses[__${iterStat.index}__].toeicFrequency}" required>
+											<option value="VERY_FREQUENT">Very Frequent</option>
+											<option value="COMMON">Common</option>
+											<option value="LESS_COMMON">Less Common</option>
+										</select>
+									</div>
+
+								</div>
+							</div>
+
+							<!-- Meaning -->
+							<div class="admin-sense-section">
+								<h4>Meaning</h4>
+
+								<div class="admin-form-group">
+									<label th:for="|meaningJa${iterStat.index}|">
+										Japanese Meaning
+									</label>
+									<input type="text" th:id="|meaningJa${iterStat.index}|"
+										th:field="*{senses[__${iterStat.index}__].meaningJa}" required>
+								</div>
+
+								<div class="admin-form-group">
+									<label th:for="|definition${iterStat.index}|">
+										Definition
+									</label>
+									<textarea th:id="|definition${iterStat.index}|"
+										th:field="*{senses[__${iterStat.index}__].definition}" rows="3"
+										required></textarea>
+								</div>
+							</div>
+
+							<!-- Examples -->
+							<div class="admin-sense-section">
+								<h4>Examples</h4>
+
+								<div class="admin-form-group">
+									<label th:for="|example${iterStat.index}|">
+										English Example
+									</label>
+									<textarea th:id="|example${iterStat.index}|"
+										th:field="*{senses[__${iterStat.index}__].example}" rows="3"
+										required></textarea>
+								</div>
+
+								<div class="admin-form-group">
+									<label th:for="|exampleJa${iterStat.index}|">
+										Japanese Example
+									</label>
+									<textarea th:id="|exampleJa${iterStat.index}|"
+										th:field="*{senses[__${iterStat.index}__].exampleJa}" rows="3"
+										required></textarea>
+								</div>
+							</div>
+
+							<!-- Optional Information -->
+							<div class="admin-sense-section admin-optional-section">
+								<h4>Additional Information</h4>
+								<p class="admin-section-description">
+									These fields are optional.
+								</p>
+
+								<div class="admin-form-grid">
+
+									<div class="admin-form-group">
+										<label th:for="|ipaOverride${iterStat.index}|">
+											IPA Override
+										</label>
+										<input type="text" th:id="|ipaOverride${iterStat.index}|"
+											th:field="*{senses[__${iterStat.index}__].ipaOverride}">
+									</div>
+
+									<div class="admin-form-group">
+										<label th:for="|katakanaOverride${iterStat.index}|">
+											Katakana Override
+										</label>
+										<input type="text" th:id="|katakanaOverride${iterStat.index}|"
+											th:field="*{senses[__${iterStat.index}__].katakanaOverride}">
+									</div>
+
+								</div>
+
+								<div class="admin-form-group">
+									<label th:for="|usageNote${iterStat.index}|">
+										Usage Note
+									</label>
+									<textarea th:id="|usageNote${iterStat.index}|"
+										th:field="*{senses[__${iterStat.index}__].usageNote}" rows="3"></textarea>
+								</div>
+							</div>
+
+							<!-- Related Information -->
+							<div class="admin-sense-section">
+								<h4>Related Information</h4>
+
+								<!-- Situations -->
+								<div class="admin-related-group">
+									<h5>Situations</h5>
+
+									<div class="situation-container">
+
+										<div class="situation-row admin-related-row"
+											th:each="situationAssignment, situationStat : ${sense.situations}">
+
+											<input type="hidden" data-field="id"
+												th:field="*{senses[__${iterStat.index}__].situations[__${situationStat.index}__].id}">
+
+											<div class="admin-form-group">
+												<label>Situation</label>
+												<select data-field="situationId">
+													<option value="">Select a situation</option>
+													<option th:each="situation : ${situations}"
+														th:value="${situation.id}" th:text="${situation.name}"
+														th:selected="${situation.id == situationAssignment.situationId}">
+													</option>
+												</select>
+											</div>
+
+											<button type="button"
+												class="remove-situation-button admin-button admin-button-danger">
+												Remove
+											</button>
+
+										</div>
+
+										<div class="situation-row admin-related-row"
+											th:if="${#lists.isEmpty(sense.situations)}">
+
+											<input type="hidden" data-field="id">
+
+											<div class="admin-form-group">
+												<label>Situation</label>
+												<select data-field="situationId">
+													<option value="">Select a situation</option>
+													<option th:each="situation : ${situations}"
+														th:value="${situation.id}" th:text="${situation.name}">
+													</option>
+												</select>
+											</div>
+
+											<button type="button"
+												class="remove-situation-button admin-button admin-button-danger">
+												Remove
+											</button>
+
+										</div>
+
+									</div>
+
+									<button type="button"
+										class="add-situation-button admin-button admin-button-secondary">
+										Add Situation
+									</button>
+								</div>
+
+								<!-- Synonyms -->
+								<div class="admin-related-group">
+									<h5>Synonyms</h5>
+
+									<div class="synonym-container">
+
+										<div class="synonym-row admin-related-row"
+											th:each="synonym, synonymStat : ${sense.synonyms}">
+
+											<input type="hidden" data-field="id"
+												th:field="*{senses[__${iterStat.index}__].synonyms[__${synonymStat.index}__].id}">
+
+											<div class="admin-form-group">
+												<label>Synonym</label>
+												<input type="text" data-field="synonym"
+													th:field="*{senses[__${iterStat.index}__].synonyms[__${synonymStat.index}__].synonym}">
+											</div>
+
+											<button type="button"
+												class="remove-synonym-button admin-button admin-button-danger">
+												Remove
+											</button>
+
+										</div>
+
+										<div class="synonym-row admin-related-row"
+											th:if="${#lists.isEmpty(sense.synonyms)}">
+
+											<input type="hidden" data-field="id"
+												th:name="|senses[${iterStat.index}].synonyms[0].id|">
+
+											<div class="admin-form-group">
+												<label>Synonym</label>
+												<input type="text" data-field="synonym"
+													th:name="|senses[${iterStat.index}].synonyms[0].synonym|">
+											</div>
+
+											<button type="button"
+												class="remove-synonym-button admin-button admin-button-danger">
+												Remove
+											</button>
+
+										</div>
+
+									</div>
+
+									<button type="button"
+										class="add-synonym-button admin-button admin-button-secondary">
+										Add Synonym
+									</button>
+								</div>
+
+								<!-- Collocations -->
+								<div class="admin-related-group">
+									<h5>Collocations</h5>
+
+									<div class="collocation-container">
+
+										<div class="collocation-row admin-related-row"
+											th:each="collocation, collocationStat : ${sense.collocations}">
+
+											<input type="hidden" data-field="id"
+												th:field="*{senses[__${iterStat.index}__].collocations[__${collocationStat.index}__].id}">
+
+											<div class="admin-form-group">
+												<label>Collocation</label>
+												<input type="text" data-field="collocation"
+													th:field="*{senses[__${iterStat.index}__].collocations[__${collocationStat.index}__].collocation}">
+											</div>
+
+											<div class="admin-form-group">
+												<label>Katakana Pronunciation</label>
+												<input type="text" data-field="katakanaPronunciation"
+													th:field="*{senses[__${iterStat.index}__].collocations[__${collocationStat.index}__].katakanaPronunciation}">
+											</div>
+
+											<button type="button"
+												class="remove-collocation-button admin-button admin-button-danger">
+												Remove
+											</button>
+
+										</div>
+
+										<div class="collocation-row admin-related-row"
+											th:if="${#lists.isEmpty(sense.collocations)}">
+
+											<input type="hidden" data-field="id"
+												th:name="|senses[${iterStat.index}].collocations[0].id|">
+
+											<div class="admin-form-group">
+												<label>Collocation</label>
+												<input type="text" data-field="collocation"
+													th:name="|senses[${iterStat.index}].collocations[0].collocation|">
+											</div>
+
+											<div class="admin-form-group">
+												<label>Katakana Pronunciation</label>
+												<input type="text" data-field="katakanaPronunciation"
+													th:name="|senses[${iterStat.index}].collocations[0].katakanaPronunciation|">
+											</div>
+
+											<button type="button"
+												class="remove-collocation-button admin-button admin-button-danger">
+												Remove
+											</button>
+
+										</div>
+
+									</div>
+
+									<button type="button"
+										class="add-collocation-button admin-button admin-button-secondary">
+										Add Collocation
+									</button>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+					<button type="button" id="addSenseButton"
+						class="admin-button admin-button-secondary admin-add-sense-button">
+						Add Sense
+					</button>
+
+				</section>
+
+				<!-- Form Actions -->
+				<div class="admin-form-actions">
+
+					<a class="admin-button admin-button-secondary" th:href="@{/admin/vocabulary/words}">
+						Cancel
+					</a>
+
+					<button type="submit" class="admin-button admin-button-primary"
+						th:text="${wordId == null} ? 'Create Vocabulary Word' : 'Save Changes'">
+						Save
+					</button>
+
 				</div>
-
-				<button type="button" id="addSenseButton">Add Sense</button>
-
-				<br><br>
-
-				<button type="submit">Save Changes</button>
 
 			</form>
 
-			<!-- Separate forms for deleting existing senses -->
-			<div th:if="${!wordForm.senses.isEmpty()}">
+			<!-- Delete Existing Senses -->
+			<section class="admin-form-section admin-delete-section"
+				th:if="${wordId != null and !wordForm.senses.isEmpty()}">
 
 				<h2>Delete Senses</h2>
 
+				<p class="admin-section-description">
+					Deleting a sense also deletes its associated synonyms,
+					collocations, and situation assignments.
+				</p>
+
 				<div th:each="sense : ${wordForm.senses}" th:if="${sense.id != null}">
 
-					<form th:action="@{/admin/vocabulary/words/{id}/senses/{senseId}/delete(
-                                      id=${wordId},
-                                      senseId=${sense.id})}" method="post"
+					<form class="admin-delete-sense-form" th:action="@{/admin/vocabulary/words/{wordId}/senses/{senseId}/delete(
+                              wordId=${wordId},
+                              senseId=${sense.id})}" method="post"
 						onsubmit="return confirm('Are you sure you want to delete this sense and its associated synonyms, collocations, and situation assignments? This action cannot be undone.');">
 
-						<button type="submit" th:text="|Delete Sense ${sense.senseOrder}|">
+						<span th:text="|Sense ${sense.senseOrder}|">
+							Sense
+						</span>
+
+						<button type="submit" class="admin-button admin-button-danger"
+							th:text="|Delete Sense ${sense.senseOrder}|">
 						</button>
 
 					</form>
 
 				</div>
 
+			</section>
+
+		</main>
+
+	</div>
+
+	<!-- New Situation Row Template -->
+	<template id="situationRowTemplate">
+		<div class="situation-row admin-related-row">
+
+			<input type="hidden" data-field="id">
+
+			<div class="admin-form-group">
+				<label>Situation</label>
+				<select data-field="situationId">
+					<option value="">Select a situation</option>
+					<option th:each="situation : ${situations}" th:value="${situation.id}" th:text="${situation.name}">
+					</option>
+				</select>
 			</div>
 
-			<br>
+			<button type="button" class="remove-situation-button admin-button admin-button-danger">
+				Remove
+			</button>
 
-			<a class="button" th:href="@{/admin/vocabulary/words}">
-				Cancel
-			</a>
+		</div>
+	</template>
 
-		</section>
-	</main>
+	<!-- New Synonym Row Template -->
+	<template id="synonymRowTemplate">
+		<div class="synonym-row admin-related-row">
+
+			<input type="hidden" data-field="id">
+
+			<div class="admin-form-group">
+				<label>Synonym</label>
+				<input type="text" data-field="synonym">
+			</div>
+
+			<button type="button" class="remove-synonym-button admin-button admin-button-danger">
+				Remove
+			</button>
+
+		</div>
+	</template>
+
+	<!-- New Collocation Row Template -->
+	<template id="collocationRowTemplate">
+		<div class="collocation-row admin-related-row">
+
+			<input type="hidden" data-field="id">
+
+			<div class="admin-form-group">
+				<label>Collocation</label>
+				<input type="text" data-field="collocation">
+			</div>
+
+			<div class="admin-form-group">
+				<label>Katakana Pronunciation</label>
+				<input type="text" data-field="katakanaPronunciation">
+			</div>
+
+			<button type="button" class="remove-collocation-button admin-button admin-button-danger">
+				Remove
+			</button>
+
+		</div>
+	</template>
 
 </body>
 
