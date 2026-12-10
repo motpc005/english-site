@@ -27,8 +27,15 @@ public class VocabularySituationController {
 
 	// Displays all vocabulary categories and the next available display position.
 	@GetMapping("/admin/vocabulary")
-	public String showVocabularySituations(Model model) {
-		model.addAttribute("categories", vocabularySituationService.getAllSituations());
+	public String showVocabularySituations(@RequestParam(defaultValue = "0") int page,
+			@RequestParam(required = false) String adminSearch,
+			Model model) {
+		if (adminSearch == null || adminSearch.isBlank()) {
+			model.addAttribute("categories", vocabularySituationService.getAllSituations(page));
+		} else {
+			model.addAttribute("categories", vocabularySituationService.searchSituations(adminSearch, page));
+		}
+
 		model.addAttribute("nextSortOrder", vocabularySituationService.getNextSortOrder());
 
 		return "admin/vocabulary/categories/list";
@@ -43,6 +50,14 @@ public class VocabularySituationController {
 		model.addAttribute("categories", vocabularySituationService.getAllSituations());
 
 		return "admin/vocabulary/categories/edit";
+	}
+
+	// Displays the form for creating a new category.
+	@GetMapping("/admin/vocabulary/categories/create")
+	public String showCreateSituationForm(Model model) {
+		model.addAttribute("nextSortOrder", vocabularySituationService.getNextSortOrder());
+
+		return "admin/vocabulary/categories/create";
 	}
 
 	// ---------- Form Submissions ----------
@@ -72,7 +87,7 @@ public class VocabularySituationController {
 			model.addAttribute("isPublished", isPublished);
 			model.addAttribute("nextSortOrder", vocabularySituationService.getNextSortOrder());
 
-			return "admin/vocabulary/categories/new";
+			return "admin/vocabulary/categories/create";
 		}
 	}
 
@@ -84,20 +99,36 @@ public class VocabularySituationController {
 			@RequestParam String name,
 			@RequestParam String description,
 			@RequestParam Integer sortOrder,
-			@RequestParam(defaultValue = "false") Boolean isPublished) {
+			@RequestParam(defaultValue = "false") Boolean isPublished,
+			Model model) {
 
-		vocabularySituationService.editVocabularySituation(
-				id, code, name, description, sortOrder, isPublished);
+		try {
+			vocabularySituationService.editVocabularySituation(
+					id, code, name, description, sortOrder, isPublished);
 
-		return "redirect:/admin/vocabulary";
+			return "redirect:/admin/vocabulary";
+
+		} catch (DuplicateResourceException e) {
+			model.addAttribute("errorMessage", e.getMessage());
+			model.addAttribute("category", vocabularySituationService.getSituationById(id));
+			model.addAttribute("categories", vocabularySituationService.getAllSituations());
+			model.addAttribute("code", code);
+			model.addAttribute("name", name);
+			model.addAttribute("description", description);
+			model.addAttribute("sortOrder", sortOrder);
+			model.addAttribute("isPublished", isPublished);
+
+			return "admin/vocabulary/categories/edit";
+		}
 	}
 
-	// Deletes the selected vocabulary category.
+	//Delete the selected vocabulary category.
 	@PostMapping("/admin/vocabulary/categories/{id}/delete")
-	public String deleteVocabularySituation(@PathVariable Long id) {
+	public String deleteVocabularyCategory(@PathVariable Long id) {
 		vocabularySituationService.deleteVocabularySituation(id);
 
 		return "redirect:/admin/vocabulary";
+
 	}
 
 }

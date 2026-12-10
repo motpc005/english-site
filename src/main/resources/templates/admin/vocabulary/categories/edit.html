@@ -32,6 +32,10 @@
 					<p>Update the details of this vocabulary category.</p>
 				</div>
 
+				<!-- Error Message -->
+				<p class="admin-error-message" th:if="${errorMessage}" th:text="${errorMessage}">
+				</p>
+
 				<form class="admin-form admin-category-form"
 					th:action="@{/admin/vocabulary/categories/{id}/edit(id=${category.id})}" method="post">
 
@@ -40,7 +44,8 @@
 
 						<div class="admin-form-group">
 							<label for="name">Category Name</label>
-							<input type="text" id="name" name="name" th:value="${category.name}" required>
+							<input type="text" id="name" name="name" th:value="${name != null ? name : category.name}"
+								required>
 							<p class="admin-field-hint">
 								This name will appear in the left sidebar on the Vocabulary page.
 							</p>
@@ -48,7 +53,8 @@
 
 						<div class="admin-form-group">
 							<label for="code">Category Code</label>
-							<input type="text" id="code" name="code" th:value="${category.code}" required>
+							<input type="text" id="code" name="code" th:value="${code != null ? code : category.code}"
+								required>
 							<p class="admin-field-hint">
 								Use lowercase letters and underscores _ instead of spaces.
 							</p>
@@ -57,7 +63,7 @@
 						<div class="admin-form-group">
 							<label for="sortOrder">Display Order</label>
 							<input type="number" id="sortOrder" name="sortOrder" min="1" th:max="${categories.size()}"
-								th:value="${category.sortOrder}" required>
+								th:value="${sortOrder != null ? sortOrder : category.sortOrder}" required>
 							<p class="admin-field-hint">
 								Sets the category's position in the Vocabulary sidebar.
 							</p>
@@ -68,8 +74,8 @@
 					<!-- Description -->
 					<div class="admin-form-group">
 						<label for="description">Description</label>
-						<textarea id="description" name="description" rows="3" th:text="${category.description}"
-							required></textarea>
+						<textarea id="description" name="description" rows="3"
+							th:text="${description != null ? description : category.description}" required></textarea>
 						<p class="admin-field-hint">
 							Briefly describe the type of vocabulary included in this category. This description may be
 							displayed on the public website.
@@ -79,7 +85,7 @@
 					<!-- Publication Status -->
 					<div class="admin-checkbox-group">
 						<input type="checkbox" id="isPublished" name="isPublished" value="true"
-							th:checked="${category.isPublished}">
+							th:checked="${isPublished != null ? isPublished : category.isPublished}">
 						<label for="isPublished"><strong>Publish</strong></label>
 					</div>
 

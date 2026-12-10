@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="adminSearch" class="admin-search">
+
+	<!-- Search Bar -->
+	<form th:action="@{/admin/vocabulary}" method="get">
+
+		<input type="text" name="adminSearch" placeholder="Search categories...">
+
+		<!-- Search Button -->
+		<button type="submit">Search</button>
+
+	</form>
+
+</div>
+
+</html>

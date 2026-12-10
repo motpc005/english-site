@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="pagination(pageData, baseUrl)" class="admin-pagination">
+
+	<!-- Previous -->
+	<a th:if="${pageData.hasPrevious()}" th:href="@{${baseUrl}(page=${pageData.number - 1})}">
+		Previous
+	</a>
+
+	<!-- Page Numbers -->
+	<a th:each="pageNumber : ${#numbers.sequence(0, pageData.totalPages - 1)}"
+		th:href="@{${baseUrl}(page=${pageNumber})}" th:text="${pageNumber + 1}"
+		th:classappend="${pageNumber == pageData.number} ? 'admin-page-current' : ''">
+	</a>
+
+	<!-- Next -->
+	<a th:if="${pageData.hasNext()}" th:href="@{${baseUrl}(page=${pageData.number + 1})}">
+		Next
+	</a>
+
+</div>
+
+</html>

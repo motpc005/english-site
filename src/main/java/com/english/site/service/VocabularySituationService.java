@@ -2,6 +2,9 @@ package com.english.site.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,6 +36,10 @@ public class VocabularySituationService {
 			String code, String name, String description,
 			Integer sortOrder, Boolean isPublished) {
 
+		//Check whether the category name or code is already in use.
+		validateUniqueCategoryDetails(code, name, null);
+
+		//Validate the requested display position.
 		validateSortOrder(sortOrder);
 
 		// Format the category name using Title Case.
@@ -65,6 +72,24 @@ public class VocabularySituationService {
 		return vocabularySituationRepository.findAllByOrderBySortOrderAscIdAsc();
 	}
 
+	// Searches categories by name or code with pagination.
+	public Page<VocabularySituationEntity> searchSituations(String adminSearch, int page) {
+
+		Pageable pageable = PageRequest.of(page, 10);
+
+		return vocabularySituationRepository
+				.findByNameContainingIgnoreCaseOrCodeContainingIgnoreCaseOrderBySortOrderAscIdAsc(
+						adminSearch, adminSearch, pageable);
+	}
+
+	// Retrieves a page of categories in display order.
+	public Page<VocabularySituationEntity> getAllSituations(int page) {
+
+		Pageable pageable = PageRequest.of(page, 10);
+
+		return vocabularySituationRepository.findAllByOrderBySortOrderAscIdAsc(pageable);
+	}
+
 	// Retrieves a category using its database ID.
 	public VocabularySituationEntity getSituationById(Long id) {
 		return vocabularySituationRepository.findById(id)
@@ -89,6 +114,9 @@ public class VocabularySituationService {
 		// Retrieve the category being edited.
 		VocabularySituationEntity situation = vocabularySituationRepository.findById(id)
 				.orElseThrow();
+
+		//Check whether the category name or code is already in use.
+		validateUniqueCategoryDetails(code, name, id);
 
 		// Retrieve all categories to determine the valid position range.
 		List<VocabularySituationEntity> situations = getAllSituations();
@@ -198,7 +226,7 @@ public class VocabularySituationService {
 	// Checks whether the category name or code is already in use.
 	private void validateUniqueCategoryDetails(String code, String name, Long id) {
 
-		String normalizedCode = code.trim();
+		String normalizedCode = code.trim().toLowerCase();
 		String normalizedName = formatCategoryName(name);
 
 		List<VocabularySituationEntity> situations = getAllSituations();
