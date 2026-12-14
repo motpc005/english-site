@@ -8,7 +8,7 @@ public class HomeController {
 
 	@GetMapping("/")
 	public String showHomePage() {
-		return "index";
+		return "user/index";
 	}
 
 }

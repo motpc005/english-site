@@ -7,7 +7,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
+import com.english.site.entity.ToeicFrequency;
 import com.english.site.entity.VocabularyWordEntity;
 
 // Provides database operations for vocabulary words.
@@ -16,6 +19,10 @@ public interface VocabularyWordRepository extends JpaRepository<VocabularyWordEn
 	// Finds published words with their senses, sorted alphabetically.
 	@EntityGraph(attributePaths = "senses")
 	List<VocabularyWordEntity> findByIsPublishedTrueOrderByHeadwordAsc();
+
+	// Finds all published words alphabetically, with pagination.
+	@EntityGraph(attributePaths = "senses")
+	Page<VocabularyWordEntity> findByIsPublishedTrueOrderByHeadwordAsc(Pageable pageable);
 
 	// Finds all words with their senses, sorted alphabetically.
 	@EntityGraph(attributePaths = "senses")
@@ -33,5 +40,52 @@ public interface VocabularyWordRepository extends JpaRepository<VocabularyWordEn
 	@EntityGraph(attributePaths = "senses")
 	Page<VocabularyWordEntity> findByHeadwordContainingIgnoreCaseOrderByHeadwordAsc(
 			String headword, Pageable pageable);
+
+	// Finds published words assigned to a specific situation, with pagination.
+	@EntityGraph(attributePaths = "senses")
+	@Query("""
+			SELECT DISTINCT word
+			FROM VocabularyWordEntity word
+			JOIN word.senses sense
+			JOIN sense.situationAssignments assignment
+			WHERE word.isPublished = true
+			AND assignment.situation.id = :situationId
+			ORDER BY word.headword ASC
+			""")
+	Page<VocabularyWordEntity> findPublishedBySituationId(
+			@Param("situationId") Long situationId,
+			Pageable pageable);
+
+	// Finds published words using optional situation and frequency filters.
+	@EntityGraph(attributePaths = "senses")
+	@Query("""
+			SELECT word
+			FROM VocabularyWordEntity word
+			WHERE word.isPublished = true
+			AND (
+				:situationId IS NULL
+				OR EXISTS (
+					SELECT assignment
+					FROM VocabularySenseSituationEntity assignment
+					WHERE assignment.sense.word = word
+					AND assignment.situation.id = :situationId
+				)
+			)
+			AND (
+				:frequency IS NULL
+				OR EXISTS (
+					SELECT sense
+					FROM VocabularySenseEntity sense
+					WHERE sense.word = word
+					AND sense.senseOrder = 1
+					AND sense.toeicFrequency = :frequency
+				)
+			)
+			ORDER BY word.headword ASC
+			""")
+	Page<VocabularyWordEntity> findPublishedVocabulary(
+			@Param("situationId") Long situationId,
+			@Param("frequency") ToeicFrequency frequency,
+			Pageable pageable);
 
 }

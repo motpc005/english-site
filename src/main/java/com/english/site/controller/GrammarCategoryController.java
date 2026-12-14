@@ -26,7 +26,7 @@ public class GrammarCategoryController {
 	// ---------- Public User Page ----------
 	@GetMapping("/grammar")
 	public String showGrammarPage() {
-		return "grammar/index";
+		return "user/grammar/index";
 	}
 	
 	// ---------- Admin Category Management ----------

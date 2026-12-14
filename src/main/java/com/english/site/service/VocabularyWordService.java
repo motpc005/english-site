@@ -18,6 +18,7 @@ import com.english.site.dto.VocabularySenseForm;
 import com.english.site.dto.VocabularySenseSituationForm;
 import com.english.site.dto.VocabularySynonymForm;
 import com.english.site.dto.VocabularyWordForm;
+import com.english.site.entity.ToeicFrequency;
 import com.english.site.entity.VocabularyCollocationEntity;
 import com.english.site.entity.VocabularySenseEntity;
 import com.english.site.entity.VocabularySenseSituationEntity;
@@ -105,6 +106,21 @@ public class VocabularyWordService {
 	// Retrieves all published vocabulary words, sorted alphabetically.
 	public List<VocabularyWordEntity> getAllVocabulary() {
 		return vocabularyWordRepository.findByIsPublishedTrueOrderByHeadwordAsc();
+	}
+
+	// Retrieves all published vocabulary words alphabetically, with pagination.
+	public Page<VocabularyWordEntity> getAllVocabulary(Pageable pageable) {
+
+		return vocabularyWordRepository
+				.findByIsPublishedTrueOrderByHeadwordAsc(pageable);
+	}
+
+	// Retrieves published vocabulary words using optional situation and frequency filters.
+	public Page<VocabularyWordEntity> getFilteredVocabulary(
+	        Long situationId, ToeicFrequency frequency, Pageable pageable) {
+
+	    return vocabularyWordRepository.findPublishedVocabulary(
+	            situationId, frequency, pageable);
 	}
 
 	// Retrieves all vocabulary words for the admin page.

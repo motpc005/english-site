@@ -47,22 +47,6 @@
 
 		<div class="vocabulary-detail-section">
 
-			<h3>Synonyms</h3>
-			<p th:each="synonym : ${details.senses[0].synonyms}" th:text="${synonym.synonym}">
-			</p>
-
-		</div>
-
-		<div class="vocabulary-detail-section">
-
-			<h3>Collocations</h3>
-			<p th:each="collocation : ${details.senses[0].collocations}" th:text="${collocation.collocation}">
-			</p>
-
-		</div>
-
-		<div class="vocabulary-detail-section">
-
 			<h3>Usage Notes</h3>
 			<p th:text="${details.senses[0].usageNote}"></p>
 

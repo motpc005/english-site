@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
@@ -18,6 +20,7 @@ import com.english.site.dto.VocabularySenseForm;
 import com.english.site.dto.VocabularySenseSituationForm;
 import com.english.site.dto.VocabularySynonymForm;
 import com.english.site.dto.VocabularyWordForm;
+import com.english.site.entity.ToeicFrequency;
 import com.english.site.entity.VocabularyCollocationEntity;
 import com.english.site.entity.VocabularySenseEntity;
 import com.english.site.entity.VocabularySenseSituationEntity;
@@ -60,18 +63,45 @@ public class VocabularyController {
 	// ---------- Public Vocabulary Pages ----------
 
 	@GetMapping("/vocabulary")
-	public String showVocabularyPage(Model model) {
+	public String showVocabularyPage(
+
+			Model model,
+
+			@RequestParam(required = false) Long situationId,
+			@RequestParam(required = false) ToeicFrequency frequency) {
 
 		model.addAttribute("situations",
 				vocabularySituationService.getAllSituations());
 
+		Pageable pageable = PageRequest.of(0, 10);
+
 		model.addAttribute("words",
-				vocabularyWordService.getAllVocabulary());
+				vocabularyWordService.getFilteredVocabulary(
+						situationId, frequency, pageable));
 
 		model.addAttribute("firstSense",
 				vocabularySenseService.getFirstSenses());
 
-		return "vocabulary/index";
+		model.addAttribute("selectedSituationId", situationId);
+		model.addAttribute("selectedFrequency", frequency);
+
+		return "user/vocabulary/index";
+	}
+
+	// Loads filtered vocabulary words without reloading the page.
+	@GetMapping("/vocabulary/words")
+	public String showVocabularyWords(
+			Model model,
+			@RequestParam(required = false) Long situationId,
+			@RequestParam(required = false) ToeicFrequency frequency) {
+
+		Pageable pageable = PageRequest.of(0, 10);
+
+		model.addAttribute("words",
+				vocabularyWordService.getFilteredVocabulary(
+						situationId, frequency, pageable));
+
+		return "fragments/vocabularyWordList :: vocabularyWordList";
 	}
 
 	@GetMapping("/vocabulary/words/{id}/details")

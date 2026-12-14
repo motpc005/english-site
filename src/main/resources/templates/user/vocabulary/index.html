@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Vocabulary</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<script th:src="@{/js/navigation.js}" defer></script>
+</head>
+
+<body>
+
+	<div th:replace="~{fragments/header :: userHeader}"></div>
+
+	<header>
+		<h1>Vocabulary</h1>
+		<p>Explore English vocabulary through explanations and practical examples.</p>
+	</header>
+
+
+	<main class="vocabulary-page">
+
+		<!-- Left Panel: Vocabulary Navigation -->
+
+		<aside class="vocabulary-sidebar">
+
+			<h2>Browse Vocabulary</h2>
+
+			<h3>By Situation</h3>
+
+			<nav class="vocabulary-topic-nav" id="vocabulary-category-nav">
+
+				<a th:each="situation : ${situations}" th:text="${situation.name}"
+					th:href="@{/vocabulary(situationId=${situation.id})}">
+				</a>
+
+			</nav>
+
+			<h3>Word Building</h3>
+
+			<nav class="vocabulary-topic-nav">
+
+				<a href="#">Word Families</a>
+
+			</nav>
+
+		</aside>
+
+		<!-- Center Panel: Vocabulary List -->
+		<section class="vocabulary-list-panel">
+
+		    <h2>Vocabulary</h2>
+
+		    <input type="text"
+		           placeholder="Search vocabulary..."
+		           class="vocabulary-search">
+
+		    <!-- TOEIC Frequency Filters -->
+		    <div class="vocabulary-filters">
+
+		        <a th:href="@{/vocabulary(situationId=${selectedSituationId})}"
+		           th:classappend="${selectedFrequency == null} ? ' active' : ''">
+		            All
+		        </a>
+
+		        <a th:href="@{/vocabulary(situationId=${selectedSituationId}, frequency='VERY_FREQUENT')}"
+		           th:classappend="${selectedFrequency != null and selectedFrequency.name() == 'VERY_FREQUENT'} ? ' active' : ''">
+		            Very Frequent
+		        </a>
+
+		        <a th:href="@{/vocabulary(situationId=${selectedSituationId}, frequency='COMMON')}"
+		           th:classappend="${selectedFrequency != null and selectedFrequency.name() == 'COMMON'} ? ' active' : ''">
+		            Common
+		        </a>
+
+		        <a th:href="@{/vocabulary(situationId=${selectedSituationId}, frequency='LESS_COMMON')}"
+		           th:classappend="${selectedFrequency != null and selectedFrequency.name() == 'LESS_COMMON'} ? ' active' : ''">
+		            Less Common
+		        </a>
+
+		    </div>
+
+		    <div class="vocabulary-word-list" id="vocabulary-word-list">
+
+		        <div th:replace="~{fragments/vocabularyWordList :: vocabularyWordList}"></div>
+
+		    </div>
+
+		</section>
+
+		<!-- Right Panel: Word Details -->
+		<div id="vocabulary-detail-container" th:insert="~{fragments/vocabularyDetail :: vocabularyDetail}"></div>
+
+	</main>
+
+	<script th:src="@{/js/vocabulary.js}" defer></script>
+</body>
+
+</html>

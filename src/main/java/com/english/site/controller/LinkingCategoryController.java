@@ -26,7 +26,7 @@ public class LinkingCategoryController {
 	// ---------- Public User Page ----------
 	@GetMapping("/linking")
 	public String showLinkingPage() {
-		return "linking/index";
+		return "user/linking/index";
 	}
 	
 	// ---------- Admin Category Management ----------
