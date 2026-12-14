@@ -19,13 +19,16 @@ import lombok.Setter;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class WordFamilyEntity {
 
+	// ---------- Primary Key ----------
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	// ---------- Word Family Fields ----------
 	@Column(nullable = false, length = 100)
 	private String label;
 
+	// ---------- Constructor ----------
 	public WordFamilyEntity(String label) {
 		this.label = label;
 	}

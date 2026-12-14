@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", function() {
 
+    // ---------- Initialize Form Elements ----------
+
     const senseContainer = document.getElementById("senseContainer");
     const addSenseButton = document.getElementById("addSenseButton");
 

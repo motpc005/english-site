@@ -36,7 +36,7 @@ public class VocabularySituationService {
 			String code, String name, String description,
 			Integer sortOrder, Boolean isPublished) {
 
-		//Check whether the category name or code is already in use.
+		// Check whether the category name or code is already in use.
 		validateUniqueCategoryDetails(code, name, null);
 
 		//Validate the requested display position.
@@ -115,7 +115,7 @@ public class VocabularySituationService {
 		VocabularySituationEntity situation = vocabularySituationRepository.findById(id)
 				.orElseThrow();
 
-		//Check whether the category name or code is already in use.
+		// Check whether the category name or code is already in use.
 		validateUniqueCategoryDetails(code, name, id);
 
 		// Retrieve all categories to determine the valid position range.
@@ -163,7 +163,7 @@ public class VocabularySituationService {
 
 	// ---------- Delete ----------
 
-	// Deletes a category and will later close the gap in display positions.
+	// Deletes a category and closes the gap in display positions.
 	@Transactional
 	public void deleteVocabularySituation(Long id) {
 
@@ -173,7 +173,7 @@ public class VocabularySituationService {
 
 		Integer deletedSortOrder = situation.getSortOrder();
 
-		//Delete assignments connected to this category.
+		// Delete assignments connected to this category.
 		vocabularySenseSituationRepository.deleteBySituation_Id(id);
 
 		// Delete the category.

@@ -26,32 +26,20 @@
 			<!-- Word List -->
 			<section class="admin-content-section">
 
-				<div class="admin-section-header">
-					<h2>All Words</h2>
+				<div class="admin-list-toolbar">
 
-					<a class="admin-button admin-button-primary" th:href="@{/admin/vocabulary/words/new}">
-						Add Vocabulary Word
-					</a>
-				</div>
+					<h2 class="admin-list-title">All Words</h2>
 
-				<!-- Search -->
-				<form class="admin-search-form" th:action="@{/admin/vocabulary/words}" method="get">
-
-					<div class="admin-search-group">
-						<label for="keyword">Search Word</label>
-
-						<input type="text" id="keyword" name="keyword" th:value="${keyword}"
-							placeholder="Enter a word...">
-
-						<button type="submit" class="admin-button admin-button-primary">
-							Search
-						</button>
-
-						<a class="admin-button admin-button-secondary" th:href="@{/admin/vocabulary/words}">
-							Clear
-						</a>
+					<div
+						th:replace="~{fragments/adminSearch :: adminSearch('/admin/vocabulary/words', 'keyword', 'Enter a word...', ${keyword})}">
 					</div>
-				</form>
+
+					<a th:href="@{/admin/vocabulary/words/new}"
+						class="admin-button admin-button-primary admin-add-button">
+						+ Add Vocabulary Word
+					</a>
+
+				</div>
 
 				<!-- Total Count -->
 				<p class="admin-result-count">

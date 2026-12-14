@@ -2,11 +2,17 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <!-- Right Panel: Word Details -->
+
 <section class="vocabulary-detail-panel" th:fragment="vocabularyDetail">
+
+	<!-- Empty State -->
 
 	<div th:if="${details == null}">
 		<p>Select a word to see its details</p>
 	</div>
+
+
+	<!-- Word Information -->
 
 	<div th:if="${details != null}">
 
@@ -21,10 +27,12 @@
 		<p class="vocabulary-meaning" th:text="${details.senses[0].meaningJa}">
 		</p>
 
+
+		<!-- Sense Details -->
+
 		<div class="vocabulary-detail-section">
 
 			<h3>Definition</h3>
-
 			<p th:text="${details.senses[0].definition}"></p>
 
 		</div>
@@ -32,9 +40,7 @@
 		<div class="vocabulary-detail-section">
 
 			<h3>Example</h3>
-
 			<p th:text="${details.senses[0].example}"></p>
-
 			<p th:text="${details.senses[0].exampleJa}"></p>
 
 		</div>
@@ -42,7 +48,6 @@
 		<div class="vocabulary-detail-section">
 
 			<h3>Synonyms</h3>
-
 			<p th:each="synonym : ${details.senses[0].synonyms}" th:text="${synonym.synonym}">
 			</p>
 
@@ -51,7 +56,6 @@
 		<div class="vocabulary-detail-section">
 
 			<h3>Collocations</h3>
-
 			<p th:each="collocation : ${details.senses[0].collocations}" th:text="${collocation.collocation}">
 			</p>
 
@@ -60,10 +64,12 @@
 		<div class="vocabulary-detail-section">
 
 			<h3>Usage Notes</h3>
-
 			<p th:text="${details.senses[0].usageNote}"></p>
 
 		</div>
+
 	</div>
 
 </section>
+
+</html>

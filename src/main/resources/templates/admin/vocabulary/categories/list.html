@@ -34,10 +34,13 @@
 					<h2 class="admin-list-title">All Categories</h2>
 
 					<!-- Search Bar -->
-					<div th:replace="~{fragments/adminSearch :: adminSearch}"></div>
+					<div
+						th:replace="~{fragments/adminSearch :: adminSearch('/admin/vocabulary', 'adminSearch', 'Search categories...', ${adminSearch})}">
+					</div>
 
 					<!-- Add Category -->
-					<a th:href="@{/admin/vocabulary/categories/create}" class="admin-add-button">
+					<a th:href="@{/admin/vocabulary/categories/create}"
+						class="admin-button admin-button-primary admin-add-button">
 						+ Add Category
 					</a>
 

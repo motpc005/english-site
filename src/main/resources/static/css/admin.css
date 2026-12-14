@@ -273,22 +273,35 @@ body {
 /* ---------- Publication Checkbox ---------- */
 
 .admin-checkbox-group {
-	display: flex;
+	display: grid;
+	grid-template-columns: 16px minmax(0, 1fr);
 	align-items: center;
-	gap: 10px;
+	column-gap: 10px;
+	row-gap: 4px;
 	margin-top: 4px;
 }
 
 .admin-checkbox-group input {
+	grid-column: 1;
+	grid-row: 1;
 	width: 16px;
 	height: 16px;
+	margin: 0;
 	accent-color: #2563eb;
 }
 
 .admin-checkbox-group label {
+	grid-column: 2;
+	grid-row: 1;
 	color: #334155;
 	font-size: 14px;
 	font-weight: 500;
+}
+
+.admin-checkbox-group .admin-field-hint {
+	grid-column: 2;
+	grid-row: 2;
+	margin: 0;
 }
 
 /* ---------- Search ---------- */
@@ -494,9 +507,10 @@ body {
 }
 
 .admin-sense-section h4 {
-	margin: 0 0 20px;
+	margin: 0 0 6px;
 	color: #1e293b;
 	font-size: 16px;
+
 }
 
 /* ---------- Optional Fields ---------- */
@@ -527,7 +541,7 @@ body {
 }
 
 .admin-related-group h5 {
-	margin: 0 0 18px;
+	margin: 0 0 6px;
 	color: #334155;
 	font-size: 15px;
 }
@@ -731,7 +745,6 @@ body {
 	}
 }
 
-
 /* ---------- Admin List Toolbar ---------- */
 
 .admin-list-toolbar {
@@ -750,14 +763,65 @@ body {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	width: 40%;
+	width: 32%;
+	max-width: 420px;
+}
+
+.admin-search form {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1;
+	min-width: 0;
+	margin: 0;
 }
 
 .admin-search input {
 	flex: 1;
 	min-width: 0;
+	box-sizing: border-box;
+	height: 36px;
+}
+
+.admin-search button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 36px;
+	box-sizing: border-box;
+	padding: 0 12px;
+	white-space: nowrap;
+}
+
+.admin-clear-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 36px;
+	box-sizing: border-box;
+	padding: 0 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	background-color: #f1f5f9;
+	color: #334155;
+	font-size: 14px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.admin-clear-button:hover {
+	background-color: #e2e8f0;
 }
 
 .admin-add-button {
 	white-space: nowrap;
+}
+
+/* ---------- Admin Back Link ---------- */
+
+.admin-back-link {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: -20px;
+	margin-bottom: 20px;
 }

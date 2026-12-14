@@ -1,3 +1,4 @@
+
 package com.english.site.service;
 
 import java.util.List;
@@ -37,19 +38,9 @@ public class VocabularySenseService {
 		this.vocabularySynonymRepository = vocabularySynonymRepository;
 	}
 
-	// ---------- Methods ----------
-	public List<VocabularySenseEntity> getAllSenses() {
-		return vocabularySenseRepository.findAll();
-	}
+	// ---------- Create ----------
 
-	public List<VocabularySenseEntity> getSensesByWordId(Long wordId) {
-		return vocabularySenseRepository.findByWordIdOrderBySenseOrderAsc(wordId);
-	}
-
-	public List<VocabularySenseEntity> getFirstSenses() {
-		return vocabularySenseRepository.findBySenseOrderOrderByWordHeadwordAsc(1);
-	}
-
+	// Creates a new vocabulary meaning and saves it.
 	public VocabularySenseEntity createVocabularySense(
 			VocabularyWordEntity word,
 			Integer senseOrder, PartOfSpeech partOfSpeech,
@@ -65,6 +56,61 @@ public class VocabularySenseService {
 		return vocabularySenseRepository.save(sense);
 	}
 
+	// ---------- Read ----------
+
+	// Retrieves all vocabulary meanings.
+	public List<VocabularySenseEntity> getAllSenses() {
+		return vocabularySenseRepository.findAll();
+	}
+
+	// Retrieves all meanings belonging to a specific word, sorted by sense order.
+	public List<VocabularySenseEntity> getSensesByWordId(Long wordId) {
+		return vocabularySenseRepository.findByWordIdOrderBySenseOrderAsc(wordId);
+	}
+
+	// Retrieves the first meaning of each vocabulary word.
+	public List<VocabularySenseEntity> getFirstSenses() {
+		return vocabularySenseRepository.findBySenseOrderOrderByWordHeadwordAsc(1);
+	}
+
+	// Retrieves a vocabulary meaning using its database ID.
+	public VocabularySenseEntity getSenseById(Long id) {
+		return vocabularySenseRepository.findById(id)
+				.orElseThrow();
+	}
+
+	// ---------- Update ----------
+
+	// Updates an existing vocabulary meaning.
+	public VocabularySenseEntity editVocabularySense(
+			Long id, VocabularyWordEntity word,
+			Integer senseOrder, PartOfSpeech partOfSpeech,
+			ToeicFrequency toeicFrequency, String meaningJa,
+			String definition, String example, String exampleJa,
+			String ipaOverride, String katakanaOverride,
+			String usageNote) {
+
+		VocabularySenseEntity sense = vocabularySenseRepository.findById(id)
+				.orElseThrow();
+
+		sense.setWord(word);
+		sense.setSenseOrder(senseOrder);
+		sense.setPartOfSpeech(partOfSpeech);
+		sense.setToeicFrequency(toeicFrequency);
+		sense.setMeaningJa(meaningJa);
+		sense.setDefinition(definition);
+		sense.setExample(example);
+		sense.setExampleJa(exampleJa);
+		sense.setIpaOverride(ipaOverride);
+		sense.setKatakanaOverride(katakanaOverride);
+		sense.setUsageNote(usageNote);
+
+		return vocabularySenseRepository.save(sense);
+	}
+
+	// ---------- Delete ----------
+
+	// Deletes a vocabulary meaning and its associated records, then reorders the remaining meanings.
 	@Transactional
 	public void deleteVocabularySense(Long wordId, Long senseId) {
 
@@ -93,37 +139,6 @@ public class VocabularySenseService {
 		}
 
 		vocabularySenseRepository.saveAll(remainingSenses);
-	}
-
-	public VocabularySenseEntity editVocabularySense(
-			Long id, VocabularyWordEntity word,
-			Integer senseOrder, PartOfSpeech partOfSpeech,
-			ToeicFrequency toeicFrequency, String meaningJa,
-			String definition, String example, String exampleJa,
-			String ipaOverride, String katakanaOverride,
-			String usageNote) {
-
-		VocabularySenseEntity sense = vocabularySenseRepository.findById(id)
-				.orElseThrow();
-
-		sense.setWord(word);
-		sense.setSenseOrder(senseOrder);
-		sense.setPartOfSpeech(partOfSpeech);
-		sense.setToeicFrequency(toeicFrequency);
-		sense.setMeaningJa(meaningJa);
-		sense.setDefinition(definition);
-		sense.setExample(example);
-		sense.setExampleJa(exampleJa);
-		sense.setIpaOverride(ipaOverride);
-		sense.setKatakanaOverride(katakanaOverride);
-		sense.setUsageNote(usageNote);
-
-		return vocabularySenseRepository.save(sense);
-	}
-
-	public VocabularySenseEntity getSenseById(Long id) {
-		return vocabularySenseRepository.findById(id)
-				.orElseThrow();
 	}
 
 }

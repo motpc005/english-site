@@ -37,6 +37,7 @@ public class VocabularySituationController {
 		}
 
 		model.addAttribute("nextSortOrder", vocabularySituationService.getNextSortOrder());
+		model.addAttribute("adminSearch", adminSearch);
 
 		return "admin/vocabulary/categories/list";
 	}
@@ -122,13 +123,12 @@ public class VocabularySituationController {
 		}
 	}
 
-	//Delete the selected vocabulary category.
+	// Deletes the selected vocabulary category.
 	@PostMapping("/admin/vocabulary/categories/{id}/delete")
 	public String deleteVocabularyCategory(@PathVariable Long id) {
 		vocabularySituationService.deleteVocabularySituation(id);
 
 		return "redirect:/admin/vocabulary";
-
 	}
 
 }

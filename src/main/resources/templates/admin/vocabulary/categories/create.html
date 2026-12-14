@@ -25,6 +25,13 @@
 				<p>Enter the deatils for the new vocabulary category.</p>
 			</header>
 
+			<!-- Back to Category List -->
+			<div class="admin-back-link">
+				<a th:href="@{/admin/vocabulary}" class="admin-button admin-button-secondary">
+					Back to All Categories
+				</a>
+			</div>
+
 			<!-- Category Form -->
 			<section class="admin-form-section">
 
@@ -85,6 +92,9 @@
 						<input type="checkbox" id="isPublished" name="isPublished" value="true"
 							th:checked="${isPublished}">
 						<label for="isPublished"><strong>Publish</strong></label>
+						<p class="admin-field-hint">
+							Check to publish this category on the website.
+						</p>
 					</div>
 
 					<!-- Form Actions -->

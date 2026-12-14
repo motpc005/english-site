@@ -1,3 +1,4 @@
+
 package com.english.site.service;
 
 import java.util.List;
@@ -19,11 +20,9 @@ public class VocabularySynonymService {
 		this.vocabularySynonymRepository = vocabularySynonymRepository;
 	}
 
-	// ---------- Methods ----------
-	public List<VocabularySynonymEntity> getAllSynonyms() {
-		return vocabularySynonymRepository.findAll();
-	}
+	// ---------- Create ----------
 
+	// Creates a new synonym and saves it.
 	public VocabularySynonymEntity createVocabularySynonym(
 			VocabularySenseEntity sense, String synonym) {
 
@@ -33,10 +32,22 @@ public class VocabularySynonymService {
 		return vocabularySynonymRepository.save(synonymEntity);
 	}
 
-	public void deleteVocabularySynonym(Long id) {
-		vocabularySynonymRepository.deleteById(id);
+	// ---------- Read ----------
+
+	// Retrieves all vocabulary synonyms.
+	public List<VocabularySynonymEntity> getAllSynonyms() {
+		return vocabularySynonymRepository.findAll();
 	}
 
+	// Retrieves a synonym using its database ID.
+	public VocabularySynonymEntity findVocabularySynonym(Long id) {
+		return vocabularySynonymRepository.findById(id)
+				.orElseThrow();
+	}
+
+	// ---------- Update ----------
+
+	// Updates an existing synonym.
 	public VocabularySynonymEntity editVocabularySynonym(
 			Long id, VocabularySenseEntity sense, String synonym) {
 
@@ -49,9 +60,11 @@ public class VocabularySynonymService {
 		return vocabularySynonymRepository.save(synonymEntity);
 	}
 
-	public VocabularySynonymEntity findVocabularySynonym(Long id) {
-		return vocabularySynonymRepository.findById(id)
-				.orElseThrow();
+	// ---------- Delete ----------
+
+	// Deletes a synonym using its database ID.
+	public void deleteVocabularySynonym(Long id) {
+		vocabularySynonymRepository.deleteById(id);
 	}
 
 }

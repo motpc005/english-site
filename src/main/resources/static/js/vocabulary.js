@@ -1,7 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+    // ---------- Initialize Page Elements ----------
+
     const wordLinks = document.querySelectorAll(".vocabulary-word-item");
     const detailContainer = document.querySelector("#vocabulary-detail-container");
+
+
+    // ---------- Load Vocabulary Details ----------
 
     wordLinks.forEach(link => {
 
@@ -12,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const url = link.getAttribute("href");
 
             try {
+
                 const response = await fetch(url);
 
                 if (!response.ok) {
@@ -23,7 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 detailContainer.innerHTML = html;
 
             } catch (error) {
+
                 console.error("Error loading vocabulary details:", error);
+
             }
 
         });

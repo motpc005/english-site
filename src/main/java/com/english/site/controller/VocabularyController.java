@@ -33,307 +33,298 @@ import com.english.site.service.VocabularyWordService;
 @Controller
 public class VocabularyController {
 
-    // ---------- Fields (Dependencies) ----------
+	// ---------- Fields (Dependencies) ----------
 
-    private final VocabularyCollocationService vocabularyCollocationService;
-    private final VocabularySenseService vocabularySenseService;
-    private final VocabularySynonymService vocabularySynonymService;
-    private final VocabularyWordService vocabularyWordService;
-    private final VocabularySituationService vocabularySituationService;
+	private final VocabularyCollocationService vocabularyCollocationService;
+	private final VocabularySenseService vocabularySenseService;
+	private final VocabularySituationService vocabularySituationService;
+	private final VocabularySynonymService vocabularySynonymService;
+	private final VocabularyWordService vocabularyWordService;
 
-    // ---------- Constructor ----------
+	// ---------- Constructor ----------
 
-    public VocabularyController(
-            VocabularyCollocationService vocabularyCollocationService,
-            VocabularySenseService vocabularySenseService,
-            VocabularySynonymService vocabularySynonymService,
-            VocabularyWordService vocabularyWordService,
-            VocabularySituationService vocabularySituationService) {
+	public VocabularyController(
+			VocabularyCollocationService vocabularyCollocationService,
+			VocabularySenseService vocabularySenseService,
+			VocabularySynonymService vocabularySynonymService,
+			VocabularyWordService vocabularyWordService,
+			VocabularySituationService vocabularySituationService) {
 
-        this.vocabularyCollocationService = vocabularyCollocationService;
-        this.vocabularySenseService = vocabularySenseService;
-        this.vocabularySynonymService = vocabularySynonymService;
-        this.vocabularyWordService = vocabularyWordService;
-        this.vocabularySituationService = vocabularySituationService;
-    }
+		this.vocabularyCollocationService = vocabularyCollocationService;
+		this.vocabularySenseService = vocabularySenseService;
+		this.vocabularySynonymService = vocabularySynonymService;
+		this.vocabularyWordService = vocabularyWordService;
+		this.vocabularySituationService = vocabularySituationService;
+	}
 
-    // ---------- Public Vocabulary Pages ----------
+	// ---------- Public Vocabulary Pages ----------
 
-    @GetMapping("/vocabulary")
-    public String showVocabularyPage(Model model) {
+	@GetMapping("/vocabulary")
+	public String showVocabularyPage(Model model) {
 
-        model.addAttribute("situations",
-                vocabularySituationService.getAllSituations());
+		model.addAttribute("situations",
+				vocabularySituationService.getAllSituations());
 
-        model.addAttribute("words",
-                vocabularyWordService.getAllVocabulary());
+		model.addAttribute("words",
+				vocabularyWordService.getAllVocabulary());
 
-        model.addAttribute("firstSense",
-                vocabularySenseService.getFirstSenses());
+		model.addAttribute("firstSense",
+				vocabularySenseService.getFirstSenses());
 
-        return "vocabulary/index";
-    }
+		return "vocabulary/index";
+	}
 
-    @GetMapping("/vocabulary/words/{id}/details")
-    public String showVocabularyDetails(Model model, @PathVariable Long id) {
+	@GetMapping("/vocabulary/words/{id}/details")
+	public String showVocabularyDetails(Model model, @PathVariable Long id) {
 
-        model.addAttribute("details",
-                vocabularyWordService.getWordById(id));
+		model.addAttribute("details",
+				vocabularyWordService.getWordById(id));
 
-        return "fragments/vocabularyDetail :: vocabularyDetail";
-    }
+		return "fragments/vocabularyDetail :: vocabularyDetail";
+	}
 
-    // ---------- Admin Vocabulary Word Management ----------
+	// ---------- Admin Vocabulary Word Management ----------
 
-    // ----- List Words -----
+	// ----- List Words -----
 
-    @GetMapping("/admin/vocabulary/words")
-    public String adminVocabularyWords(
-            @RequestParam(defaultValue = "") String keyword,
-            @RequestParam(defaultValue = "0") int page,
-            Model model) {
+	@GetMapping("/admin/vocabulary/words")
+	public String adminVocabularyWords(
+			@RequestParam(defaultValue = "") String keyword,
+			@RequestParam(defaultValue = "0") int page,
+			Model model) {
 
-        int pageSize = 10;
+		int pageSize = 10;
 
-        Page<VocabularyWordEntity> wordPage =
-                vocabularyWordService.getVocabularyForAdmin(
-                        keyword, page, pageSize);
+		Page<VocabularyWordEntity> wordPage = vocabularyWordService.getVocabularyForAdmin(
+				keyword, page, pageSize);
 
-        model.addAttribute("words", wordPage.getContent());
-        model.addAttribute("keyword", keyword);
-        model.addAttribute("currentPage", page);
-        model.addAttribute("totalPages", wordPage.getTotalPages());
-        model.addAttribute("totalCount", wordPage.getTotalElements());
+		model.addAttribute("words", wordPage.getContent());
+		model.addAttribute("keyword", keyword);
+		model.addAttribute("currentPage", page);
+		model.addAttribute("totalPages", wordPage.getTotalPages());
+		model.addAttribute("totalCount", wordPage.getTotalElements());
 
-        return "admin/vocabulary/words/list";
-    }
+		return "admin/vocabulary/words/list";
+	}
 
-    // ----- Open New Word Form -----
+	// ----- Open New Word Form -----
 
-    @GetMapping("/admin/vocabulary/words/new")
-    public String showNewVocabularyWordForm(Model model) {
+	@GetMapping("/admin/vocabulary/words/new")
+	public String showNewVocabularyWordForm(Model model) {
 
-        VocabularyWordForm form = new VocabularyWordForm();
+		VocabularyWordForm form = new VocabularyWordForm();
 
-        VocabularySenseForm newSense = new VocabularySenseForm();
-        newSense.setSenseOrder(1);
+		VocabularySenseForm newSense = new VocabularySenseForm();
+		newSense.setSenseOrder(1);
 
-        form.setSenses(new ArrayList<>(List.of(newSense)));
+		form.setSenses(new ArrayList<>(List.of(newSense)));
 
-        model.addAttribute("wordForm", form);
-        model.addAttribute("wordId", null);
-        addSituationOptions(model);
+		model.addAttribute("wordForm", form);
+		model.addAttribute("wordId", null);
+		addSituationOptions(model);
 
-        return "admin/vocabulary/words/edit";
-    }
+		return "admin/vocabulary/words/edit";
+	}
 
-    // ----- Create Word -----
+	// ----- Create Word -----
 
-    @PostMapping("/admin/vocabulary/words")
-    public String createVocabularyWord(
-            @ModelAttribute VocabularyWordForm form,
-            Model model) {
+	@PostMapping("/admin/vocabulary/words")
+	public String createVocabularyWord(
+			@ModelAttribute VocabularyWordForm form,
+			Model model) {
 
-        try {
+		try {
 
-            vocabularyWordService.createVocabularyWord(form);
+			vocabularyWordService.createVocabularyWord(form);
 
-            return "redirect:/admin/vocabulary/words";
+			return "redirect:/admin/vocabulary/words";
 
-        } catch (VocabularyFormValidationException e) {
+		} catch (VocabularyFormValidationException e) {
 
-            model.addAttribute("wordForm", form);
-            model.addAttribute("wordId", null);
-            model.addAttribute("errorMessage", e.getMessage());
-            addSituationOptions(model);
+			model.addAttribute("wordForm", form);
+			model.addAttribute("wordId", null);
+			model.addAttribute("errorMessage", e.getMessage());
+			addSituationOptions(model);
 
-            return "admin/vocabulary/words/edit";
-        }
-    }
+			return "admin/vocabulary/words/edit";
+		}
+	}
 
-    // ----- Edit Word -----
+	// ----- Edit Word -----
 
-    @Transactional(readOnly = true)
-    @GetMapping("/admin/vocabulary/words/{id}/edit")
-    public String showVocabularyWordEdit(
-            @PathVariable Long id, Model model) {
+	@Transactional(readOnly = true)
+	@GetMapping("/admin/vocabulary/words/{id}/edit")
+	public String showVocabularyWordEdit(
+			@PathVariable Long id, Model model) {
 
-        VocabularyWordEntity word = vocabularyWordService.getWordById(id);
-        VocabularyWordForm form = convertToForm(word);
+		VocabularyWordEntity word = vocabularyWordService.getWordById(id);
+		VocabularyWordForm form = convertToForm(word);
 
-        model.addAttribute("wordForm", form);
-        model.addAttribute("wordId", id);
-        addSituationOptions(model);
+		model.addAttribute("wordForm", form);
+		model.addAttribute("wordId", id);
+		addSituationOptions(model);
 
-        return "admin/vocabulary/words/edit";
-    }
+		return "admin/vocabulary/words/edit";
+	}
 
-    @PostMapping("/admin/vocabulary/words/{id}/edit")
-    public String editVocabularyWord(
-            @PathVariable Long id,
-            @ModelAttribute VocabularyWordForm form,
-            Model model) {
+	@PostMapping("/admin/vocabulary/words/{id}/edit")
+	public String editVocabularyWord(
+			@PathVariable Long id,
+			@ModelAttribute VocabularyWordForm form,
+			Model model) {
 
-        try {
+		try {
 
-            vocabularyWordService.editVocabularyWord(id, form);
+			vocabularyWordService.editVocabularyWord(id, form);
 
-            return "redirect:/admin/vocabulary/words";
+			return "redirect:/admin/vocabulary/words";
 
-        } catch (VocabularyFormValidationException e) {
+		} catch (VocabularyFormValidationException e) {
 
-            model.addAttribute("wordForm", form);
-            model.addAttribute("wordId", id);
-            model.addAttribute("errorMessage", e.getMessage());
-            addSituationOptions(model);
+			model.addAttribute("wordForm", form);
+			model.addAttribute("wordId", id);
+			model.addAttribute("errorMessage", e.getMessage());
+			addSituationOptions(model);
 
-            return "admin/vocabulary/words/edit";
-        }
-    }
+			return "admin/vocabulary/words/edit";
+		}
+	}
 
-    // ----- Add Situation Options to Model -----
+	// ----- Add Situation Options to Model -----
 
-    private void addSituationOptions(Model model) {
+	private void addSituationOptions(Model model) {
 
-        model.addAttribute("situations",
-                vocabularySituationService.getAllSituations());
-    }
+		model.addAttribute("situations",
+				vocabularySituationService.getAllSituations());
+	}
 
-    // ----- Convert Entity to Form -----
+	// ----- Convert Entity to Form -----
 
-    private VocabularyWordForm convertToForm(VocabularyWordEntity word) {
+	private VocabularyWordForm convertToForm(VocabularyWordEntity word) {
 
-        VocabularyWordForm form = new VocabularyWordForm();
+		VocabularyWordForm form = new VocabularyWordForm();
 
-        form.setHeadword(word.getHeadword());
-        form.setIpa(word.getIpa());
-        form.setKatakana(word.getKatakana());
-        form.setIsPublished(word.getIsPublished());
+		form.setHeadword(word.getHeadword());
+		form.setIpa(word.getIpa());
+		form.setKatakana(word.getKatakana());
+		form.setIsPublished(word.getIsPublished());
 
-        List<VocabularySenseForm> senses = new ArrayList<>();
+		List<VocabularySenseForm> senses = new ArrayList<>();
 
-        List<VocabularySynonymEntity> allSynonyms =
-                vocabularySynonymService.getAllSynonyms();
+		List<VocabularySynonymEntity> allSynonyms = vocabularySynonymService.getAllSynonyms();
 
-        List<VocabularyCollocationEntity> allCollocations =
-                vocabularyCollocationService.getAllCollocations();
+		List<VocabularyCollocationEntity> allCollocations = vocabularyCollocationService.getAllCollocations();
 
-        for (VocabularySenseEntity sense : word.getSenses()) {
+		for (VocabularySenseEntity sense : word.getSenses()) {
 
-            VocabularySenseForm senseForm = new VocabularySenseForm();
+			VocabularySenseForm senseForm = new VocabularySenseForm();
 
-            senseForm.setId(sense.getId());
-            senseForm.setSenseOrder(sense.getSenseOrder());
-            senseForm.setPartOfSpeech(sense.getPartOfSpeech());
-            senseForm.setToeicFrequency(sense.getToeicFrequency());
-            senseForm.setMeaningJa(sense.getMeaningJa());
-            senseForm.setDefinition(sense.getDefinition());
-            senseForm.setExample(sense.getExample());
-            senseForm.setExampleJa(sense.getExampleJa());
-            senseForm.setIpaOverride(sense.getIpaOverride());
-            senseForm.setKatakanaOverride(sense.getKatakanaOverride());
-            senseForm.setUsageNote(sense.getUsageNote());
+			senseForm.setId(sense.getId());
+			senseForm.setSenseOrder(sense.getSenseOrder());
+			senseForm.setPartOfSpeech(sense.getPartOfSpeech());
+			senseForm.setToeicFrequency(sense.getToeicFrequency());
+			senseForm.setMeaningJa(sense.getMeaningJa());
+			senseForm.setDefinition(sense.getDefinition());
+			senseForm.setExample(sense.getExample());
+			senseForm.setExampleJa(sense.getExampleJa());
+			senseForm.setIpaOverride(sense.getIpaOverride());
+			senseForm.setKatakanaOverride(sense.getKatakanaOverride());
+			senseForm.setUsageNote(sense.getUsageNote());
 
-            // Load synonyms belonging to this sense.
+			// Load synonyms belonging to this sense.
 
-            List<VocabularySynonymForm> synonyms = new ArrayList<>();
+			List<VocabularySynonymForm> synonyms = new ArrayList<>();
 
-            for (VocabularySynonymEntity synonym : allSynonyms) {
+			for (VocabularySynonymEntity synonym : allSynonyms) {
 
-                if (synonym.getSense().getId().equals(sense.getId())) {
+				if (synonym.getSense().getId().equals(sense.getId())) {
 
-                    VocabularySynonymForm synonymForm =
-                            new VocabularySynonymForm();
+					VocabularySynonymForm synonymForm = new VocabularySynonymForm();
 
-                    synonymForm.setId(synonym.getId());
-                    synonymForm.setSynonym(synonym.getSynonym());
+					synonymForm.setId(synonym.getId());
+					synonymForm.setSynonym(synonym.getSynonym());
 
-                    synonyms.add(synonymForm);
-                }
-            }
+					synonyms.add(synonymForm);
+				}
+			}
 
-            senseForm.setSynonyms(synonyms);
+			senseForm.setSynonyms(synonyms);
 
-            // Load collocations belonging to this sense.
+			// Load collocations belonging to this sense.
 
-            List<VocabularyCollocationForm> collocations =
-                    new ArrayList<>();
+			List<VocabularyCollocationForm> collocations = new ArrayList<>();
 
-            for (VocabularyCollocationEntity collocation : allCollocations) {
+			for (VocabularyCollocationEntity collocation : allCollocations) {
 
-                if (collocation.getSense().getId().equals(sense.getId())) {
+				if (collocation.getSense().getId().equals(sense.getId())) {
 
-                    VocabularyCollocationForm collocationForm =
-                            new VocabularyCollocationForm();
+					VocabularyCollocationForm collocationForm = new VocabularyCollocationForm();
 
-                    collocationForm.setId(collocation.getId());
-                    collocationForm.setCollocation(
-                            collocation.getCollocation());
+					collocationForm.setId(collocation.getId());
+					collocationForm.setCollocation(
+							collocation.getCollocation());
 
-                    collocationForm.setKatakanaPronunciation(
-                            collocation.getKatakanaPronunciation());
+					collocationForm.setKatakanaPronunciation(
+							collocation.getKatakanaPronunciation());
 
-                    collocations.add(collocationForm);
-                }
-            }
+					collocations.add(collocationForm);
+				}
+			}
 
-            senseForm.setCollocations(collocations);
+			senseForm.setCollocations(collocations);
 
-            // Load situation assignments belonging to this sense.
+			// Load situation assignments belonging to this sense.
 
-            List<VocabularySenseSituationForm> situations =
-                    new ArrayList<>();
+			List<VocabularySenseSituationForm> situations = new ArrayList<>();
 
-            for (VocabularySenseSituationEntity assignment
-                    : sense.getSituationAssignments()) {
+			for (VocabularySenseSituationEntity assignment : sense.getSituationAssignments()) {
 
-                VocabularySenseSituationForm situationForm =
-                        new VocabularySenseSituationForm();
+				VocabularySenseSituationForm situationForm = new VocabularySenseSituationForm();
 
-                situationForm.setId(assignment.getId());
-                situationForm.setSituationId(
-                        assignment.getSituation().getId());
+				situationForm.setId(assignment.getId());
+				situationForm.setSituationId(
+						assignment.getSituation().getId());
 
-                situations.add(situationForm);
-            }
+				situations.add(situationForm);
+			}
 
-            senseForm.setSituations(situations);
+			senseForm.setSituations(situations);
 
-            senses.add(senseForm);
-        }
+			senses.add(senseForm);
+		}
 
-        if (senses.isEmpty()) {
+		if (senses.isEmpty()) {
 
-            VocabularySenseForm newSense = new VocabularySenseForm();
-            newSense.setSenseOrder(1);
+			VocabularySenseForm newSense = new VocabularySenseForm();
+			newSense.setSenseOrder(1);
 
-            senses.add(newSense);
-        }
+			senses.add(newSense);
+		}
 
-        form.setSenses(senses);
+		form.setSenses(senses);
 
-        return form;
-    }
+		return form;
+	}
 
-    // ---------- Delete Sense ----------
+	// ---------- Delete Sense ----------
 
-    @PostMapping("/admin/vocabulary/words/{wordId}/senses/{senseId}/delete")
-    public String deleteVocabularySense(
-            @PathVariable Long wordId,
-            @PathVariable Long senseId) {
+	@PostMapping("/admin/vocabulary/words/{wordId}/senses/{senseId}/delete")
+	public String deleteVocabularySense(
+			@PathVariable Long wordId,
+			@PathVariable Long senseId) {
 
-        vocabularySenseService.deleteVocabularySense(wordId, senseId);
+		vocabularySenseService.deleteVocabularySense(wordId, senseId);
 
-        return "redirect:/admin/vocabulary/words/" + wordId + "/edit";
-    }
+		return "redirect:/admin/vocabulary/words/" + wordId + "/edit";
+	}
 
-    // ---------- Delete Word ----------
+	// ---------- Delete Word ----------
 
-    @PostMapping("/admin/vocabulary/words/{id}/delete")
-    public String deleteVocabularyWord(@PathVariable Long id) {
+	@PostMapping("/admin/vocabulary/words/{id}/delete")
+	public String deleteVocabularyWord(@PathVariable Long id) {
 
-        vocabularyWordService.deleteVocabularyWord(id);
+		vocabularyWordService.deleteVocabularyWord(id);
 
-        return "redirect:/admin/vocabulary/words";
-    }
+		return "redirect:/admin/vocabulary/words";
+	}
 }

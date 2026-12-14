@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-
 <html xmlns:th="http://www.thymeleaf.org">
 
-<div th:fragment="adminSearch" class="admin-search">
+<div th:fragment="adminSearch(actionUrl, searchParam, placeholder, searchValue)" class="admin-search">
 
-	<!-- Search Bar -->
-	<form th:action="@{/admin/vocabulary}" method="get">
+	<!-- Search Form -->
+	<form th:action="${actionUrl}" method="get">
 
-		<input type="text" name="adminSearch" placeholder="Search categories...">
+		<input type="text" th:name="${searchParam}" th:placeholder="${placeholder}" th:value="${searchValue}">
 
 		<!-- Search Button -->
 		<button type="submit">Search</button>
 
 	</form>
+
+	<!-- Clear Search -->
+	<a th:href="${actionUrl}" class="admin-clear-button">
+		Clear
+	</a>
 
 </div>
 

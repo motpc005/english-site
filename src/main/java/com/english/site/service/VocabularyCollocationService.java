@@ -1,3 +1,4 @@
+
 package com.english.site.service;
 
 import java.util.List;
@@ -19,11 +20,9 @@ public class VocabularyCollocationService {
 		this.vocabularyCollocationRepository = vocabularyCollocationRepository;
 	}
 
-	// ---------- Methods ----------
-	public List<VocabularyCollocationEntity> getAllCollocations() {
-		return vocabularyCollocationRepository.findAll();
-	}
+	// ---------- Create ----------
 
+	// Creates a new collocation and saves it.
 	public VocabularyCollocationEntity createVocabularyCollocation(
 			VocabularySenseEntity sense, String collocation, String katakanaPronunciation) {
 
@@ -33,10 +32,22 @@ public class VocabularyCollocationService {
 		return vocabularyCollocationRepository.save(collocationEntity);
 	}
 
-	public void deleteVocabularyCollocation(Long id) {
-		vocabularyCollocationRepository.deleteById(id);
+	// ---------- Read ----------
+
+	// Retrieves all vocabulary collocations.
+	public List<VocabularyCollocationEntity> getAllCollocations() {
+		return vocabularyCollocationRepository.findAll();
 	}
 
+	// Retrieves a collocation using its database ID.
+	public VocabularyCollocationEntity getCollocationById(Long id) {
+		return vocabularyCollocationRepository.findById(id)
+				.orElseThrow();
+	}
+
+	// ---------- Update ----------
+
+	// Updates an existing collocation.
 	public VocabularyCollocationEntity editVocabularyCollocation(
 			Long id, VocabularySenseEntity sense, String collocation, String katakanaPronunciation) {
 
@@ -50,9 +61,11 @@ public class VocabularyCollocationService {
 		return vocabularyCollocationRepository.save(collocationEntity);
 	}
 
-	public VocabularyCollocationEntity getCollocationById(Long id) {
-		return vocabularyCollocationRepository.findById(id)
-				.orElseThrow();
+	// ---------- Delete ----------
+
+	// Deletes a collocation using its database ID.
+	public void deleteVocabularyCollocation(Long id) {
+		vocabularyCollocationRepository.deleteById(id);
 	}
 
 }
