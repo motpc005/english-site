@@ -117,10 +117,10 @@ public class VocabularyWordService {
 
 	// Retrieves published vocabulary words using optional situation and frequency filters.
 	public Page<VocabularyWordEntity> getFilteredVocabulary(
-	        Long situationId, ToeicFrequency frequency, Pageable pageable) {
+			Long situationId, ToeicFrequency frequency, Pageable pageable) {
 
-	    return vocabularyWordRepository.findPublishedVocabulary(
-	            situationId, frequency, pageable);
+		return vocabularyWordRepository.findPublishedVocabulary(
+				situationId, frequency, pageable);
 	}
 
 	// Retrieves all vocabulary words for the admin page.
@@ -143,10 +143,23 @@ public class VocabularyWordService {
 						keyword.trim(), pageable);
 	}
 
-	// Retrieves a vocabulary word with its meanings using its database ID.
+	// Retrieves a vocabulary word with all related details using its database ID.
 	public VocabularyWordEntity getWordById(Long id) {
-		return vocabularyWordRepository.findWithSensesById(id)
+
+		VocabularyWordEntity word = vocabularyWordRepository.findWithSensesById(id)
 				.orElseThrow();
+
+		for (VocabularySenseEntity sense : word.getSenses()) {
+
+			Long senseId = sense.getId();
+
+			sense.setSynonyms(vocabularySynonymRepository.findBySense_Id(senseId));
+			sense.setCollocations(vocabularyCollocationRepository.findBySense_Id(senseId));
+			sense.setSituationAssignments(
+					vocabularySenseSituationRepository.findBySense_Id(senseId));
+		}
+
+		return word;
 	}
 
 	// ---------- Update ----------

@@ -66,14 +66,14 @@ public class VocabularyController {
 	public String showVocabularyPage(
 
 			Model model,
-
 			@RequestParam(required = false) Long situationId,
-			@RequestParam(required = false) ToeicFrequency frequency) {
+			@RequestParam(required = false) ToeicFrequency frequency,
+			@RequestParam(defaultValue = "0") int page) {
 
 		model.addAttribute("situations",
 				vocabularySituationService.getAllSituations());
 
-		Pageable pageable = PageRequest.of(0, 10);
+		Pageable pageable = PageRequest.of(page, 10);
 
 		model.addAttribute("words",
 				vocabularyWordService.getFilteredVocabulary(
@@ -93,9 +93,10 @@ public class VocabularyController {
 	public String showVocabularyWords(
 			Model model,
 			@RequestParam(required = false) Long situationId,
-			@RequestParam(required = false) ToeicFrequency frequency) {
+			@RequestParam(required = false) ToeicFrequency frequency,
+			@RequestParam(defaultValue = "0") int page) {
 
-		Pageable pageable = PageRequest.of(0, 10);
+		Pageable pageable = PageRequest.of(page, 10);
 
 		model.addAttribute("words",
 				vocabularyWordService.getFilteredVocabulary(

@@ -541,6 +541,7 @@ section div {
 	color: #2563eb;
 }
 
+
 /* Center Panel */
 
 .vocabulary-search {
@@ -560,18 +561,28 @@ section div {
 	margin-bottom: 20px;
 }
 
-.vocabulary-filters button {
+.vocabulary-filters a {
+	display: inline-block;
 	padding: 7px 10px;
 	background-color: #f1f5f9;
+	color: #555;
 	border: 1px solid #e5e7eb;
 	border-radius: 6px;
-	cursor: pointer;
+	text-decoration: none;
 	font-size: 12px;
+	cursor: pointer;
 }
 
-.vocabulary-filters button:hover {
+.vocabulary-filters a:hover {
 	background-color: #e8f0fe;
 	color: #2563eb;
+}
+
+.vocabulary-filters a.active {
+	background-color: #2563eb;
+	color: white;
+	border-color: #2563eb;
+	font-weight: bold;
 }
 
 .vocabulary-word-list {
@@ -604,7 +615,8 @@ section div {
 	font-size: 13px;
 }
 
-/* Right Panel */
+
+/* ---------- Right Panel ---------- */
 
 .vocabulary-frequency {
 	display: inline-block;
@@ -646,6 +658,47 @@ section div {
 	line-height: 1.7;
 }
 
+/* ---------- Vocabulary Detail Tags ---------- */
+
+.vocabulary-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.vocabulary-tag {
+	display: inline-block;
+	padding: 5px 10px;
+	background-color: #f1f5f9;
+	color: #444;
+	border-radius: 5px;
+	font-size: 13px;
+}
+
+/* ---------- Vocabulary Collocations ---------- */
+
+.vocabulary-collocations {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.vocabulary-collocation {
+	padding: 10px;
+	background-color: #f8fafc;
+	border-radius: 5px;
+}
+
+.vocabulary-collocation p {
+	margin: 0;
+}
+
+.vocabulary-collocation p+p {
+	margin-top: 4px;
+	color: #777;
+	font-size: 13px;
+}
+
 /* Responsive Layout */
 
 @media (max-width: 1000px) {
@@ -673,27 +726,27 @@ section div {
 
 /* ---------- Admin Navigation Dropdown ---------- */
 .admin-nav .dropdown {
-    position: relative;
-    display: inline-block;
+	position: relative;
+	display: inline-block;
 }
 
 .admin-nav .dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 150px;
-    background-color: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-    z-index: 10;
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	min-width: 150px;
+	background-color: white;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+	z-index: 10;
 }
 
 .admin-nav .dropdown-content a {
-    display: block;
-    padding: 10px 15px;
-    text-decoration: none;
+	display: block;
+	padding: 10px 15px;
+	text-decoration: none;
 }
 
 .admin-nav .dropdown:hover .dropdown-content {
-    display: block;
+	display: block;
 }

@@ -4,6 +4,8 @@
 <body>
 
 	<th:block th:fragment="vocabularyWordList">
+
+		<!-- Vocabulary Words -->
 		<a th:each="word : ${words}" th:href="@{/vocabulary/words/{id}/details(id=${word.id})}"
 			class="vocabulary-word-item">
 
@@ -13,6 +15,25 @@
 			</span>
 
 		</a>
+
+		<!-- Pagination -->
+		<div class="vocabulary-pagination" th:if="${words.totalPages > 1}">
+
+			<button type="button" class="vocabulary-page-button" th:disabled="${!words.hasPrevious()}"
+				th:attr="data-page=${words.number - 1}">
+				Previous
+			</button>
+
+			<span th:text="${words.number + 1} + ' / ' + ${words.totalPages}">
+			</span>
+
+			<button type="button" class="vocabulary-page-button" th:disabled="${!words.hasNext()}"
+				th:attr="data-page=${words.number + 1}">
+				Next
+			</button>
+
+		</div>
+
 	</th:block>
 
 </body>

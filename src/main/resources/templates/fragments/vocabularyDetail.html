@@ -2,53 +2,130 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <!-- Right Panel: Word Details -->
-
 <section class="vocabulary-detail-panel" th:fragment="vocabularyDetail">
 
 	<!-- Empty State -->
-
 	<div th:if="${details == null}">
 		<p>Select a word to see its details</p>
 	</div>
 
-
 	<!-- Word Information -->
-
 	<div th:if="${details != null}">
 
-		<h2 th:text="${details.headword}"></h2>
+		<div class="vocabulary-word-header">
 
-		<span class="vocabulary-frequency" th:text="${details.senses[0].toeicFrequency}">
-		</span>
+			<h2 th:text="${details.headword}"></h2>
 
-		<p class="vocabulary-part-of-speech" th:text="${details.senses[0].partOfSpeech}">
-		</p>
+			<p th:if="${details.ipa != null}" th:text="${details.ipa}">
+			</p>
 
-		<p class="vocabulary-meaning" th:text="${details.senses[0].meaningJa}">
-		</p>
+			<p th:if="${details.katakana != null}" th:text="${details.katakana}">
+			</p>
 
+		</div>
 
 		<!-- Sense Details -->
+		<div class="vocabulary-senses">
 
-		<div class="vocabulary-detail-section">
+			<details class="vocabulary-sense" th:each="sense, stat : ${details.senses}" th:open="${stat.first}">
 
-			<h3>Definition</h3>
-			<p th:text="${details.senses[0].definition}"></p>
+				<!-- Sense Summary -->
+				<summary class="vocabulary-sense-summary">
 
-		</div>
+					<span class="vocabulary-sense-number" th:text="|Sense ${sense.senseOrder}|">
+					</span>
 
-		<div class="vocabulary-detail-section">
+					<span class="vocabulary-part-of-speech" th:text="${sense.partOfSpeech}">
+					</span>
 
-			<h3>Example</h3>
-			<p th:text="${details.senses[0].example}"></p>
-			<p th:text="${details.senses[0].exampleJa}"></p>
+					<span class="vocabulary-frequency" th:text="${sense.toeicFrequency}">
+					</span>
 
-		</div>
+					<p class="vocabulary-meaning" th:text="${sense.meaningJa}">
+					</p>
 
-		<div class="vocabulary-detail-section">
+					<p th:text="${sense.definition}"></p>
 
-			<h3>Usage Notes</h3>
-			<p th:text="${details.senses[0].usageNote}"></p>
+				</summary>
+
+				<!-- Expanded Sense Content -->
+				<div class="vocabulary-sense-content">
+
+					<!-- Example -->
+					<div class="vocabulary-detail-section">
+
+						<h3>Example</h3>
+
+						<p th:text="${sense.example}"></p>
+
+						<p th:text="${sense.exampleJa}"></p>
+
+					</div>
+
+					<!-- Usage Notes -->
+					<div class="vocabulary-detail-section" th:if="${sense.usageNote != null
+                         and !#strings.isEmpty(sense.usageNote)}">
+
+						<h3>Usage Notes</h3>
+
+						<p th:text="${sense.usageNote}"></p>
+
+					</div>
+
+					<!-- Synonyms -->
+					<div class="vocabulary-detail-section" th:if="${!#lists.isEmpty(sense.synonyms)}">
+
+						<h3>Synonyms</h3>
+
+						<div class="vocabulary-tags">
+
+							<span class="vocabulary-tag" th:each="synonym : ${sense.synonyms}"
+								th:text="${synonym.synonym}">
+							</span>
+
+						</div>
+
+					</div>
+
+					<!-- Collocations -->
+					<div class="vocabulary-detail-section" th:if="${!#lists.isEmpty(sense.collocations)}">
+
+						<h3>Collocations</h3>
+
+						<div class="vocabulary-collocations">
+
+							<div class="vocabulary-collocation" th:each="collocation : ${sense.collocations}">
+
+								<p th:text="${collocation.collocation}"></p>
+
+								<p th:if="${collocation.katakanaPronunciation != null}"
+									th:text="${collocation.katakanaPronunciation}">
+								</p>
+
+							</div>
+
+						</div>
+
+					</div>
+
+					<!-- Situations -->
+					<div class="vocabulary-detail-section" th:if="${!#lists.isEmpty(sense.situationAssignments)}">
+
+						<h3>Situations</h3>
+
+						<div class="vocabulary-tags">
+
+							<span class="vocabulary-tag" th:each="assignment : ${sense.situationAssignments}"
+								th:text="${assignment.situation.name}">
+							</span>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</details>
 
 		</div>
 
