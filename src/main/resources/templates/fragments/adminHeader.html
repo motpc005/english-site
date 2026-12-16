@@ -11,19 +11,16 @@
 	<aside th:fragment="adminHeader" class="admin-sidebar">
 
 		<!-- Sidebar Brand -->
-
 		<div class="admin-sidebar-brand">
 			<h1>Admin Panel</h1>
 		</div>
 
-
 		<!-- Sidebar Navigation -->
-
 		<nav class="admin-sidebar-nav">
 
 			<!-- Vocabulary -->
-
 			<div class="admin-nav-group">
+
 				<h2>Vocabulary</h2>
 
 				<a th:href="@{/admin/vocabulary/words}">
@@ -41,12 +38,12 @@
 				<a th:href="@{/admin/vocabulary/categories/create}">
 					Add Category
 				</a>
+
 			</div>
 
-
 			<!-- Grammar -->
-
 			<div class="admin-nav-group">
+
 				<h2>Grammar</h2>
 
 				<a th:href="@{/admin/grammar}">
@@ -56,16 +53,29 @@
 				<a th:href="@{/admin/grammar/categories}">
 					Categories
 				</a>
+
+				<a th:href="@{/admin/grammar/categories/create}">
+					Add Category
+				</a>
+
 			</div>
 
-
 			<!-- Pronunciation -->
-
 			<div class="admin-nav-group">
+
 				<h2>Pronunciation</h2>
 
 				<a th:href="@{/admin/linking}">
 					All Topics
+				</a>
+
+			</div>
+
+			<!-- Website -->
+			<div class="admin-nav-group">
+				<h2>Website</h2>
+				<a th:href="@{/}">
+					View Website
 				</a>
 			</div>
 

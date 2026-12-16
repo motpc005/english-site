@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Grammar Subcategories</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+	<div class="admin-layout">
+
+		<!-- Sidebar -->
+		<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
+
+		<!-- Main Content -->
+		<main class="admin-main">
+
+			<!-- Page Header -->
+			<header class="admin-page-header">
+				<h1>Grammar Subcategories</h1>
+			</header>
+
+			<!-- Subcategory List -->
+			<section class="admin-content-section">
+
+				<div class="admin-list-toolbar">
+
+					<!-- Page Title -->
+					<h2 class="admin-list-title" th:text="${category.name}">
+						Category Name
+					</h2>
+
+					<!-- Add Subcategory -->
+					<a th:href="@{/admin/grammar/categories/{categoryId}/subcategories/create(categoryId=${category.id})}"
+						class="admin-button admin-button-primary admin-add-button">
+						+ Add Subcategory
+					</a>
+
+				</div>
+
+				<!-- No Subcategories Yet -->
+				<p class="admin-empty-state" th:if="${#lists.isEmpty(subcategories)}">
+					No grammar subcategories have been created yet.
+				</p>
+
+				<!-- Subcategories -->
+				<div class="admin-table-wrapper" th:unless="${#lists.isEmpty(subcategories)}">
+
+					<table class="admin-table">
+
+						<thead>
+							<tr>
+								<th>Subcategory Name</th>
+								<th>Description</th>
+								<th>Display Order</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+
+						<tbody>
+
+							<tr th:each="subcategory : ${subcategories}">
+
+								<td class="admin-word-name" th:text="${subcategory.name}">
+									Subcategory Name
+								</td>
+
+								<td th:text="${subcategory.description}">
+									Description
+								</td>
+
+								<td th:text="${subcategory.displayOrder}">
+									1
+								</td>
+
+								<td>
+
+									<div class="admin-table-actions">
+
+										<a class="admin-button admin-button-primary"
+											th:href="@{/admin/grammar/subcategories/{subcategoryId}/lessons(subcategoryId=${subcategory.id})}">
+											View Lessons
+										</a>
+
+										<a class="admin-button admin-button-secondary"
+											th:href="@{/admin/grammar/subcategories/{id}/edit(id=${subcategory.id})}">
+											Edit
+										</a>
+
+										<form
+											th:action="@{/admin/grammar/subcategories/{id}/delete(id=${subcategory.id})}"
+											method="post"
+											onsubmit="return confirm('Are you sure you want to delete this subcategory? This action cannot be undone.');">
+
+											<button type="submit" class="admin-button admin-button-danger">
+												Delete
+											</button>
+
+										</form>
+
+									</div>
+
+								</td>
+
+							</tr>
+
+						</tbody>
+
+					</table>
+
+				</div>
+
+				<!-- Back to Categories -->
+				<a class="admin-button admin-button-secondary" th:href="@{/admin/grammar/categories}">
+					Back to Categories
+				</a>
+
+			</section>
+
+		</main>
+
+	</div>
+
+</body>
+
+</html>

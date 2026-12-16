@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Add Grammar Subcategory</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+	<div class="admin-layout">
+
+		<!-- Sidebar -->
+		<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
+
+		<!-- Main Content -->
+		<main class="admin-main">
+
+			<!-- Page Header -->
+			<header class="admin-page-header">
+				<h1>Add Grammar Subcategory</h1>
+			</header>
+
+			<!-- Subcategory Form -->
+			<section class="admin-content-section">
+
+				<h2 th:text="${category.name}">Category Name</h2>
+
+				<form th:action="@{/admin/grammar/categories/{categoryId}/subcategories(categoryId=${category.id})}"
+					method="post">
+
+					<!-- Subcategory Name -->
+					<div class="admin-form-group">
+						<label for="name">Subcategory Name</label>
+						<input type="text" id="name" name="name" maxlength="100" required>
+					</div>
+
+					<!-- Description -->
+					<div class="admin-form-group">
+						<label for="description">Description</label>
+						<textarea id="description" name="description" rows="4" maxlength="500"></textarea>
+					</div>
+
+					<!-- Display Order -->
+					<div class="admin-form-group">
+						<label for="displayOrder">Display Order</label>
+						<input type="number" id="displayOrder" name="displayOrder" min="1"
+							placeholder="Leave blank to add at the end">
+					</div>
+
+					<!-- Form Actions -->
+					<div class="admin-form-actions">
+
+						<button type="submit" class="admin-button admin-button-primary">
+							Create Subcategory
+						</button>
+
+						<a class="admin-button admin-button-secondary"
+							th:href="@{/admin/grammar/categories/{categoryId}/subcategories(categoryId=${category.id})}">
+							Cancel
+						</a>
+
+					</div>
+
+				</form>
+
+			</section>
+
+		</main>
+
+	</div>
+
+</body>
+
+</html>

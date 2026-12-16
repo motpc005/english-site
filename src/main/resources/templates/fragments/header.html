@@ -2,33 +2,27 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-	<meta charset="UTF-8">
-	<title>User Header</title>
+    <meta charset="UTF-8">
+    <title>User Header</title>
 </head>
 
 <body>
+    <header th:fragment="userHeader">
 
-	<header th:fragment="userHeader">
+        <!-- Site Branding -->
+        <h1>English Learning</h1>
 
-		<!-- Site Branding -->
+        <!-- Public Navigation -->
+        <nav class="public-nav">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/toeic}">TOEIC</a>
+            <a th:href="@{/vocabulary}">Vocabulary</a>
+            <a th:href="@{/grammar}">Grammar</a>
+            <a th:href="@{/linking}">Pronunciation</a>
+            <a th:href="@{/admin/vocabulary}">Admin Panel</a>
+        </nav>
 
-		<h1>English Learning</h1>
-
-
-		<!-- Public Navigation -->
-
-		<nav class="public-nav">
-
-			<a href="/">Home</a>
-			<a href="/toeic">TOEIC</a>
-			<a href="/vocabulary">Vocabulary</a>
-			<a href="/grammar">Grammar</a>
-			<a href="/linking">Pronunciation</a>
-
-		</nav>
-
-	</header>
-
+    </header>
 </body>
 
 </html>
