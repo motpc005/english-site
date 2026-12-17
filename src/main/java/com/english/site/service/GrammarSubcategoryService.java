@@ -71,7 +71,9 @@ public class GrammarSubcategoryService {
 
 	// Retrieves one subcategory by ID.
 	public GrammarSubcategoryEntity getSubcategoryById(Long id) {
-		return grammarSubcategoryRepository.findById(id)
+
+		return grammarSubcategoryRepository.findWithCategoryById(id)
+
 				.orElseThrow(() -> new IllegalArgumentException("Subcategory not found."));
 	}
 

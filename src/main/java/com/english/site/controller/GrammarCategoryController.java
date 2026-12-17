@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.english.site.entity.GrammarCategoryEntity;
 import com.english.site.entity.GrammarSubcategoryEntity;
@@ -92,8 +93,20 @@ public class GrammarCategoryController {
 
 	// Deletes a category.
 	@PostMapping("/admin/grammar/categories/{id}/delete")
-	public String deleteGrammarCategory(@PathVariable Long id) {
-		grammarCategoryService.deleteGrammarCategory(id);
+	public String deleteGrammarCategory(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+
+		try {
+
+			grammarCategoryService.deleteGrammarCategory(id);
+
+			redirectAttributes.addFlashAttribute("successMessage", "Category deleted successfully.");
+
+		} catch (IllegalStateException e) {
+
+			redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+
+		}
+
 		return "redirect:/admin/grammar/categories";
 	}
 
@@ -166,12 +179,21 @@ public class GrammarCategoryController {
 
 	// Deletes a subcategory.
 	@PostMapping("/admin/grammar/subcategories/{id}/delete")
-	public String deleteSubcategory(@PathVariable Long id) {
+	public String deleteSubcategory(@PathVariable Long id, RedirectAttributes redirectAttributes) {
 
-		GrammarSubcategoryEntity subcategory = grammarSubcategoryService.getSubcategoryById(id);
-		Long categoryId = subcategory.getCategory().getId();
+		Long categoryId = grammarSubcategoryService.getSubcategoryById(id).getCategory().getId();
 
-		grammarSubcategoryService.deleteSubcategory(id);
+		try {
+
+			grammarSubcategoryService.deleteSubcategory(id);
+
+			redirectAttributes.addFlashAttribute("successMessage", "Category deleted successfully.");
+
+		} catch (IllegalStateException e) {
+
+			redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+
+		}
 
 		return "redirect:/admin/grammar/categories/" + categoryId + "/subcategories";
 	}

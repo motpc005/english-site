@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Grammar Lessons</title>
+
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
+
+	<style>
+		.lesson-table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		.lesson-table th,
+		.lesson-table td {
+			padding: 14px 16px;
+			text-align: left;
+			border-bottom: 1px solid #e5e5e5;
+		}
+
+		.lesson-table th {
+			font-weight: 600;
+			background-color: #f8f9fa;
+		}
+
+		.lesson-table tbody tr:hover {
+			background-color: #f8f9fa;
+		}
+
+		.lesson-status {
+			display: inline-block;
+			padding: 4px 10px;
+			border-radius: 12px;
+			font-size: 13px;
+			font-weight: 600;
+		}
+
+		.lesson-status.published {
+			background-color: #e6f4ea;
+			color: #1e7e34;
+		}
+
+		.lesson-status.draft {
+			background-color: #f1f1f1;
+			color: #666;
+		}
+
+		.lesson-actions {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.lesson-actions form {
+			margin: 0;
+		}
+
+		.lesson-action-link {
+			color: #2563eb;
+			text-decoration: none;
+			font-weight: 500;
+		}
+
+		.lesson-action-link:hover {
+			text-decoration: underline;
+		}
+
+		.lesson-delete-button {
+			border: none;
+			background: none;
+			color: #dc3545;
+			font: inherit;
+			cursor: pointer;
+			padding: 0;
+		}
+
+		.lesson-delete-button:hover {
+			text-decoration: underline;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="admin-layout">
+
+		<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
+
+		<main class="admin-main">
+
+			<div class="admin-page-header">
+				<div>
+					<h1>Grammar Lessons</h1>
+					<p th:text="${subcategory.name}">Subcategory Name</p>
+				</div>
+			</div>
+
+			<section class="admin-content-section">
+
+				<div class="admin-list-toolbar">
+
+					<div class="admin-list-title">
+						<h2>Lessons</h2>
+					</div>
+
+					<div>
+						<a th:href="@{/admin/grammar/categories}" class="admin-button">
+							Back to Categories
+						</a>
+
+						<a th:href="@{/admin/grammar/subcategories/{subcategoryId}/lessons/create(subcategoryId=${subcategory.id})}"
+							class="admin-button admin-button-primary admin-add-button">
+							Create Lesson
+						</a>
+					</div>
+
+				</div>
+
+				<table class="lesson-table">
+
+					<thead>
+						<tr>
+							<th>Order</th>
+							<th>Lesson Title</th>
+							<th>Status</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+
+					<tbody>
+
+						<tr th:each="lesson : ${lessons}">
+
+							<td th:text="${lesson.displayOrder}"></td>
+
+							<td th:text="${lesson.title}"></td>
+
+							<td>
+								<span th:if="${lesson.isPublished}" class="lesson-status published">
+									Published
+								</span>
+
+								<span th:unless="${lesson.isPublished}" class="lesson-status draft">
+									Draft
+								</span>
+							</td>
+
+
+							<td>
+								<div class="admin-table-actions">
+
+									<a th:href="@{/admin/grammar/lessons/{id}/edit(id=${lesson.id})}"
+										class="admin-button admin-button-secondary">
+										Edit
+									</a>
+
+									<form th:action="@{/admin/grammar/lessons/{id}/delete(id=${lesson.id})}"
+										method="post" onsubmit="return confirm('Delete this lesson?');">
+
+										<button type="submit" class="admin-button admin-button-danger">
+											Delete
+										</button>
+
+									</form>
+
+								</div>
+							</td>
+
+
+						</tr>
+
+						<tr th:if="${#lists.isEmpty(lessons)}">
+							<td colspan="4">
+								<div class="admin-empty-state">
+									No lessons have been created yet.
+								</div>
+							</td>
+						</tr>
+
+					</tbody>
+
+				</table>
+
+			</section>
+
+		</main>
+
+	</div>
+
+</body>
+
+</html>

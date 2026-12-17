@@ -1,7 +1,9 @@
 package com.english.site.repository;
 
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.english.site.entity.GrammarCategoryEntity;
@@ -19,6 +21,10 @@ public interface GrammarSubcategoryRepository extends JpaRepository<GrammarSubca
 
 	// Retrieves the subcategory with the highest display order within a category.
 	GrammarSubcategoryEntity findTopByCategoryOrderByDisplayOrderDesc(GrammarCategoryEntity category);
+	
+	// Retrieves a subcategory by ID together with its category.
+	@EntityGraph(attributePaths = "category")
+	Optional<GrammarSubcategoryEntity> findWithCategoryById(Long id);
 
 	// ---------- Dependency Checks ----------
 

@@ -94,7 +94,7 @@ public class GrammarLessonService {
 
 	// Retrieves one lesson by ID.
 	public GrammarLessonEntity getLessonById(Long id) {
-		return grammarLessonRepository.findById(id)
+		return grammarLessonRepository.findWithSubcategoryById(id)
 				.orElseThrow(() -> new IllegalArgumentException("Lesson not found."));
 	}
 

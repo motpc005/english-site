@@ -1,7 +1,9 @@
 package com.english.site.repository;
 
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.english.site.entity.GrammarLessonEntity;
@@ -25,6 +27,10 @@ public interface GrammarLessonRepository extends JpaRepository<GrammarLessonEnti
 	// Retrieves the lesson with the highest display order within a subcategory.
 	GrammarLessonEntity findTopBySubcategoryOrderByDisplayOrderDesc(
 			GrammarSubcategoryEntity subcategory);
+
+	// Retrieves a lesson together with its subcategory.
+	@EntityGraph(attributePaths = "subcategory")
+	Optional<GrammarLessonEntity> findWithSubcategoryById(Long id);
 
 	// ---------- Dependency Checks ----------
 

@@ -5,48 +5,68 @@
 	<meta charset="UTF-8">
 	<title>Edit Grammar Category</title>
 	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
 
 <body>
 
-	<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
+	<div class="admin-layout">
 
-	<header>
-		<h1>Edit Grammar Category</h1>
-	</header>
+		<!-- Sidebar -->
+		<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
 
-	<main>
+		<!-- Main Content -->
+		<main class="admin-main">
 
-		<section>
+			<!-- Page Header -->
+			<header class="admin-page-header">
+				<h1>Edit Grammar Category</h1>
+			</header>
 
-			<form th:action="@{/admin/grammar/categories/{id}/edit(id=${category.id})}" method="post">
+			<!-- Category Form -->
+			<section class="admin-content-section">
 
-				<div>
-					<label for="name">Category Name:</label>
-					<input type="text" id="name" name="name" th:value="${category.name}" required>
-				</div>
+				<form class="admin-form" th:action="@{/admin/grammar/categories/{id}/edit(id=${category.id})}"
+					method="post">
 
-				<div>
-					<label for="description">Description:</label>
-					<textarea id="description" name="description" th:text="${category.description}"></textarea>
-				</div>
+					<!-- Category Name -->
+					<div class="admin-form-group">
+						<label for="name">Category Name</label>
+						<input type="text" id="name" name="name" th:value="${category.name}" required>
+					</div>
 
-				<div>
-					<label for="displayOrder">Display Order:</label>
-					<input type="number" id="displayOrder" name="displayOrder" th:value="${category.displayOrder}">
-				</div>
+					<!-- Description -->
+					<div class="admin-form-group">
+						<label for="description">Description</label>
+						<textarea id="description" name="description" th:text="${category.description}"></textarea>
+					</div>
 
-				<button type="submit">Save Changes</button>
+					<!-- Display Order -->
+					<div class="admin-form-group">
+						<label for="displayOrder">Display Order</label>
+						<input type="number" id="displayOrder" name="displayOrder" th:value="${category.displayOrder}">
+					</div>
 
-			</form>
+					<!-- Form Actions -->
+					<div class="admin-form-actions">
 
-			<br>
+						<button type="submit" class="admin-button admin-button-primary">
+							Save Changes
+						</button>
 
-			<a class="button" th:href="@{/admin/grammar/categories}">Cancel</a>
+						<a class="admin-button admin-button-secondary" th:href="@{/admin/grammar/categories}">
+							Cancel
+						</a>
 
-		</section>
+					</div>
 
-	</main>
+				</form>
+
+			</section>
+
+		</main>
+
+	</div>
 
 </body>
 
