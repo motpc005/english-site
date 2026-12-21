@@ -56,10 +56,9 @@ public interface VocabularyWordRepository extends JpaRepository<VocabularyWordEn
 			@Param("situationId") Long situationId,
 			Pageable pageable);
 
-	// Finds published words using optional situation and frequency filters.
-	@EntityGraph(attributePaths = "senses")
-	@Query("""
-			SELECT word
+	// Finds IDs of published words using optional situation and frequency filters.
+	@Query(value = """
+			SELECT word.id
 			FROM VocabularyWordEntity word
 			WHERE word.isPublished = true
 			AND (
@@ -82,10 +81,37 @@ public interface VocabularyWordRepository extends JpaRepository<VocabularyWordEn
 				)
 			)
 			ORDER BY word.headword ASC
+			""", countQuery = """
+			SELECT COUNT(word)
+			FROM VocabularyWordEntity word
+			WHERE word.isPublished = true
+			AND (
+				:situationId IS NULL
+				OR EXISTS (
+					SELECT assignment
+					FROM VocabularySenseSituationEntity assignment
+					WHERE assignment.sense.word = word
+					AND assignment.situation.id = :situationId
+				)
+			)
+			AND (
+				:frequency IS NULL
+				OR EXISTS (
+					SELECT sense
+					FROM VocabularySenseEntity sense
+					WHERE sense.word = word
+					AND sense.senseOrder = 1
+					AND sense.toeicFrequency = :frequency
+				)
+			)
 			""")
-	Page<VocabularyWordEntity> findPublishedVocabulary(
+	Page<Long> findPublishedVocabularyIds(
 			@Param("situationId") Long situationId,
 			@Param("frequency") ToeicFrequency frequency,
 			Pageable pageable);
+
+	// Finds vocabulary words with their senses using a list of IDs.
+	@EntityGraph(attributePaths = "senses")
+	List<VocabularyWordEntity> findWithSensesByIdIn(List<Long> ids);
 
 }

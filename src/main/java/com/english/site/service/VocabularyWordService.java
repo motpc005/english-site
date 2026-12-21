@@ -9,6 +9,7 @@ import java.util.Set;
 import jakarta.transaction.Transactional;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -119,8 +120,31 @@ public class VocabularyWordService {
 	public Page<VocabularyWordEntity> getFilteredVocabulary(
 			Long situationId, ToeicFrequency frequency, Pageable pageable) {
 
-		return vocabularyWordRepository.findPublishedVocabulary(
+		Page<Long> wordIdsPage = vocabularyWordRepository.findPublishedVocabularyIds(
 				situationId, frequency, pageable);
+
+		List<Long> wordIds = wordIdsPage.getContent();
+
+		if (wordIds.isEmpty()) {
+			return new PageImpl<>(
+					List.of(), pageable, wordIdsPage.getTotalElements());
+		}
+
+		List<VocabularyWordEntity> fetchedWords = vocabularyWordRepository.findWithSensesByIdIn(wordIds);
+
+		List<VocabularyWordEntity> orderedWords = new ArrayList<>();
+
+		for (Long id : wordIds) {
+			for (VocabularyWordEntity word : fetchedWords) {
+				if (word.getId().equals(id)) {
+					orderedWords.add(word);
+					break;
+				}
+			}
+		}
+
+		return new PageImpl<>(
+				orderedWords, pageable, wordIdsPage.getTotalElements());
 	}
 
 	// Retrieves all vocabulary words for the admin page.
