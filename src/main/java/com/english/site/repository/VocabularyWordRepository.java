@@ -1,3 +1,4 @@
+
 package com.english.site.repository;
 
 import java.util.List;
@@ -56,11 +57,21 @@ public interface VocabularyWordRepository extends JpaRepository<VocabularyWordEn
 			@Param("situationId") Long situationId,
 			Pageable pageable);
 
-	// Finds IDs of published words using optional situation and frequency filters.
+	// Finds IDs of published words using optional keyword, situation and frequency filters.
 	@Query(value = """
 			SELECT word.id
 			FROM VocabularyWordEntity word
 			WHERE word.isPublished = true
+			AND (
+				:keyword IS NULL
+				OR LOWER(word.headword) LIKE LOWER(CONCAT('%', :keyword, '%'))
+				OR EXISTS (
+					SELECT sense
+					FROM VocabularySenseEntity sense
+					WHERE sense.word = word
+					AND LOWER(sense.meaningJa) LIKE LOWER(CONCAT('%', :keyword, '%'))
+				)
+			)
 			AND (
 				:situationId IS NULL
 				OR EXISTS (
@@ -86,6 +97,16 @@ public interface VocabularyWordRepository extends JpaRepository<VocabularyWordEn
 			FROM VocabularyWordEntity word
 			WHERE word.isPublished = true
 			AND (
+				:keyword IS NULL
+				OR LOWER(word.headword) LIKE LOWER(CONCAT('%', :keyword, '%'))
+				OR EXISTS (
+					SELECT sense
+					FROM VocabularySenseEntity sense
+					WHERE sense.word = word
+					AND LOWER(sense.meaningJa) LIKE LOWER(CONCAT('%', :keyword, '%'))
+				)
+			)
+			AND (
 				:situationId IS NULL
 				OR EXISTS (
 					SELECT assignment
@@ -106,6 +127,7 @@ public interface VocabularyWordRepository extends JpaRepository<VocabularyWordEn
 			)
 			""")
 	Page<Long> findPublishedVocabularyIds(
+			@Param("keyword") String keyword,
 			@Param("situationId") Long situationId,
 			@Param("frequency") ToeicFrequency frequency,
 			Pageable pageable);

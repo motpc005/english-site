@@ -541,6 +541,12 @@ section div {
 	color: #2563eb;
 }
 
+.vocabulary-topic-nav a.active {
+	background-color: #e8f0fe;
+	color: #2563eb;
+	font-weight: bold;
+}
+
 
 /* Center Panel */
 
@@ -619,7 +625,9 @@ section div {
 /* ---------- Right Panel ---------- */
 
 .vocabulary-frequency {
-	display: inline-block;
+	display: block;
+	width: fit-content;
+	margin-top: 6px;
 	padding: 5px 9px;
 	background-color: #e8f0fe;
 	color: #2563eb;
@@ -749,4 +757,625 @@ section div {
 
 .admin-nav .dropdown:hover .dropdown-content {
 	display: block;
+}
+
+
+
+/* ---------- Grammar Page ---------- */
+
+.grammar-page {
+	max-width: 1100px;
+	margin: 30px auto;
+	padding: 0 20px;
+}
+
+.grammar-main {
+	min-width: 0;
+}
+
+.grammar-page-header {
+	margin-bottom: 30px;
+}
+
+.grammar-page-header h1 {
+	margin-bottom: 10px;
+}
+
+.grammar-page-header p {
+	color: #666;
+	line-height: 1.7;
+}
+
+/* ---------- Grammar Search ---------- */
+
+.grammar-search-section {
+	margin-bottom: 35px;
+}
+
+.grammar-search-section label {
+	display: block;
+	font-weight: bold;
+	margin-bottom: 10px;
+}
+
+.grammar-search {
+	width: 100%;
+	max-width: 600px;
+	box-sizing: border-box;
+	padding: 12px 14px;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	font-size: 1rem;
+}
+
+.grammar-search:focus {
+	outline: none;
+	border-color: #1769aa;
+	box-shadow: 0 0 0 2px rgba(23, 105, 170, 0.12);
+}
+
+/* ---------- Grammar Category Overview ---------- */
+
+.grammar-category-overview {
+	margin-bottom: 45px;
+}
+
+.grammar-category-overview h2 {
+	margin-bottom: 8px;
+}
+
+.grammar-category-overview>p {
+	color: #666;
+	margin-bottom: 20px;
+}
+
+.grammar-category-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 15px;
+}
+
+.grammar-category-card {
+	background-color: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 18px 20px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.grammar-category-card:hover {
+	border-color: #1769aa;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.grammar-category-card-link {
+	display: block;
+	color: #222;
+	font-size: 1.05rem;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.grammar-category-card-link:hover {
+	color: #1769aa;
+}
+
+/* ---------- Grammar Category and Lesson Lists ---------- */
+
+.grammar-category-list {
+	margin-top: 40px;
+}
+
+.grammar-category-section {
+	margin-bottom: 45px;
+	scroll-margin-top: 20px;
+}
+
+.grammar-category-section>h2 {
+	border-bottom: 2px solid #ddd;
+	padding-bottom: 12px;
+	margin-bottom: 12px;
+}
+
+.grammar-category-description,
+.grammar-subcategory-description {
+	color: #666;
+	line-height: 1.7;
+}
+
+.grammar-subcategory-section {
+	margin: 25px 0;
+}
+
+.grammar-subcategory-section h3 {
+	margin-bottom: 15px;
+	font-size: 1.15rem;
+}
+
+.grammar-lesson-card {
+	background-color: #fff;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	padding: 15px 20px;
+	margin-bottom: 12px;
+}
+
+.grammar-lesson-card h4 {
+	margin: 0 0 8px;
+}
+
+.grammar-lesson-card p {
+	margin: 0;
+	color: #555;
+	line-height: 1.7;
+}
+
+.grammar-lesson-link {
+	color: #222;
+	text-decoration: none;
+}
+
+.grammar-lesson-link:hover {
+	color: #1769aa;
+	text-decoration: underline;
+}
+
+.grammar-lesson-open {
+	display: inline-block;
+	margin-top: 12px;
+	color: #1769aa;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.grammar-lesson-open:hover {
+	text-decoration: underline;
+}
+
+.grammar-empty-message {
+	color: #777;
+	padding: 10px 0;
+}
+
+/* ---------- Grammar Lesson Page ---------- */
+
+.grammar-lesson-header {
+	margin-bottom: 30px;
+}
+
+.grammar-breadcrumb {
+	margin-bottom: 15px;
+	font-size: 0.9rem;
+	color: #666;
+}
+
+.grammar-breadcrumb a {
+	color: #1769aa;
+	text-decoration: none;
+}
+
+.grammar-lesson-section {
+	margin-bottom: 35px;
+}
+
+.grammar-lesson-section h2 {
+	border-bottom: 1px solid #ddd;
+	padding-bottom: 8px;
+	margin-bottom: 15px;
+}
+
+.grammar-quick-explanation {
+	background-color: #f0f5fa;
+	border-left: 4px solid #1769aa;
+	padding: 18px;
+	border-radius: 4px;
+	line-height: 1.7;
+}
+
+.grammar-lesson-content {
+	line-height: 1.8;
+	white-space: pre-line;
+}
+
+.grammar-comparison-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 15px;
+}
+
+.grammar-comparison-table th,
+.grammar-comparison-table td {
+	border: 1px solid #ddd;
+	padding: 12px;
+	text-align: left;
+	vertical-align: top;
+}
+
+.grammar-comparison-table th {
+	background-color: #f5f5f5;
+}
+
+.grammar-example-card,
+.grammar-mistake-card {
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	padding: 15px;
+	margin-bottom: 15px;
+}
+
+.grammar-example-sentence {
+	font-weight: bold;
+	margin-bottom: 6px;
+}
+
+.grammar-example-japanese {
+	color: #666;
+}
+
+.grammar-incorrect {
+	color: #b3261e;
+	margin-bottom: 5px;
+}
+
+.grammar-correct {
+	color: #217a3c;
+	margin-bottom: 5px;
+}
+
+.grammar-related-lessons {
+	padding-left: 20px;
+}
+
+.grammar-related-lessons li {
+	margin-bottom: 10px;
+}
+
+/* ---------- Grammar Responsive Layout ---------- */
+
+@media (max-width: 800px) {
+
+	.grammar-page {
+		padding: 0 15px;
+	}
+
+	.grammar-category-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.grammar-comparison-table {
+		font-size: 0.9rem;
+	}
+
+	.grammar-comparison-table th,
+	.grammar-comparison-table td {
+		padding: 8px;
+	}
+
+}
+
+
+/* ---------- Grammar: Two-Column Layout ---------- */
+
+.grammar-page {
+	max-width: 1400px;
+	margin: 30px auto;
+	padding: 0 20px;
+}
+
+.grammar-main {
+	min-width: 0;
+}
+
+.grammar-page-header {
+	margin-bottom: 25px;
+}
+
+.grammar-page-header h1 {
+	margin-bottom: 8px;
+}
+
+.grammar-layout {
+	display: grid;
+	grid-template-columns: 300px minmax(0, 1fr);
+	gap: 25px;
+	align-items: start;
+}
+
+/* ---------- Grammar: Sidebar ---------- */
+
+.grammar-sidebar {
+	background-color: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 20px;
+}
+
+.grammar-sidebar-header h2 {
+	margin-top: 0;
+	margin-bottom: 15px;
+}
+
+.grammar-search-section {
+	margin-bottom: 15px;
+}
+
+.grammar-search {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	font-size: 14px;
+}
+
+/* ---------- Grammar: Category Navigation ---------- */
+
+.grammar-category {
+	border-bottom: 1px solid #eee;
+}
+
+.grammar-category-toggle {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	padding: 13px 5px;
+	border: none;
+	background: none;
+	text-align: left;
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.grammar-category-toggle:hover {
+	background-color: #f5f5f5;
+}
+
+.grammar-toggle-icon {
+	transition: transform 0.2s;
+}
+
+.grammar-category-toggle[aria-expanded="true"] .grammar-toggle-icon {
+	transform: rotate(90deg);
+}
+
+.grammar-category-content {
+	display: none;
+	padding: 0 0 10px 10px;
+}
+
+.grammar-category-content.is-open {
+	display: block;
+}
+
+/* ---------- Grammar: Subcategory Navigation ---------- */
+
+.grammar-subcategory {
+	margin-bottom: 5px;
+}
+
+.grammar-subcategory-toggle {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	padding: 9px 8px;
+	border: none;
+	background: none;
+	text-align: left;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.grammar-subcategory-toggle-icon {
+	font-size: 12px;
+	color: #777;
+	transition: transform 0.2s;
+}
+
+.grammar-subcategory-toggle[aria-expanded="true"] .grammar-subcategory-toggle-icon {
+	transform: rotate(90deg);
+}
+
+.grammar-subcategory-toggle:hover {
+	background-color: #f5f5f5;
+}
+
+.grammar-subcategory-content {
+	display: none;
+	padding: 3px 0 5px 12px;
+}
+
+.grammar-subcategory-content.is-open {
+	display: block;
+}
+
+/* ---------- Grammar: Lesson Navigation ---------- */
+
+.grammar-lesson-item {
+	display: block;
+	padding: 8px 10px;
+	margin: 2px 0;
+	border-radius: 5px;
+	color: #333;
+	text-decoration: none;
+	font-size: 13px;
+}
+
+.grammar-lesson-item:hover {
+	background-color: #f0f0f0;
+}
+
+.grammar-lesson-item.active {
+	background-color: #e8f0fe;
+	color: #1a56a5;
+	font-weight: bold;
+}
+
+/* ---------- Grammar: Lesson Content Panel ---------- */
+
+.grammar-content-panel {
+	min-width: 0;
+	background-color: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 25px;
+}
+
+.grammar-lesson-container {
+	min-width: 0;
+}
+
+.grammar-empty-message {
+	padding: 40px 20px;
+	text-align: center;
+	color: #666;
+}
+
+.grammar-empty-message h2 {
+	margin-bottom: 10px;
+}
+
+/* ---------- Grammar: Lesson Details ---------- */
+
+.grammar-lesson-header {
+	margin-bottom: 25px;
+}
+
+.grammar-breadcrumb {
+	margin-bottom: 12px;
+	color: #777;
+	font-size: 13px;
+}
+
+.grammar-lesson-header h1 {
+	margin: 0;
+	font-size: 26px;
+}
+
+.grammar-lesson-section {
+	margin-bottom: 30px;
+}
+
+.grammar-lesson-section h2 {
+	margin-bottom: 12px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #ddd;
+	font-size: 19px;
+}
+
+.grammar-quick-explanation {
+	padding: 18px;
+	background-color: #f5f7fa;
+	border-radius: 6px;
+}
+
+.grammar-quick-explanation h2 {
+	margin-top: 0;
+}
+
+.grammar-lesson-content {
+	line-height: 1.8;
+	white-space: pre-line;
+}
+
+/* ---------- Grammar: Comparison ---------- */
+
+.grammar-comparison-table {
+	overflow-x: auto;
+}
+
+.grammar-comparison-table table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.grammar-comparison-table th,
+.grammar-comparison-table td {
+	padding: 12px;
+	border: 1px solid #ddd;
+	text-align: left;
+	vertical-align: top;
+}
+
+.grammar-comparison-table th {
+	background-color: #f5f5f5;
+}
+
+/* ---------- Grammar: Examples ---------- */
+
+.grammar-example-card {
+	padding: 15px;
+	margin-bottom: 12px;
+	background-color: #f8f8f8;
+	border-radius: 6px;
+}
+
+.grammar-example-sentence {
+	margin-top: 0;
+	font-weight: bold;
+}
+
+.grammar-example-japanese {
+	color: #666;
+}
+
+/* ---------- Grammar: Common Mistakes ---------- */
+
+.grammar-mistake-card {
+	padding: 15px;
+	margin-bottom: 12px;
+	border: 1px solid #eee;
+	border-radius: 6px;
+}
+
+.grammar-incorrect {
+	color: #b42318;
+}
+
+.grammar-correct {
+	color: #18794e;
+}
+
+/* ---------- Grammar: Related Lessons ---------- */
+
+.grammar-related-lessons ul {
+	padding-left: 20px;
+}
+
+.grammar-related-lessons li {
+	margin-bottom: 8px;
+}
+
+.grammar-related-lesson-link {
+	color: #1a56a5;
+	text-decoration: none;
+}
+
+.grammar-related-lesson-link:hover {
+	text-decoration: underline;
+}
+
+/* ---------- Grammar: Responsive Layout ---------- */
+
+@media (max-width: 800px) {
+
+	.grammar-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.grammar-sidebar {
+		width: auto;
+	}
+
+	.grammar-content-panel {
+		padding: 18px;
+	}
+
+	.grammar-lesson-header h1 {
+		font-size: 22px;
+	}
+
 }

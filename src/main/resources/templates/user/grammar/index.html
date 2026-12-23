@@ -1,22 +1,114 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Grammar</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>英文法 | ASCENT（アセント）</title>
 	<link rel="stylesheet" th:href="@{/css/style.css}">
-	<script th:src="@{/js/navigation.js}" defer></script>
+	<script th:src="@{/js/grammar.js}" defer></script>
 </head>
+
 <body>
-	
+
 	<div th:replace="~{fragments/header :: userHeader}"></div>
 
-    <header>
-        <h1>Grammar</h1>
-        <p>Understand English grammar through clear explanations and practical examples.</p>
-    </header>
+	<main class="grammar-page grammar-jp-page">
 
-    <main>
-    </main>
+		<div class="grammar-main">
+
+			<header class="grammar-page-header">
+				<h1>英文法</h1>
+				<p>TOEICで必要な英文法を、ポイントごとに学習できます。</p>
+			</header>
+
+			<div class="grammar-layout">
+
+				<!-- ---------- Left: Grammar Navigation ---------- -->
+				<aside class="grammar-sidebar">
+
+					<div class="grammar-sidebar-header">
+						<h2>文法一覧</h2>
+					</div>
+
+					<div class="grammar-search-section">
+						<input type="search" id="grammarSearch" class="grammar-search" placeholder="レッスンを検索..."
+							autocomplete="off">
+					</div>
+
+					<nav class="grammar-navigation">
+
+						<div class="grammar-category" th:each="category, categoryStat : ${categories}">
+
+							<button type="button" class="grammar-category-toggle"
+								th:attr="aria-expanded=${categoryStat.first}"
+								th:attrappend="data-category-id=${category.id}">
+
+								<span th:switch="${category.name}" class="grammar-category-name">
+
+									<span th:case="'Parts of Speech & Word Forms'">品詞・語形</span>
+									<span th:case="'Verbs'">動詞</span>
+									<span th:case="'Prepositions & Conjunctions'">前置詞・接続詞</span>
+									<span th:case="'Clauses & Sentence Structures'">節・文構造</span>
+									<span th:case="'Nouns & Pronouns'">名詞・代名詞</span>
+									<span th:case="*" th:text="${category.name}"></span>
+
+								</span>
+
+								<span class="grammar-toggle-icon" aria-hidden="true">›</span>
+							</button>
+
+							<div class="grammar-category-content"
+								th:classappend="${categoryStat.first} ? ' is-open' : ''">
+
+								<div class="grammar-subcategory"
+									th:each="subcategory : ${subcategoriesByCategory[category.id]}">
+
+									<button type="button" class="grammar-subcategory-toggle" aria-expanded="false">
+										<span class="grammar-subcategory-name" th:text="${subcategory.name}"></span>
+										<span class="grammar-subcategory-toggle-icon" aria-hidden="true">›</span>
+									</button>
+
+									<div class="grammar-subcategory-content">
+
+										<a th:each="lesson : ${lessonsBySubcategory[subcategory.id]}"
+											th:href="@{/grammar/lessons/{id}/details(id=${lesson.id})}"
+											class="grammar-lesson-item" th:attr="data-lesson-id=${lesson.id}"
+											th:text="${lesson.title}">
+										</a>
+
+									</div>
+
+								</div>
+
+							</div>
+
+						</div>
+
+					</nav>
+
+				</aside>
+
+				<!-- ---------- Right: Grammar Lesson Content ---------- -->
+				<section class="grammar-content-panel">
+
+					<div id="grammar-lesson-container" class="grammar-lesson-container">
+
+						<div class="grammar-empty-message">
+							<h2>レッスンを選択してください</h2>
+							<p>左側の一覧から学習したい文法項目を選んでください。</p>
+						</div>
+
+					</div>
+
+				</section>
+
+			</div>
+
+		</div>
+
+	</main>
 
 </body>
+
 </html>

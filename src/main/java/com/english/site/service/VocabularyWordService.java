@@ -116,12 +116,16 @@ public class VocabularyWordService {
 				.findByIsPublishedTrueOrderByHeadwordAsc(pageable);
 	}
 
-	// Retrieves published vocabulary words using optional situation and frequency filters.
+	// Retrieves published vocabulary words using optional keyword, situation and frequency filters.
 	public Page<VocabularyWordEntity> getFilteredVocabulary(
-			Long situationId, ToeicFrequency frequency, Pageable pageable) {
+			String keyword, Long situationId, ToeicFrequency frequency, Pageable pageable) {
+
+		if (keyword != null && keyword.isBlank()) {
+			keyword = null;
+		}
 
 		Page<Long> wordIdsPage = vocabularyWordRepository.findPublishedVocabularyIds(
-				situationId, frequency, pageable);
+				keyword, situationId, frequency, pageable);
 
 		List<Long> wordIds = wordIdsPage.getContent();
 

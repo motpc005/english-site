@@ -3,7 +3,7 @@
 
 <head>
 	<meta charset="UTF-8">
-	<title>Vocabulary</title>
+	<title>TOEIC英単語</title>
 	<link rel="stylesheet" th:href="@{/css/style.css}">
 	<script th:src="@{/js/navigation.js}" defer></script>
 </head>
@@ -13,35 +13,30 @@
 	<div th:replace="~{fragments/header :: userHeader}"></div>
 
 	<header>
-		<h1>Vocabulary</h1>
-		<p>Explore English vocabulary through explanations and practical examples.</p>
+		<h1>TOEIC英単語</h1>
+		<p>意味や使い方を理解し、実際のビジネス場面で使われる英単語を学びましょう。</p>
 	</header>
-
 
 	<main class="vocabulary-page">
 
 		<!-- Left Panel: Vocabulary Navigation -->
-
 		<aside class="vocabulary-sidebar">
 
-			<h2>Browse Vocabulary</h2>
+			<h2>単語を探す</h2>
 
-			<h3>By Situation</h3>
+			<h3>シーン別に探す</h3>
 
 			<nav class="vocabulary-topic-nav" id="vocabulary-category-nav">
-
 				<a th:each="situation : ${situations}" th:text="${situation.name}"
-					th:href="@{/vocabulary(situationId=${situation.id})}">
+					th:href="@{/vocabulary(situationId=${situation.id})}"
+					th:classappend="${selectedSituationId != null and selectedSituationId == situation.id} ? ' active' : ''">
 				</a>
-
 			</nav>
 
-			<h3>Word Building</h3>
+			<h3>語彙を広げる</h3>
 
 			<nav class="vocabulary-topic-nav">
-
-				<a href="#">Word Families</a>
-
+				<a href="#">語族（Word Families）</a>
 			</nav>
 
 		</aside>
@@ -49,51 +44,53 @@
 		<!-- Center Panel: Vocabulary List -->
 		<section class="vocabulary-list-panel">
 
-		    <h2>Vocabulary</h2>
+			<h2>英単語一覧</h2>
 
-		    <input type="text"
-		           placeholder="Search vocabulary..."
-		           class="vocabulary-search">
+			<input type="text" id="vocabulary-search" placeholder="英単語を検索..." class="vocabulary-search">
 
-		    <!-- TOEIC Frequency Filters -->
-		    <div class="vocabulary-filters">
+			<!-- TOEIC Frequency Filters -->
+			<div class="vocabulary-filters">
 
-		        <a th:href="@{/vocabulary(situationId=${selectedSituationId})}"
-		           th:classappend="${selectedFrequency == null} ? ' active' : ''">
-		            All
-		        </a>
+				<a th:href="@{/vocabulary(situationId=${selectedSituationId})}"
+					th:classappend="${selectedFrequency == null} ? ' active' : ''">
+					すべて
+				</a>
 
-		        <a th:href="@{/vocabulary(situationId=${selectedSituationId}, frequency='VERY_FREQUENT')}"
-		           th:classappend="${selectedFrequency != null and selectedFrequency.name() == 'VERY_FREQUENT'} ? ' active' : ''">
-		            Very Frequent
-		        </a>
+				<a th:href="@{/vocabulary(situationId=${selectedSituationId}, frequency='VERY_FREQUENT')}"
+					th:classappend="${selectedFrequency != null and selectedFrequency.name() == 'VERY_FREQUENT'} ? ' active' : ''">
+					最頻出
+				</a>
 
-		        <a th:href="@{/vocabulary(situationId=${selectedSituationId}, frequency='COMMON')}"
-		           th:classappend="${selectedFrequency != null and selectedFrequency.name() == 'COMMON'} ? ' active' : ''">
-		            Common
-		        </a>
+				<a th:href="@{/vocabulary(situationId=${selectedSituationId}, frequency='COMMON')}"
+					th:classappend="${selectedFrequency != null and selectedFrequency.name() == 'COMMON'} ? ' active' : ''">
+					頻出
+				</a>
 
-		        <a th:href="@{/vocabulary(situationId=${selectedSituationId}, frequency='LESS_COMMON')}"
-		           th:classappend="${selectedFrequency != null and selectedFrequency.name() == 'LESS_COMMON'} ? ' active' : ''">
-		            Less Common
-		        </a>
+				<a th:href="@{/vocabulary(situationId=${selectedSituationId}, frequency='LESS_COMMON')}"
+					th:classappend="${selectedFrequency != null and selectedFrequency.name() == 'LESS_COMMON'} ? ' active' : ''">
+					出題頻度低め
+				</a>
 
-		    </div>
+			</div>
 
-		    <div class="vocabulary-word-list" id="vocabulary-word-list">
+			<p class="vocabulary-frequency-note">
+				※ TOEICでの出題頻度を目安として分類しています。
+			</p>
 
-		        <div th:replace="~{fragments/vocabularyWordList :: vocabularyWordList}"></div>
-
-		    </div>
+			<div class="vocabulary-word-list" id="vocabulary-word-list">
+				<div th:replace="~{fragments/vocabularyWordList :: vocabularyWordList}"></div>
+			</div>
 
 		</section>
 
 		<!-- Right Panel: Word Details -->
-		<div id="vocabulary-detail-container" th:insert="~{fragments/vocabularyDetail :: vocabularyDetail}"></div>
+		<div id="vocabulary-detail-container" th:insert="~{fragments/vocabularyDetail :: vocabularyDetail}">
+		</div>
 
 	</main>
 
 	<script th:src="@{/js/vocabulary.js}" defer></script>
+
 </body>
 
 </html>

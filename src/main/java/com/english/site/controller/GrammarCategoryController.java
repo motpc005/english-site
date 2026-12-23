@@ -1,5 +1,9 @@
 package com.english.site.controller;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +15,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.english.site.entity.GrammarCategoryEntity;
 import com.english.site.entity.GrammarSubcategoryEntity;
 import com.english.site.service.GrammarCategoryService;
+import com.english.site.service.GrammarLessonService;
 import com.english.site.service.GrammarSubcategoryService;
 
 @Controller
@@ -20,20 +25,49 @@ public class GrammarCategoryController {
 
 	private final GrammarCategoryService grammarCategoryService;
 	private final GrammarSubcategoryService grammarSubcategoryService;
+	private final GrammarLessonService grammarLessonService;
 
 	// ---------- Constructor ----------
 
 	public GrammarCategoryController(
 			GrammarCategoryService grammarCategoryService,
-			GrammarSubcategoryService grammarSubcategoryService) {
+			GrammarSubcategoryService grammarSubcategoryService,
+			GrammarLessonService grammarLessonService) {
+
 		this.grammarCategoryService = grammarCategoryService;
 		this.grammarSubcategoryService = grammarSubcategoryService;
+		this.grammarLessonService = grammarLessonService;
 	}
 
 	// ---------- Public User Page ----------
 
 	@GetMapping("/grammar")
-	public String showGrammarPage() {
+	public String showGrammarPage(Model model) {
+
+		List<GrammarCategoryEntity> categories = grammarCategoryService.getAllCategories();
+
+		Map<Long, List<GrammarSubcategoryEntity>> subcategoriesByCategory = new LinkedHashMap<>();
+		Map<Long, List<com.english.site.entity.GrammarLessonEntity>> lessonsBySubcategory = new LinkedHashMap<>();
+
+		for (GrammarCategoryEntity category : categories) {
+
+			List<GrammarSubcategoryEntity> subcategories = grammarSubcategoryService
+					.getSubcategoriesByCategory(category.getId());
+
+			subcategoriesByCategory.put(category.getId(), subcategories);
+
+			for (GrammarSubcategoryEntity subcategory : subcategories) {
+
+				lessonsBySubcategory.put(
+						subcategory.getId(),
+						grammarLessonService.getPublishedLessonsBySubcategory(subcategory.getId()));
+			}
+		}
+
+		model.addAttribute("categories", categories);
+		model.addAttribute("subcategoriesByCategory", subcategoriesByCategory);
+		model.addAttribute("lessonsBySubcategory", lessonsBySubcategory);
+
 		return "user/grammar/index";
 	}
 
@@ -96,15 +130,10 @@ public class GrammarCategoryController {
 	public String deleteGrammarCategory(@PathVariable Long id, RedirectAttributes redirectAttributes) {
 
 		try {
-
 			grammarCategoryService.deleteGrammarCategory(id);
-
 			redirectAttributes.addFlashAttribute("successMessage", "Category deleted successfully.");
-
 		} catch (IllegalStateException e) {
-
 			redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
-
 		}
 
 		return "redirect:/admin/grammar/categories";
@@ -184,15 +213,10 @@ public class GrammarCategoryController {
 		Long categoryId = grammarSubcategoryService.getSubcategoryById(id).getCategory().getId();
 
 		try {
-
 			grammarSubcategoryService.deleteSubcategory(id);
-
 			redirectAttributes.addFlashAttribute("successMessage", "Category deleted successfully.");
-
 		} catch (IllegalStateException e) {
-
 			redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
-
 		}
 
 		return "redirect:/admin/grammar/categories/" + categoryId + "/subcategories";

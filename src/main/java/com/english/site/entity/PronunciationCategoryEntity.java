@@ -13,11 +13,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "linking_category")
+@Table(name = "pronunciation_category")
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class LinkingCategoryEntity {
+public class PronunciationCategoryEntity {
 
 	// ---------- Primary Key ----------
 	@Id
@@ -35,7 +35,7 @@ public class LinkingCategoryEntity {
 	private Integer displayOrder;
 
 	// ---------- Constructor ----------
-	public LinkingCategoryEntity(String name, String description, Integer displayOrder) {
+	public PronunciationCategoryEntity(String name, String description, Integer displayOrder) {
 		this.name = name;
 		this.description = description;
 		this.displayOrder = displayOrder;

@@ -1,20 +1,22 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
 	<meta charset="UTF-8">
-	<title>Edit Linking Category</title>
+	<title>Edit Pronunciation Category</title>
 	<link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
+
 	<header>
-		<h1>Edit Linking Category</h1>
+		<h1>Edit Pronunciation Category</h1>
 	</header>
 
 	<main>
 		<section>
-			<form th:action="@{/admin/linking/categories/{id}/edit(id=${category.id})}" method="post">
+			<form th:action="@{/admin/pronunciation/categories/{id}/edit(id=${category.id})}" method="post">
+
 				<div>
 					<label for="name">Name:</label>
 					<input type="text" id="name" name="name" th:value="${category.name}" required>
@@ -32,12 +34,15 @@
 				</div>
 
 				<button type="submit">Save Changes</button>
+
 			</form>
 
 			<br>
-			<a class="button" th:href="@{/admin/linking}">Cancel</a>
+
+			<a class="button" th:href="@{/admin/pronunciation}">Cancel</a>
 		</section>
 	</main>
+
 </body>
 
 </html>

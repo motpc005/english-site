@@ -29,7 +29,7 @@ public interface GrammarLessonRepository extends JpaRepository<GrammarLessonEnti
 			GrammarSubcategoryEntity subcategory);
 
 	// Retrieves a lesson together with its subcategory.
-	@EntityGraph(attributePaths = "subcategory")
+	@EntityGraph(attributePaths = {"subcategory", "subcategory.category"})
 	Optional<GrammarLessonEntity> findWithSubcategoryById(Long id);
 
 	// ---------- Dependency Checks ----------

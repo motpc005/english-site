@@ -1,5 +1,10 @@
 package com.english.site.controller;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -7,8 +12,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.english.site.entity.GrammarCategoryEntity;
 import com.english.site.entity.GrammarLessonEntity;
+import com.english.site.entity.GrammarLessonRelatedEntity;
 import com.english.site.entity.GrammarSubcategoryEntity;
+import com.english.site.service.GrammarCategoryService;
 import com.english.site.service.GrammarComparisonRowService;
 import com.english.site.service.GrammarExampleService;
 import com.english.site.service.GrammarLessonRelatedService;
@@ -21,6 +29,7 @@ public class GrammarLessonController {
 
 	// ---------- Fields (Dependencies) ----------
 
+	private final GrammarCategoryService grammarCategoryService;
 	private final GrammarLessonService grammarLessonService;
 	private final GrammarSubcategoryService grammarSubcategoryService;
 	private final GrammarComparisonRowService grammarComparisonRowService;
@@ -31,6 +40,7 @@ public class GrammarLessonController {
 	// ---------- Constructor ----------
 
 	public GrammarLessonController(
+			GrammarCategoryService grammarCategoryService,
 			GrammarLessonService grammarLessonService,
 			GrammarSubcategoryService grammarSubcategoryService,
 			GrammarComparisonRowService grammarComparisonRowService,
@@ -38,12 +48,108 @@ public class GrammarLessonController {
 			GrammarMistakeService grammarMistakeService,
 			GrammarLessonRelatedService grammarLessonRelatedService) {
 
+		this.grammarCategoryService = grammarCategoryService;
 		this.grammarLessonService = grammarLessonService;
 		this.grammarSubcategoryService = grammarSubcategoryService;
 		this.grammarComparisonRowService = grammarComparisonRowService;
 		this.grammarExampleService = grammarExampleService;
 		this.grammarMistakeService = grammarMistakeService;
 		this.grammarLessonRelatedService = grammarLessonRelatedService;
+	}
+
+	// ---------- Public Lesson Page ----------
+
+	@GetMapping("/grammar/lessons/{id}")
+	public String showGrammarLesson(@PathVariable Long id, Model model) {
+
+		GrammarLessonEntity lesson = grammarLessonService.getLessonById(id);
+
+		// Only published lessons are available to public visitors.
+		if (!Boolean.TRUE.equals(lesson.getIsPublished())) {
+			return "redirect:/grammar";
+		}
+
+		// Lesson content.
+		model.addAttribute("lesson", lesson);
+		model.addAttribute("comparisonRows",
+				grammarComparisonRowService.getComparisonRowsByLesson(id));
+		model.addAttribute("examples",
+				grammarExampleService.getExamplesByLesson(id));
+		model.addAttribute("mistakes",
+				grammarMistakeService.getMistakesByLesson(id));
+
+		// Only display published related lessons.
+		List<GrammarLessonRelatedEntity> relatedLessons = new ArrayList<>();
+
+		for (GrammarLessonRelatedEntity related : grammarLessonRelatedService.getRelatedLessons(id)) {
+
+			if (Boolean.TRUE.equals(related.getRelatedLesson().getIsPublished())) {
+				relatedLessons.add(related);
+			}
+		}
+
+		model.addAttribute("relatedLessons", relatedLessons);
+
+		// Sidebar categories and lessons.
+		List<GrammarCategoryEntity> categories = grammarCategoryService.getAllCategories();
+
+		Map<Long, List<GrammarSubcategoryEntity>> subcategoriesByCategory = new LinkedHashMap<>();
+		Map<Long, List<GrammarLessonEntity>> lessonsBySubcategory = new LinkedHashMap<>();
+
+		for (GrammarCategoryEntity category : categories) {
+
+			List<GrammarSubcategoryEntity> subcategories = grammarSubcategoryService
+					.getSubcategoriesByCategory(category.getId());
+
+			subcategoriesByCategory.put(category.getId(), subcategories);
+
+			for (GrammarSubcategoryEntity subcategory : subcategories) {
+
+				lessonsBySubcategory.put(
+						subcategory.getId(),
+						grammarLessonService.getPublishedLessonsBySubcategory(subcategory.getId()));
+			}
+		}
+
+		model.addAttribute("categories", categories);
+		model.addAttribute("subcategoriesByCategory", subcategoriesByCategory);
+		model.addAttribute("lessonsBySubcategory", lessonsBySubcategory);
+
+		return "user/grammar/lesson";
+	}
+
+	// ---------- Load Lesson Details (AJAX) ----------
+
+	@GetMapping("/grammar/lessons/{id}/details")
+	public String showGrammarLessonDetails(@PathVariable Long id, Model model) {
+
+		GrammarLessonEntity lesson = grammarLessonService.getLessonById(id);
+
+		if (!Boolean.TRUE.equals(lesson.getIsPublished())) {
+			throw new org.springframework.web.server.ResponseStatusException(
+					org.springframework.http.HttpStatus.NOT_FOUND);
+		}
+
+		model.addAttribute("lesson", lesson);
+		model.addAttribute("comparisonRows",
+				grammarComparisonRowService.getComparisonRowsByLesson(id));
+		model.addAttribute("examples",
+				grammarExampleService.getExamplesByLesson(id));
+		model.addAttribute("mistakes",
+				grammarMistakeService.getMistakesByLesson(id));
+
+		List<GrammarLessonRelatedEntity> relatedLessons = new ArrayList<>();
+
+		for (GrammarLessonRelatedEntity related : grammarLessonRelatedService.getRelatedLessons(id)) {
+
+			if (Boolean.TRUE.equals(related.getRelatedLesson().getIsPublished())) {
+				relatedLessons.add(related);
+			}
+		}
+
+		model.addAttribute("relatedLessons", relatedLessons);
+
+		return "fragments/grammarLessonDetail :: grammarLessonDetail";
 	}
 
 	// ---------- Lesson Management ----------

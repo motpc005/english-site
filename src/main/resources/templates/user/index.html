@@ -1,60 +1,76 @@
 <!DOCTYPE html>
+
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
 	<meta charset="UTF-8">
-	<title>English Learning</title>
+
+	<title>ホーム | ASCENT（アセント）</title>
 
 	<!-- Stylesheets -->
+
 	<link rel="stylesheet" th:href="@{/css/style.css}">
 
 	<!-- Scripts -->
+
 	<script th:src="@{/js/navigation.js}" defer></script>
+
 </head>
 
 <body>
 
 	<!-- Navigation Header -->
+
 	<div th:replace="~{fragments/header :: userHeader}"></div>
 
 	<!-- Page Header -->
+
 	<header>
-		<h1>English Learning</h1>
-		<p>English learning resources designed to develop practical language skills.</p>
+
+		<h1>ASCENT（アセント）</h1>
+		<p>実践的な英語力を身につけるための学習コンテンツを提供します。</p>
+
 	</header>
 
 	<!-- Main Content -->
+
 	<main class="home-page">
 
 		<!-- Page Introduction -->
-		<h2>Explore English Resources</h2>
+
+		<h2>学習コンテンツ</h2>
 
 		<!-- TOEIC -->
+
 		<section>
-			<h3>TOEIC</h3>
-			<p>Prepare for the TOEIC Listening & Reading Test.</p>
-			<a href="/toeic">Explore TOEIC</a>
+			<h3>TOEIC対策</h3>
+			<p>TOEIC Listening & Reading Testの対策に取り組みましょう。</p>
+			<a href="/toeic">TOEIC対策を見る</a>
 		</section>
 
 		<!-- Vocabulary -->
+
 		<section>
-			<h3>Vocabulary</h3>
-			<p>Develop your vocabulary through structured explanations and practical examples.</p>
-			<a href="/vocabulary">Explore Vocabulary</a>
+			<h3>TOEIC英単語</h3>
+			<p>解説や実践的な例文を通して、語彙力を身につけましょう。</p>
+			<a href="/vocabulary">英単語を学ぶ</a>
 		</section>
 
 		<!-- Grammar -->
+
 		<section>
-			<h3>Grammar</h3>
-			<p>Understand English grammar through clear explanations and examples.</p>
-			<a href="/grammar">Explore Grammar</a>
+			<h3>英文法</h3>
+			<p>わかりやすい解説と例文を通して、英語の文法を理解しましょう。</p>
+			<a href="/grammar">英文法を学ぶ</a>
 		</section>
 
 		<!-- Pronunciation -->
+
 		<section>
-			<h3>Pronunciation</h3>
-			<p>Improve your listening skills by practicing natural English pronunciation and linking.</p>
-			<a href="/linking">Explore Pronunciation</a>
+			<h3>発音</h3>
+			<p>英語の自然な発音や音のつながりを練習し、リスニング力を高めましょう。</p>
+			<a href="/pronunciation">発音を学ぶ</a>
 		</section>
 
 	</main>

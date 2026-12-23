@@ -64,8 +64,8 @@ public class VocabularyController {
 
 	@GetMapping("/vocabulary")
 	public String showVocabularyPage(
-
 			Model model,
+			@RequestParam(required = false) String keyword,
 			@RequestParam(required = false) Long situationId,
 			@RequestParam(required = false) ToeicFrequency frequency,
 			@RequestParam(defaultValue = "0") int page) {
@@ -77,13 +77,14 @@ public class VocabularyController {
 
 		model.addAttribute("words",
 				vocabularyWordService.getFilteredVocabulary(
-						situationId, frequency, pageable));
+						keyword, situationId, frequency, pageable));
 
 		model.addAttribute("firstSense",
 				vocabularySenseService.getFirstSenses());
 
 		model.addAttribute("selectedSituationId", situationId);
 		model.addAttribute("selectedFrequency", frequency);
+		model.addAttribute("keyword", keyword);
 
 		return "user/vocabulary/index";
 	}
@@ -92,6 +93,7 @@ public class VocabularyController {
 	@GetMapping("/vocabulary/words")
 	public String showVocabularyWords(
 			Model model,
+			@RequestParam(required = false) String keyword,
 			@RequestParam(required = false) Long situationId,
 			@RequestParam(required = false) ToeicFrequency frequency,
 			@RequestParam(defaultValue = "0") int page) {
@@ -100,7 +102,7 @@ public class VocabularyController {
 
 		model.addAttribute("words",
 				vocabularyWordService.getFilteredVocabulary(
-						situationId, frequency, pageable));
+						keyword, situationId, frequency, pageable));
 
 		return "fragments/vocabularyWordList :: vocabularyWordList";
 	}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title th:text="${lesson.title} + ' | ASCENT（アセント）'">Grammar Lesson | ASCENT（アセント）</title>
+
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<script th:src="@{/js/navigation.js}" defer></script>
+</head>
+
+<body>
+
+	<div th:replace="~{fragments/header :: userHeader}"></div>
+
+	<main class="grammar-page">
+
+		<article class="grammar-main">
+
+			<!-- ---------- Lesson Header ---------- -->
+
+			<header class="grammar-lesson-header">
+
+				<div class="grammar-breadcrumb">
+					<a th:href="@{/grammar}">英文法</a>
+					<span> / </span>
+
+					<span th:switch="${lesson.subcategory.category.name}">
+						<span th:case="'Parts of Speech &amp; Word Forms'">品詞・語形</span>
+						<span th:case="'Verbs'">動詞</span>
+						<span th:case="'Prepositions &amp; Conjunctions'">前置詞・接続詞</span>
+						<span th:case="'Clauses &amp; Sentence Structures'">節・文構造</span>
+						<span th:case="'Nouns &amp; Pronouns'">名詞・代名詞</span>
+						<span th:case="*" th:text="${lesson.subcategory.category.name}"></span>
+					</span>
+
+					<span> / </span>
+					<span th:text="${lesson.subcategory.name}"></span>
+				</div>
+
+				<h1 th:text="${lesson.title}"></h1>
+
+			</header>
+
+			<!-- ---------- Quick Explanation ---------- -->
+
+			<section class="grammar-lesson-section">
+
+				<h2>要点</h2>
+
+				<div class="grammar-quick-explanation" th:text="${lesson.quickExplanation}">
+				</div>
+
+			</section>
+
+			<!-- ---------- Detailed Explanation ---------- -->
+
+			<section class="grammar-lesson-section" th:if="${lesson.detailedExplanation != null
+                         and !lesson.detailedExplanation.isEmpty()}">
+
+				<h2>詳しい解説</h2>
+
+				<div class="grammar-lesson-content" th:text="${lesson.detailedExplanation}">
+				</div>
+
+			</section>
+
+			<!-- ---------- Comparison ---------- -->
+
+			<section class="grammar-lesson-section" th:if="${!#lists.isEmpty(comparisonRows)}">
+
+				<h2>比較</h2>
+
+				<table class="grammar-comparison-table">
+
+					<thead>
+						<tr>
+							<th></th>
+							<th th:text="${comparisonRows[0].leftLabel}"></th>
+							<th th:text="${comparisonRows[0].rightLabel}"></th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr th:each="comparison : ${comparisonRows}">
+							<th th:text="${comparison.displayOrder}"></th>
+							<td th:text="${comparison.leftContent}"></td>
+							<td th:text="${comparison.rightContent}"></td>
+						</tr>
+					</tbody>
+
+				</table>
+
+			</section>
+
+			<!-- ---------- Examples ---------- -->
+
+			<section class="grammar-lesson-section" th:if="${!#lists.isEmpty(examples)}">
+
+				<h2>例文</h2>
+
+				<div th:each="example : ${examples}" class="grammar-example-card">
+
+					<p class="grammar-example-sentence" th:text="${example.sentence}">
+					</p>
+
+					<p class="grammar-example-japanese" th:if="${example.sentenceJa != null
+                           and !example.sentenceJa.isEmpty()}" th:text="${example.sentenceJa}">
+					</p>
+
+					<p th:if="${example.explanation != null
+                        and !example.explanation.isEmpty()}" th:text="${example.explanation}">
+					</p>
+
+				</div>
+
+			</section>
+
+			<!-- ---------- Usage Notes ---------- -->
+
+			<section class="grammar-lesson-section" th:if="${lesson.usageNotes != null
+                         and !lesson.usageNotes.isEmpty()}">
+
+				<h2>使い方のポイント</h2>
+
+				<div class="grammar-lesson-content" th:text="${lesson.usageNotes}">
+				</div>
+
+			</section>
+
+			<!-- ---------- Common Mistakes ---------- -->
+
+			<section class="grammar-lesson-section" th:if="${!#lists.isEmpty(mistakes)}">
+
+				<h2>よくある間違い</h2>
+
+				<div th:each="mistake : ${mistakes}" class="grammar-mistake-card">
+
+					<p class="grammar-incorrect">
+						<strong>誤り：</strong>
+						<span th:text="${mistake.incorrectText}"></span>
+					</p>
+
+					<p class="grammar-correct">
+						<strong>正しい表現：</strong>
+						<span th:text="${mistake.correctText}"></span>
+					</p>
+
+					<p th:if="${mistake.explanation != null
+                        and !mistake.explanation.isEmpty()}" th:text="${mistake.explanation}">
+					</p>
+
+				</div>
+
+			</section>
+
+			<!-- ---------- TOEIC Application ---------- -->
+
+			<section class="grammar-lesson-section" th:if="${lesson.toeicApplication != null
+                         and !lesson.toeicApplication.isEmpty()}">
+
+				<h2>TOEICでのポイント</h2>
+
+				<div class="grammar-lesson-content" th:text="${lesson.toeicApplication}">
+				</div>
+
+			</section>
+
+			<!-- ---------- Related Lessons ---------- -->
+
+			<section class="grammar-lesson-section" th:if="${!#lists.isEmpty(relatedLessons)}">
+
+				<h2>関連レッスン</h2>
+
+				<ul class="grammar-related-lessons">
+
+					<li th:each="related : ${relatedLessons}">
+
+						<a th:href="@{/grammar/lessons/{id}(id=${related.relatedLesson.id})}"
+							th:text="${related.relatedLesson.title}">
+						</a>
+
+					</li>
+
+				</ul>
+
+			</section>
+
+			<!-- ---------- Back to Grammar ---------- -->
+
+			<p>
+				<a th:href="@{/grammar}">英文法一覧に戻る</a>
+			</p>
+
+		</article>
+
+	</main>
+
+</body>
+
+</html>

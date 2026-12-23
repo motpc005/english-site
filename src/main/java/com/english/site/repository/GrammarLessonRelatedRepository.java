@@ -2,6 +2,7 @@ package com.english.site.repository;
 
 import java.util.List;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.english.site.entity.GrammarLessonEntity;
@@ -12,6 +13,7 @@ public interface GrammarLessonRelatedRepository extends JpaRepository<GrammarLes
 	// ---------- Read ----------
 
 	// Retrieves all related lessons for a lesson in display order.
+	@EntityGraph(attributePaths = "relatedLesson")
 	List<GrammarLessonRelatedEntity> findByLessonOrderByDisplayOrderAscIdAsc(
 			GrammarLessonEntity lesson);
 

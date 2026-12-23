@@ -78,6 +78,7 @@ public class GrammarLessonService {
 	// ---------- Read ----------
 
 	// Retrieves all lessons belonging to a subcategory.
+	@Transactional(readOnly = true)
 	public List<GrammarLessonEntity> getLessonsBySubcategory(Long subcategoryId) {
 		GrammarSubcategoryEntity subcategory = getSubcategoryById(subcategoryId);
 
@@ -85,6 +86,7 @@ public class GrammarLessonService {
 	}
 
 	// Retrieves published lessons belonging to a subcategory.
+	@Transactional(readOnly = true)
 	public List<GrammarLessonEntity> getPublishedLessonsBySubcategory(Long subcategoryId) {
 		GrammarSubcategoryEntity subcategory = getSubcategoryById(subcategoryId);
 
@@ -93,12 +95,14 @@ public class GrammarLessonService {
 	}
 
 	// Retrieves one lesson by ID.
+	@Transactional(readOnly = true)
 	public GrammarLessonEntity getLessonById(Long id) {
 		return grammarLessonRepository.findWithSubcategoryById(id)
 				.orElseThrow(() -> new IllegalArgumentException("Lesson not found."));
 	}
 
 	// Gets all grammar lessons.
+	@Transactional(readOnly = true)
 	public List<GrammarLessonEntity> getAllLessons() {
 		return grammarLessonRepository.findAllByOrderByDisplayOrderAscIdAsc();
 	}

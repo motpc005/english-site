@@ -1,28 +1,36 @@
 <!DOCTYPE html>
+
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <title>User Header</title>
+
+	<meta charset="UTF-8">
+
+	<title>User Header</title>
+
 </head>
 
 <body>
-    <header th:fragment="userHeader">
 
-        <!-- Site Branding -->
-        <h1>English Learning</h1>
+	<header th:fragment="userHeader">
 
-        <!-- Public Navigation -->
-        <nav class="public-nav">
-            <a th:href="@{/}">Home</a>
-            <a th:href="@{/toeic}">TOEIC</a>
-            <a th:href="@{/vocabulary}">Vocabulary</a>
-            <a th:href="@{/grammar}">Grammar</a>
-            <a th:href="@{/linking}">Pronunciation</a>
-            <a th:href="@{/admin/vocabulary}">Admin Panel</a>
-        </nav>
+		<!-- Site Branding -->
 
-    </header>
+		<h1>ASCENT（アセント）</h1>
+
+		<!-- Public Navigation -->
+
+		<nav class="public-nav">
+			<a th:href="@{/}">トップ</a>
+			<a th:href="@{/toeic}">TOEIC対策</a>
+			<a th:href="@{/vocabulary}">TOEIC英単語</a>
+			<a th:href="@{/grammar}">英文法</a>
+			<a th:href="@{/pronunciation}">発音</a>
+			<a th:href="@{/admin/vocabulary}">Admin Panel</a>
+		</nav>
+
+	</header>
+
 </body>
 
 </html>
