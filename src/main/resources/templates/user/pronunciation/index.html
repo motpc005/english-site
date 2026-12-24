@@ -1,26 +1,552 @@
+```html
+<!-- TEMPORARY STATIC PREVIEW - REPLACE WITH THE REAL DATABASE-DRIVEN PAGE -->
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
 	<meta charset="UTF-8">
-	<title>Pronunciation</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pronunciation | ASCENT</title>
 	<link rel="stylesheet" th:href="@{/css/style.css}">
 	<script th:src="@{/js/navigation.js}" defer></script>
+
+	<style>
+		/* ---------- Page Layout ---------- */
+
+		.pronunciation-page {
+			max-width: 1400px;
+			margin: 40px auto;
+			padding: 0 24px;
+		}
+
+		.pronunciation-intro {
+			margin-bottom: 35px;
+		}
+
+		.pronunciation-intro h1 {
+			margin-bottom: 12px;
+		}
+
+		.pronunciation-intro p {
+			line-height: 1.8;
+		}
+
+		.pronunciation-container {
+			display: grid;
+			grid-template-columns: 280px minmax(0, 1fr);
+			gap: 35px;
+			align-items: start;
+		}
+
+		/* ---------- Sidebar ---------- */
+
+		.pronunciation-sidebar {
+			border: 1px solid #ddd;
+			border-radius: 8px;
+			padding: 20px;
+			background: #fff;
+		}
+
+		.pronunciation-sidebar h2 {
+			margin-top: 0;
+			margin-bottom: 18px;
+			font-size: 1.25rem;
+		}
+
+		.pronunciation-sidebar input {
+			width: 100%;
+			box-sizing: border-box;
+			padding: 10px;
+			margin-bottom: 20px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+		}
+
+		.pronunciation-navigation details {
+			border-bottom: 1px solid #eee;
+			padding: 12px 0;
+		}
+
+		.pronunciation-navigation summary {
+			cursor: pointer;
+			font-weight: bold;
+			line-height: 1.6;
+		}
+
+		.pronunciation-lesson-link {
+			display: block;
+			padding: 9px 12px;
+			margin-top: 5px;
+			border-radius: 5px;
+			color: inherit;
+			text-decoration: none;
+			font-size: 0.95rem;
+		}
+
+		.pronunciation-lesson-link:hover {
+			background: #f2f4f7;
+		}
+
+		.pronunciation-lesson-link.active {
+			background: #e8edf5;
+			font-weight: bold;
+		}
+
+		/* ---------- Main Content ---------- */
+
+		.pronunciation-content {
+			min-width: 0;
+			border: 1px solid #ddd;
+			border-radius: 8px;
+			padding: 35px;
+			background: #fff;
+		}
+
+		.pronunciation-breadcrumb {
+			margin-bottom: 25px;
+			color: #777;
+			font-size: 0.9rem;
+		}
+
+		.lesson-header {
+			border-bottom: 1px solid #ddd;
+			padding-bottom: 20px;
+			margin-bottom: 30px;
+		}
+
+		.lesson-header h1 {
+			margin-bottom: 5px;
+		}
+
+		.lesson-header p {
+			color: #777;
+			margin: 0;
+		}
+
+		.pronunciation-content section {
+			margin-bottom: 35px;
+		}
+
+		.pronunciation-content section h2 {
+			padding-bottom: 10px;
+			margin-bottom: 18px;
+			border-bottom: 1px solid #ddd;
+			font-size: 1.3rem;
+		}
+
+		.pronunciation-content section h3 {
+			margin-top: 22px;
+			margin-bottom: 10px;
+			font-size: 1.05rem;
+		}
+
+		.pronunciation-content p,
+		.pronunciation-content li {
+			line-height: 1.9;
+		}
+
+		.pronunciation-content ul {
+			padding-left: 25px;
+		}
+
+		/* ---------- Pronunciation Examples ---------- */
+
+		.pronunciation-example {
+			padding: 18px 20px;
+			margin: 15px 0;
+			border: 1px solid #e1e1e1;
+			border-radius: 7px;
+			background: #fafafa;
+		}
+
+		.pronunciation-example h3 {
+			margin-top: 0;
+		}
+
+		.pronunciation-example p {
+			margin: 7px 0;
+		}
+
+		.pronunciation-example .ipa {
+			color: #666;
+			font-family: Arial, sans-serif;
+		}
+
+		.pronunciation-example .katakana {
+			font-size: 1.15rem;
+			font-weight: bold;
+		}
+
+		.pronunciation-example .translation {
+			color: #666;
+		}
+
+		.pronunciation-example button {
+			margin-top: 10px;
+			padding: 8px 15px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			background: #eee;
+			color: #777;
+			cursor: not-allowed;
+		}
+
+		.pronunciation-example .example-text {
+			font-size: 1.05rem;
+		}
+
+		/* ---------- Notation Guide ---------- */
+
+		.pronunciation-notation {
+			padding: 22px;
+			border: 1px solid #ddd;
+			border-radius: 7px;
+			background: #f8f9fb;
+		}
+
+		.pronunciation-notation h2 {
+			margin-top: 0;
+		}
+
+		/* ---------- Responsive Layout ---------- */
+
+		@media (max-width: 850px) {
+			.pronunciation-container {
+				grid-template-columns: 1fr;
+				gap: 20px;
+			}
+
+			.pronunciation-sidebar {
+				width: auto;
+			}
+
+			.pronunciation-content {
+				padding: 22px;
+			}
+		}
+
+		@media (max-width: 500px) {
+			.pronunciation-page {
+				padding: 0 12px;
+				margin-top: 25px;
+			}
+
+			.pronunciation-content {
+				padding: 16px;
+			}
+		}
+	</style>
 </head>
 
 <body>
 
 	<div th:replace="~{fragments/header :: userHeader}"></div>
 
-	<header>
-		<h1>Pronunciation</h1>
-		<p>英語の音のつながりや変化、強弱、リズムを学び、自然な英語を聞き取る力を身につけましょう。</p>
-	</header>
+	<main class="pronunciation-page">
 
-	<main>
+		<!-- ---------- Introduction ---------- -->
+		<header class="pronunciation-intro">
+			<h1>Pronunciation</h1>
+			<p>
+				英語の音のつながりや変化、強弱、リズムを学び、
+				自然な英語を聞き取る力を身につけましょう。
+			</p>
+			<p>
+				アメリカ英語の発音を中心に、実際の音声とカタカナを使って
+				英語の音の特徴を学びます。
+			</p>
+		</header>
 
+		<div class="pronunciation-container">
+
+			<!-- ---------- Sidebar ---------- -->
+			<aside class="pronunciation-sidebar">
+
+				<h2>レッスン一覧</h2>
+
+				<input type="text" id="pronunciationSearch" placeholder="レッスンを検索...">
+
+				<nav class="pronunciation-navigation">
+
+					<details open>
+						<summary>音のつながりと変化</summary>
+						<a href="#lesson-1" class="pronunciation-lesson-link">子音と母音の連結</a>
+						<a href="#lesson-2" class="pronunciation-lesson-link">母音と母音の連結</a>
+						<a href="#lesson-3" class="pronunciation-lesson-link active">T・D のフラップ</a>
+						<a href="#lesson-4" class="pronunciation-lesson-link">音の脱落</a>
+						<a href="#lesson-5" class="pronunciation-lesson-link">音の融合</a>
+					</details>
+
+					<details>
+						<summary>音の弱化</summary>
+						<a href="#lesson-6" class="pronunciation-lesson-link">弱形：前置詞・接続詞</a>
+						<a href="#lesson-7" class="pronunciation-lesson-link">弱形：代名詞・助動詞</a>
+						<a href="#lesson-8" class="pronunciation-lesson-link">短縮形の聞き取り</a>
+						<a href="#lesson-9" class="pronunciation-lesson-link">語中の弱い音節</a>
+					</details>
+
+					<details>
+						<summary>強勢とリズム</summary>
+						<a href="#lesson-10" class="pronunciation-lesson-link">単語の強勢</a>
+						<a href="#lesson-11" class="pronunciation-lesson-link">内容語と機能語</a>
+						<a href="#lesson-12" class="pronunciation-lesson-link">文の強勢</a>
+						<a href="#lesson-13" class="pronunciation-lesson-link">数字の強勢</a>
+						<a href="#lesson-14" class="pronunciation-lesson-link">英語のリズム</a>
+						<a href="#lesson-15" class="pronunciation-lesson-link">意味のまとまりとポーズ</a>
+						<a href="#lesson-16" class="pronunciation-lesson-link">接尾辞とアクセント位置</a>
+						<a href="#lesson-17" class="pronunciation-lesson-link">名詞と動詞で強勢が変わる語</a>
+					</details>
+
+					<details>
+						<summary>個々の音</summary>
+						<a href="#lesson-18" class="pronunciation-lesson-link">語末の子音</a>
+						<a href="#lesson-19" class="pronunciation-lesson-link">子音の連続</a>
+						<a href="#lesson-20" class="pronunciation-lesson-link">語尾の -s と -ed</a>
+						<a href="#lesson-21" class="pronunciation-lesson-link">R と L</a>
+						<a href="#lesson-22" class="pronunciation-lesson-link">TH の発音</a>
+						<a href="#lesson-23" class="pronunciation-lesson-link">V と B の発音</a>
+						<a href="#lesson-24" class="pronunciation-lesson-link">母音＋R</a>
+						<a href="#lesson-25" class="pronunciation-lesson-link">/ɪ/ と /iː/（ship / sheep）</a>
+						<a href="#lesson-26" class="pronunciation-lesson-link">/ʊ/ と /uː/（full / fool）</a>
+						<a href="#lesson-27" class="pronunciation-lesson-link">/ɛ/ と /æ/（bed / bad）</a>
+						<a href="#lesson-28" class="pronunciation-lesson-link">/æ/ と /ʌ/（cat / cut）</a>
+					</details>
+
+					<details>
+						<summary>イントネーション</summary>
+						<a href="#lesson-29" class="pronunciation-lesson-link">上昇調と下降調</a>
+						<a href="#lesson-30" class="pronunciation-lesson-link">付加疑問文</a>
+						<a href="#lesson-31" class="pronunciation-lesson-link">列挙と文中のイントネーション</a>
+						<a href="#lesson-32" class="pronunciation-lesson-link">依頼・提案の口調</a>
+						<a href="#lesson-33" class="pronunciation-lesson-link">口調に表れる意図</a>
+					</details>
+
+				</nav>
+			</aside>
+
+			<!-- ---------- Main Lesson ---------- -->
+			<div class="pronunciation-content">
+
+				<div class="pronunciation-breadcrumb">
+					Pronunciation / 音のつながりと変化 / T・D のフラップ
+				</div>
+
+				<article id="lesson-3">
+
+					<header class="lesson-header">
+						<h1>T・D のフラップ</h1>
+						<p>T/D Flapping</p>
+					</header>
+
+					<section>
+						<h2>このレッスンで学ぶこと</h2>
+						<p>
+							アメリカ英語では、母音に挟まれた T や D の音が、
+							短く軽い音に変化することがあります。
+						</p>
+						<p>
+							この変化をフラップと呼びます。
+							water や better など、日常会話やビジネス英語でも
+							よく使われる単語で確認していきましょう。
+						</p>
+					</section>
+
+					<section>
+						<h2>ルールの要点</h2>
+						<p>
+							アメリカ英語では、母音に挟まれた T や D が、
+							舌先を歯茎付近に軽く当てる短い音になることがあります。
+						</p>
+						<p>
+							日本語の「タ・テ・ト」のようにはっきり発音せず、
+							一瞬だけ舌を当てるような音になります。
+						</p>
+					</section>
+
+					<section>
+						<h2>詳しい解説</h2>
+
+						<h3>どのようなときに起こる？</h3>
+						<p>
+							アメリカ英語では、母音に挟まれた T や D が
+							フラップ音になることがあります。
+						</p>
+						<p>
+							例えば water の T は、はっきりした「ト」ではなく、
+							短く軽い音になります。
+						</p>
+
+						<h3>発音のポイント</h3>
+						<ul>
+							<li>舌先を歯茎付近に軽く当てます。</li>
+							<li>強く息を出したり、長く止めたりしません。</li>
+							<li>前後の母音と自然につなげます。</li>
+						</ul>
+
+						<p>
+							フラップ音は日本語のラ行と似て聞こえることがありますが、
+							完全に同じ音ではありません。
+						</p>
+					</section>
+
+					<section>
+						<h2>まず聞いてみましょう</h2>
+						<p>
+							まずは単語の音を聞き、T の部分がどのように変化するか
+							意識してみましょう。
+						</p>
+
+						<div class="pronunciation-example">
+							<h3>water</h3>
+							<p class="ipa">/ˈwɔːt̬ər/</p>
+							<p class="katakana">ワー*ダー</p>
+							<p>水</p>
+							<button type="button" disabled>音声準備中</button>
+						</div>
+
+						<div class="pronunciation-example">
+							<h3>better</h3>
+							<p class="ipa">/ˈbɛt̬ər/</p>
+							<p class="katakana">ベ*ダー</p>
+							<p>より良い</p>
+							<button type="button" disabled>音声準備中</button>
+						</div>
+
+						<div class="pronunciation-example">
+							<h3>meeting</h3>
+							<p class="ipa">/ˈmiːt̬ɪŋ/</p>
+							<p class="katakana">ミー*ディング</p>
+							<p>会議</p>
+							<button type="button" disabled>音声準備中</button>
+						</div>
+					</section>
+
+					<section>
+						<h2>例文で確認しましょう</h2>
+
+						<div class="pronunciation-example">
+							<p class="example-text">
+								I need some <strong>water</strong>.
+							</p>
+							<p class="translation">水が必要です。</p>
+							<p class="katakana">アイ ニード サム ワー*ダー</p>
+							<button type="button" disabled>音声準備中</button>
+						</div>
+
+						<div class="pronunciation-example">
+							<p class="example-text">
+								The meeting was <strong>better</strong> than expected.
+							</p>
+							<p class="translation">その会議は予想より良かったです。</p>
+							<p class="katakana">
+								ザ ミーティング ワズ ベ*ダー ザン エクスペクティッド
+							</p>
+							<button type="button" disabled>音声準備中</button>
+						</div>
+
+						<div class="pronunciation-example">
+							<p class="example-text">
+								We have a <strong>lot of</strong> work today.
+							</p>
+							<p class="translation">今日は仕事がたくさんあります。</p>
+							<p class="katakana">ウィー ハヴァ ラ*ダヴ ワーク トゥデイ</p>
+							<button type="button" disabled>音声準備中</button>
+						</div>
+					</section>
+
+					<section>
+						<h2>練習してみましょう</h2>
+						<p>
+							次の単語を聞き、T の音がどのように変化するか
+							意識しながら発音してみましょう。
+						</p>
+						<ul>
+							<li>city</li>
+							<li>little</li>
+							<li>party</li>
+							<li>computer</li>
+							<li>important</li>
+						</ul>
+						<p>
+							最初はゆっくり確認し、慣れてきたら自然な速さで
+							発音してみましょう。
+						</p>
+					</section>
+
+					<section>
+						<h2>TOEICでの活用</h2>
+						<p>
+							フラップは、Part 1〜4 のリスニングで単語を聞き取る際に
+							役立つ知識です。
+						</p>
+						<p>
+							特に water、meeting、better などの単語は、
+							文字で見たときの T の音と実際の音声が異なって聞こえることがあります。
+						</p>
+						<p>
+							スペルだけで音を予測せず、実際の発音に慣れておきましょう。
+						</p>
+					</section>
+
+					<section>
+						<h2>関連レッスン</h2>
+						<ul>
+							<li><a href="#lesson-1">子音と母音の連結</a></li>
+							<li><a href="#lesson-4">音の脱落</a></li>
+							<li><a href="#lesson-5">音の融合</a></li>
+							<li><a href="#lesson-11">内容語と機能語</a></li>
+						</ul>
+					</section>
+
+				</article>
+
+				<!-- ---------- Notation Guide ---------- -->
+				<section class="pronunciation-notation">
+					<h2>表記の見方</h2>
+
+					<h3>カタカナ表記</h3>
+					<p>
+						英語の音を日本語話者がイメージしやすいように
+						カタカナで表します。
+					</p>
+					<p>
+						ただし、カタカナは実際の英語の音を完全に再現するものではありません。
+						音声と合わせて確認しましょう。
+					</p>
+
+					<h3>* 強調マーク</h3>
+					<p>
+						アスタリスクで囲まれた部分は、
+						そのレッスンで注目する発音部分を示します。
+					</p>
+
+					<h3>‿ 連結マーク</h3>
+					<p>
+						undertie（‿）は、前の単語の子音と次の単語の母音が
+						つながる部分を示します。
+					</p>
+					<p>例：pic*k‿i*t up</p>
+				</section>
+
+			</div>
+		</div>
 	</main>
+
+	<!-- ---------- Lesson Search ---------- -->
+	<script>
+		document.getElementById("pronunciationSearch").addEventListener("input", function () {
+			const searchText = this.value.toLowerCase();
+			const lessonLinks = document.querySelectorAll(".pronunciation-lesson-link");
+
+			lessonLinks.forEach(function (link) {
+				const matches = link.textContent.toLowerCase().includes(searchText);
+				link.style.display = matches ? "block" : "none";
+			});
+		});
+	</script>
 
 </body>
 
 </html>
+```

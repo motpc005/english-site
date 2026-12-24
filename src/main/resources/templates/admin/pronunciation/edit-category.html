@@ -8,41 +8,36 @@
 </head>
 
 <body>
-
+	<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
 	<header>
 		<h1>Edit Pronunciation Category</h1>
 	</header>
-
 	<main>
 		<section>
 			<form th:action="@{/admin/pronunciation/categories/{id}/edit(id=${category.id})}" method="post">
-
 				<div>
-					<label for="name">Name:</label>
-					<input type="text" id="name" name="name" th:value="${category.name}" required>
+					<label for="nameJa">Category Name (Japanese):</label>
+					<input type="text" id="nameJa" name="nameJa" th:value="${category.nameJa}" required>
 				</div>
-
+				<div>
+					<label for="nameEn">Category Name (English):</label>
+					<input type="text" id="nameEn" name="nameEn" th:value="${category.nameEn}" required>
+				</div>
 				<div>
 					<label for="description">Description:</label>
-					<input type="text" id="description" name="description" th:value="${category.description}" required>
+					<textarea id="description" name="description" th:text="${category.description}"></textarea>
 				</div>
-
 				<div>
 					<label for="displayOrder">Display Order:</label>
 					<input type="number" id="displayOrder" name="displayOrder" th:value="${category.displayOrder}"
 						required>
 				</div>
-
 				<button type="submit">Save Changes</button>
-
 			</form>
-
 			<br>
-
 			<a class="button" th:href="@{/admin/pronunciation}">Cancel</a>
 		</section>
 	</main>
-
 </body>
 
 </html>

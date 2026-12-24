@@ -1,4 +1,3 @@
-
 package com.english.site.controller;
 
 import org.springframework.stereotype.Controller;
@@ -39,10 +38,11 @@ public class PronunciationCategoryController {
 
 	@PostMapping("/admin/pronunciation/categories")
 	public String createPronunciationCategory(
-			@RequestParam String name,
-			@RequestParam String description,
+			@RequestParam String nameJa,
+			@RequestParam String nameEn,
+			@RequestParam(required = false) String description,
 			@RequestParam Integer displayOrder) {
-		pronunciationCategoryService.createPronunciationCategory(name, description, displayOrder);
+		pronunciationCategoryService.createPronunciationCategory(nameJa, nameEn, description, displayOrder);
 		return "redirect:/admin/pronunciation";
 	}
 
@@ -55,10 +55,11 @@ public class PronunciationCategoryController {
 	@PostMapping("/admin/pronunciation/categories/{id}/edit")
 	public String editPronunciationCategory(
 			@PathVariable Long id,
-			@RequestParam String name,
-			@RequestParam String description,
+			@RequestParam String nameJa,
+			@RequestParam String nameEn,
+			@RequestParam(required = false) String description,
 			@RequestParam Integer displayOrder) {
-		pronunciationCategoryService.editPronunciationCategory(id, name, description, displayOrder);
+		pronunciationCategoryService.editPronunciationCategory(id, nameJa, nameEn, description, displayOrder);
 		return "redirect:/admin/pronunciation";
 	}
 

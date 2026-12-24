@@ -8,65 +8,59 @@
 </head>
 
 <body>
-
 	<div th:replace="~{fragments/adminHeader :: adminHeader}"></div>
-
 	<header>
 		<h1>Pronunciation Categories</h1>
 	</header>
-
 	<main>
 		<section>
 			<h2>Available Categories</h2>
-
 			<p th:if="${#lists.isEmpty(categories)}">Coming soon!</p>
-
 			<div th:each="category : ${categories}">
-
-				<h3>Category Name: <span th:text="${category.name}">Category Name</span></h3>
-
-				<p>Category Description: <span th:text="${category.description}">Category Description</span></p>
-
-				<p>Display Order: <span th:text="${category.displayOrder}">0</span></p>
-
+				<h3>
+					Category Name (Japanese): <span th:text="${category.nameJa}">Japanese Name</span>
+				</h3>
+				<p>
+					Category Name (English): <span th:text="${category.nameEn}">English Name</span>
+				</p>
+				<p>
+					Category Description: <span th:text="${category.description}">Category Description</span>
+				</p>
+				<p>
+					Display Order: <span th:text="${category.displayOrder}">0</span>
+				</p>
 				<form th:action="@{/admin/pronunciation/categories/{id}/delete(id=${category.id})}" method="post"
 					onsubmit="return confirm('Are you sure you want to delete this category?');">
 					<button type="submit">Delete</button>
 				</form>
-
 				<br>
-
 				<a class="button" th:href="@{/admin/pronunciation/categories/{id}/edit(id=${category.id})}">Edit</a>
-
 			</div>
 		</section>
-
 		<section>
 			<h2>Create New Category</h2>
-
 			<form th:action="@{/admin/pronunciation/categories}" method="post">
-
 				<div>
-					<label for="name">Category Name:</label>
-					<input type="text" id="name" name="name" required>
+					<label for="nameJa">Category Name (Japanese):</label>
+					<input type="text" id="nameJa" name="nameJa" required>
 				</div>
-
+				<div>
+					<label for="nameEn">Category Name (English):</label>
+					<input type="text" id="nameEn" name="nameEn" required>
+				</div>
 				<div>
 					<label for="description">Description:</label>
 					<textarea id="description" name="description"></textarea>
 				</div>
-
 				<div>
 					<label for="displayOrder">Display Order:</label>
-					<input type="number" id="displayOrder" name="displayOrder">
+					<input type="number" id="displayOrder" name="displayOrder" th:value="${categories.size() + 1}"
+						required>
 				</div>
-
 				<button type="submit">Create Category</button>
-
 			</form>
 		</section>
 	</main>
-
 </body>
 
 </html>
