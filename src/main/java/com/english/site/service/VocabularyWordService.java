@@ -2,8 +2,10 @@
 package com.english.site.service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import jakarta.transaction.Transactional;
@@ -161,14 +163,37 @@ public class VocabularyWordService {
 			String keyword, int page, int size) {
 
 		Pageable pageable = PageRequest.of(page, size);
+		Page<VocabularyWordEntity> wordPage;
 
 		if (keyword == null || keyword.isBlank()) {
-			return vocabularyWordRepository.findAllByOrderByHeadwordAsc(pageable);
+			wordPage = vocabularyWordRepository.findAllByOrderByHeadwordAsc(pageable);
+		} else {
+			wordPage = vocabularyWordRepository
+					.findByHeadwordContainingIgnoreCaseOrderByHeadwordAsc(
+							keyword.trim(), pageable);
 		}
 
-		return vocabularyWordRepository
-				.findByHeadwordContainingIgnoreCaseOrderByHeadwordAsc(
-						keyword.trim(), pageable);
+		if (wordPage.isEmpty()) {
+			return wordPage;
+		}
+
+		List<Long> wordIds = wordPage.getContent().stream()
+				.map(VocabularyWordEntity::getId)
+				.toList();
+
+		List<VocabularyWordEntity> wordsWithSenses = vocabularyWordRepository.findWithSensesByIdIn(wordIds);
+
+		Map<Long, VocabularyWordEntity> wordsById = new HashMap<>();
+		for (VocabularyWordEntity word : wordsWithSenses) {
+			wordsById.put(word.getId(), word);
+		}
+
+		List<VocabularyWordEntity> orderedWords = new ArrayList<>();
+		for (VocabularyWordEntity word : wordPage.getContent()) {
+			orderedWords.add(wordsById.get(word.getId()));
+		}
+
+		return new PageImpl<>(orderedWords, pageable, wordPage.getTotalElements());
 	}
 
 	// Retrieves a vocabulary word with all related details using its database ID.

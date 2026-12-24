@@ -22,7 +22,6 @@ public interface VocabularyWordRepository extends JpaRepository<VocabularyWordEn
 	List<VocabularyWordEntity> findByIsPublishedTrueOrderByHeadwordAsc();
 
 	// Finds all published words alphabetically, with pagination.
-	@EntityGraph(attributePaths = "senses")
 	Page<VocabularyWordEntity> findByIsPublishedTrueOrderByHeadwordAsc(Pageable pageable);
 
 	// Finds all words with their senses, sorted alphabetically.
@@ -34,11 +33,9 @@ public interface VocabularyWordRepository extends JpaRepository<VocabularyWordEn
 	Optional<VocabularyWordEntity> findWithSensesById(Long id);
 
 	// Finds all words with their senses, sorted alphabetically, using pagination.
-	@EntityGraph(attributePaths = "senses")
 	Page<VocabularyWordEntity> findAllByOrderByHeadwordAsc(Pageable pageable);
 
 	// Searches words by headword, ignoring case, with pagination.
-	@EntityGraph(attributePaths = "senses")
 	Page<VocabularyWordEntity> findByHeadwordContainingIgnoreCaseOrderByHeadwordAsc(
 			String headword, Pageable pageable);
 
